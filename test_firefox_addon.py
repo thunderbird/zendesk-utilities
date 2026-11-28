@@ -86,8 +86,7 @@ class Build(unittest.TestCase):
         # Except for the scripts and the CSP, the page is macro_search.html.
         page = page.replace("<!-- Made by build_firefox_addon.py from macro_search.html. Do not edit. -->\n", "", 1)
         page = page.replace('<script src="host.js"></script><script src="search.js"></script>', "SCRIPT")
-        page = page.replace('<link rel="icon" href="icon.svg">\n', "", 1)
-        self.assertEqual(page.replace("script-src 'self'; img-src 'self'", "CSP"),
+        self.assertEqual(page.replace("script-src 'self'", "CSP"),
                          build.CSP_HASH.sub("CSP", build.SCRIPT.sub("SCRIPT", SOURCE)))
 
     def test_only_host_js_uses_browser_storage(self):

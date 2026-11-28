@@ -49,9 +49,7 @@ def addon_files(html: str) -> dict[str, str]:
     if len(scripts) != 1 or len(CSP_HASH.findall(html)) != 1:
         raise ValueError("macro_search.html must have one inline script and one script-src hash")
     page = SCRIPT.sub(lambda _: '<script src="host.js"></script><script src="search.js"></script>', html)
-    page = CSP_HASH.sub("script-src 'self'; img-src 'self'", page)
-    # The pink icon of the add-on as the tab icon, so that the tab is easy to find.
-    page = page.replace("<title>", '<link rel="icon" href="icon.svg">\n<title>', 1)
+    page = CSP_HASH.sub("script-src 'self'", page)
     page = page.replace("<!doctype html>\n", "<!doctype html>\n<!-- Made by build_firefox_addon.py "
                         "from macro_search.html. Do not edit. -->\n", 1)
     return {"search.html": page, "search.js": scripts[0]}

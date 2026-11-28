@@ -73,7 +73,11 @@ document.addEventListener("click", (event) => {
 """
 COPY_HASH = "sha256-" + base64.b64encode(hashlib.sha256(COPY_SCRIPT.encode("utf-8")).digest()).decode()
 
-CSP = ("default-src 'none'; style-src 'unsafe-inline'; "
+# The pink magnifier of the Firefox add-on (firefox_addon/icon.svg) as the
+# tab icon. A data: URL needs no request. macro_search.html has the same link.
+FAVICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%226.5%22%20r%3D%224.5%22%20fill%3D%22%23ffc2e8%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M10%2010l4.5%204.5%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">'
+
+CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src data:; "
        f"script-src '{COPY_HASH}'; form-action 'self'; "
        "base-uri 'none'; frame-ancestors 'none'")
 
@@ -749,7 +753,7 @@ pre.json { overflow-x: auto; background: #f6f6f6; padding: .8rem; font-size: .8r
 def page(title: str, body: str) -> str:
     return ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-            f"<title>{esc(title)}</title><style>{STYLE}</style></head>"
+            f"{FAVICON}<title>{esc(title)}</title><style>{STYLE}</style></head>"
             f"<body>{body}<script>{COPY_SCRIPT}</script></body></html>")
 
 

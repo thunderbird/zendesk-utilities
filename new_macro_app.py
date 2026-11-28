@@ -42,7 +42,7 @@ from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 from urllib.request import Request, urlopen
 
 import macro_rules as rules
@@ -59,7 +59,15 @@ MAX_PAGE = 5_000_000  # bytes of a fetched page
 USER_AGENT = "zendesk-utilities-new-macro-app"
 FORMATS = ("text", "html")
 
-CSP = ("default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; "
+# A pink pencil as the tab icon: the same pink as the magnifier of the search
+# apps, but another shape. A data: URL needs no request.
+ICON_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">'
+            '<path d="M2.5 13.5l.8-3.3 8-8 2.5 2.5-8 8z" fill="#ffc2e8" stroke="#ff1493" '
+            'stroke-width="1.5" stroke-linejoin="round"/>'
+            '<path d="M9.3 4.2l2.5 2.5" stroke="#ff1493" stroke-width="1.5"/></svg>')
+FAVICON = f'<link rel="icon" href="data:image/svg+xml,{quote(ICON_SVG, safe="")}">'
+
+CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'self'; "
        "base-uri 'none'; frame-ancestors 'none'")
 
 
@@ -247,7 +255,7 @@ ol.steps li { margin: .4rem 0; }
 def page(title: str, body: str) -> str:
     return ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-            f"<title>{esc(title)}</title><style>{STYLE}</style></head>"
+            f"{FAVICON}<title>{esc(title)}</title><style>{STYLE}</style></head>"
             f"<body>{body}</body></html>")
 
 
