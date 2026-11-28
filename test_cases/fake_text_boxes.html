@@ -4,7 +4,8 @@
    - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
 <!--
   Made-up text boxes for test_firefox_addon.py (issue #23): a textarea, a
-  plain rich text box, and a rich text box with a fake CKEditor instance.
+  plain rich text box, a rich text box with a fake CKEditor instance, a code
+  editor box with the classes of CodeMirror 6, and a one-line input.
   The page stands in for the browser API of a content script: menus
   .getTargetElement() finds an element by its ID, and the clipboard keeps
   the copied text in window.copied.
@@ -18,6 +19,8 @@ Second paragraph.</textarea>
 <div id="rich" contenteditable="true"><p>Read <a href="https://example.org/a">this <b>page</b></a>.</p><p>Bye.</p></div>
 <div id="ck" contenteditable="true"><p class="ck-internal" data-x="1">Editor <i>markup</i></p></div>
 <div id="empty" contenteditable="true"><p><br></p></div>
+<div class="cm-editor"><div id="editor" class="cm-content" contenteditable="true"><div>Editor start</div></div></div>
+<input id="line" type="text" value="one line">
 <p id="plain">Not editable.</p>
 <script>
 "use strict";
@@ -26,6 +29,7 @@ window.browser = { menus: { getTargetElement: (id) => document.getElementById(id
 Object.defineProperty(navigator, "clipboard", {
   value: { writeText: (text) => { window.copied.push(text); return Promise.resolve(); } },
 });
+
 const ck = document.getElementById("ck");
 ck.wrappedJSObject = { ckeditorInstance: { getData: () => "<p>Editor <i>markup</i></p>" } };
 </script>

@@ -25,12 +25,9 @@ const CLONE_FORM = /^https:\/\/tbpro\.zendesk\.com\/admin\/workspaces\/agent-wor
 const PAGE = browser.runtime.getURL("search.html");
 
 browser.runtime.onInstalled.addListener(() => {
-  browser.menus.create({
-    id: "find-macro",
-    title: "Find a macro",
-    contexts: ["editable"],
-    documentUrlPatterns: ["https://tbpro.zendesk.com/agent/*"],
-  });
+  // On a Zendesk ticket, "Find a macro" applies the macro. In any other text
+  // box, it inserts the reply of the macro (insert_text.js).
+  browser.menus.create({ id: "find-macro", title: "Find a macro", contexts: ["editable"] });
   browser.menus.create({
     id: "fill-draft",
     title: "Fill in the copied macro draft",
@@ -105,19 +102,40 @@ async function fillDraft(tab) {
                                   : `${done}\n${result.problems.join("\n")}`, result.ok);
 }
 
-async function openSearch(tab) {
-  if (tab && CLONE_FORM.test(tab.url || "")) {
-    await fillDraft(tab);
-  } else if (tab && TICKET.test(tab.url || "")) {
-    await browser.windows.create({ type: "popup", url: `${PAGE}?pick=${tab.id}`, width: 1000, height: 760 });
-  } else {
-    await browser.tabs.create({ url: PAGE });
+const popup = (query) => browser.windows.create({ type: "popup", url: `${PAGE}?${query}`, width: 1000, height: 760 });
+
+// `info` is set after a click on the menu item, and null after the shortcut
+// or the toolbar button.
+async function openSearch(tab, info = null) {
+  if (tab && CLONE_FORM.test(tab.url || "")) return fillDraft(tab);
+  if (tab && TICKET.test(tab.url || "")) return popup(`pick=${tab.id}`);
+  if (tab && (await openInsert(tab, info))) return undefined;
+  if (info) return message(tab.id, "Right-click inside a text box, and choose Find a macro again.", false).catch(() => {});
+  return browser.tabs.create({ url: PAGE });
+}
+
+// Mark the text box, and open the search window in insert mode.
+async function openInsert(tab, info) {
+  const frameId = info ? info.frameId || 0 : 0;
+  const token = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+  let mark = null;
+  try {
+    [{ result: mark }] = await browser.scripting.executeScript({
+      target: { tabId: tab.id, frameIds: [frameId] }, func: markTextBox,
+      args: [info ? info.targetElementId : null, token],
+    });
+  } catch (e) {
+    mark = null;
   }
+  if (!mark) return false;
+  const q = mark.selection ? `#/?${new URLSearchParams({ q: mark.selection })}` : "";
+  await popup(`insert=${tab.id}&frame=${frameId}&token=${token}${q}`);
+  return true;
 }
 
 browser.action.onClicked.addListener(() => openSearch(null));
 browser.menus.onClicked.addListener((info, tab) => {
-  if (info.menuItemId === "find-macro") openSearch(tab);
+  if (info.menuItemId === "find-macro") openSearch(tab, info);
   if (info.menuItemId === "fill-draft") fillDraft(tab);
   if (info.menuItemId === "create-draft") createDraft(info, tab);
 });
@@ -151,7 +169,30 @@ async function applyInTab(tabId, title, sender) {
   return result;
 }
 
+async function insertInTab(tabId, frameId, token, text, html, sender) {
+  const again = "Right-click in the text box, and choose Find a macro again.";
+  let tab, result;
+  try {
+    tab = await browser.tabs.get(tabId);
+    [{ result }] = await browser.scripting.executeScript({
+      target: { tabId, frameIds: [frameId] }, world: "MAIN", func: insertMacroText, args: [token, text, html],
+    });
+  } catch (e) {
+    return { ok: false, message: `Firefox could not reach the text box: ${e.message}. ${again}` };
+  }
+  if (!result || !result.ok) return result || { ok: false, message: `The page did not answer. ${again}` };
+  await browser.tabs.update(tabId, { active: true });
+  await browser.windows.update(tab.windowId, { focused: true });
+  if (sender.tab) browser.windows.remove(sender.tab.windowId);
+  return result;
+}
+
 browser.runtime.onMessage.addListener((message, sender) => {
-  if (sender.id !== browser.runtime.id || !message || message.type !== "apply-macro") return undefined;
-  return applyInTab(Number(message.tabId), String(message.title), sender);
+  if (sender.id !== browser.runtime.id || !message) return undefined;
+  if (message.type === "apply-macro") return applyInTab(Number(message.tabId), String(message.title), sender);
+  if (message.type === "insert-macro") {
+    return insertInTab(Number(message.tabId), Number(message.frameId) || 0, String(message.token),
+                       String(message.text), String(message.html || ""), sender);
+  }
+  return undefined;
 });

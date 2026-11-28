@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Zendesk macro search",
-  "version": "1.3.0",
-  "description": "Search a downloaded copy of the Zendesk macros, apply one to a ticket, and draft a new macro. The add-on sends nothing over the network.",
+  "version": "1.4.0",
+  "description": "Search a downloaded copy of the Zendesk macros, apply one to a ticket or insert its reply in any text box, and draft a new macro. The add-on sends nothing over the network.",
   "homepage_url": "https://github.com/thunderbird/zendesk-utilities",
   "browser_specific_settings": {
     "gecko": {
@@ -36,6 +36,7 @@
       "apply_macro.js",
       "fill_draft.js",
       "draft_text.js",
+      "insert_text.js",
       "background.js"
     ]
   },
@@ -45,7 +46,7 @@
         "default": "Alt+Shift+M",
         "mac": "Command+Shift+M"
       },
-      "description": "Find a macro for the Zendesk ticket, or fill in the copied macro draft"
+      "description": "Find a macro for the Zendesk ticket or the text box, or fill in the copied macro draft"
     }
   },
   "content_security_policy": {

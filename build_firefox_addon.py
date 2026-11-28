@@ -38,7 +38,7 @@ HERE = Path(__file__).resolve().parent
 HTML = HERE / "macro_search.html"
 DEFAULT_OUT = Path.home() / "zendesk-addon" / "firefox-addon"
 SOURCE_DIR = HERE / "firefox_addon"
-STATIC_FILES = ("manifest.json", "apply_macro.js", "fill_draft.js", "draft_text.js", "macro_draft.js", "background.js", "host.js", "icon.svg")
+STATIC_FILES = ("manifest.json", "apply_macro.js", "fill_draft.js", "draft_text.js", "insert_text.js", "macro_draft.js", "background.js", "host.js", "icon.svg")
 # The draft rules and the host first, then the script of macro_search.html.
 PAGE_SCRIPTS = '<script src="macro_draft.js"></script><script src="host.js"></script><script src="search.js"></script>'
 SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
