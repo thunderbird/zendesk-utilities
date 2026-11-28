@@ -52,6 +52,10 @@ class StaticChecks(unittest.TestCase):
     def test_css_matches_the_python_app(self):
         self.assertIn(ms.STYLE.strip(), SOURCE)
 
+    def test_favicon_matches_the_python_app(self):
+        self.assertEqual(SOURCE.count('rel="icon"'), 1)
+        self.assertIn(ms.FAVICON, SOURCE)
+
 
 def firefox():
     """A Playwright Firefox browser, or None to skip."""

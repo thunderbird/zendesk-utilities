@@ -202,6 +202,13 @@ class Pages(unittest.TestCase):
         self.assertIn('<a class="first" href="/?sort=title">Table</a>'
                       '<a class="last on" href="/?view=list&amp;sort=title" aria-current="true">List</a>', body)
 
+    def test_favicon_is_the_pink_add_on_icon(self):
+        from urllib.parse import unquote
+        icon = (Path(__file__).parent / "firefox_addon" / "icon.svg").read_text().strip()
+        self.assertEqual(unquote(ms.FAVICON.split('href="data:image/svg+xml,')[1].split('"')[0]), icon)
+        self.assertIn("#ff1493", icon)
+        self.assertIn(ms.FAVICON, ms.render_search(ms.MacroIndex(MACROS, GROUPS), {}))
+
     def test_copy_buttons_hold_the_plain_title(self):
         evil = macro(5, "Tie \"A\" <b>&</b>", "Hi")
         index = ms.MacroIndex([evil], [])

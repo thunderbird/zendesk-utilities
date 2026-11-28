@@ -181,6 +181,9 @@ class Server(AppTestCase):
         csp = res.getheader("Content-Security-Policy")
         self.assertIn("default-src 'none'", csp)
         self.assertNotIn("script", csp)
+        self.assertIn("img-src data:;", csp)
+        self.assertIn(app_mod.FAVICON, body)  # the pink pencil
+        self.assertIn("%23ff1493", app_mod.FAVICON)
         self.assertIn('<form class="draft" method="post" action="/">', body)
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
 
