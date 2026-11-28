@@ -53,9 +53,10 @@ class Build(unittest.TestCase):
         # activeTab gives access to a ticket tab only after the menu item or the shortcut (issue #22).
         self.assertEqual(self.manifest["permissions"], ["storage", "menus", "activeTab", "scripting"])
         self.assertEqual(self.manifest["background"]["scripts"], ["apply_macro.js", "background.js"])
-        # On macOS, Firefox reads Option+Shift+M as the typed character "Â".
+        # On macOS, Firefox reads Option+Shift+M as the typed character "Â", and
+        # macOS itself can use Control+Shift+M.
         self.assertEqual(self.manifest["commands"]["find-macro"]["suggested_key"],
-                         {"default": "Alt+Shift+M", "mac": "MacCtrl+Shift+M"})
+                         {"default": "Alt+Shift+M", "mac": "Command+Shift+M"})
         # Without default_area, Firefox hides the button in the Extensions menu.
         self.assertEqual(self.manifest["action"]["default_area"], "navbar")
         for key in ("host_permissions", "optional_permissions", "optional_host_permissions",
@@ -253,7 +254,7 @@ class AddonInFirefox(unittest.TestCase):
     def test_0_shortcut_opens_the_search(self):
         # Outside a Zendesk ticket, the shortcut opens the search in a tab (issue #22).
         chrome = self.ff.cmd("browsingContext.getTree", **{"moz:scope": "chrome"})["contexts"][0]["context"]
-        modifiers = "control,shift" if sys.platform == "darwin" else "alt,shift"
+        modifiers = "accel,shift" if sys.platform == "darwin" else "alt,shift"
         keys = (f"[...document.querySelectorAll('key[modifiers=\"{modifiers}\"]')]"
                 ".filter(k => (k.getAttribute('key') || '').toUpperCase() === 'M')")
         self.assertEqual(self.ff.js(f"{keys}.length", chrome), 1)

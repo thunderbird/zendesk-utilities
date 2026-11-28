@@ -62,7 +62,7 @@ The Firefox add-on is the same search app as `macro_search.html`. A pink magnifi
 uv run build_firefox_addon.py
 ```
 
-The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.1.0.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
+The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.1.1.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
 
 1. In Firefox, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and choose `manifest.json` in `~/zendesk-addon/firefox-addon`. Firefox removes the add-on at the next restart.
 2. In Firefox Developer Edition, Nightly, or ESR, set `xpinstall.signatures.required` to `false` in `about:config`. Then open `about:addons` and install the `.xpi` file with "Install Add-on From File".
@@ -71,7 +71,7 @@ The add-on has no permission to read websites, and it sends nothing over the net
 
 ### Apply a macro to a ticket
 
-1. On a ticket in the Zendesk agent web app, right-click in the "Public reply" or "Internal note" box, and choose "Find a macro". Alternatively, press Alt+Shift+M (Control+Shift+M on macOS).
+1. On a ticket in the Zendesk agent web app, right-click in the "Public reply" or "Internal note" box, and choose "Find a macro". Alternatively, press Alt+Shift+M (Command+Shift+M on macOS).
 2. The add-on shows the macro search in a small window. Find the macro, and click "Apply".
 3. The add-on chooses the macro in the "Apply macro" menu of the ticket, and the window closes. Zendesk applies the reply, the tags, and the fields of the macro. Zendesk saves nothing until you submit the ticket.
 
