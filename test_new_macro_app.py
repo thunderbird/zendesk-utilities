@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 import macro_rules as rules
+import macro_search as ms
 import new_macro as nm
 import new_macro_app as app_mod
 from test_new_macro import other, template
@@ -134,11 +135,30 @@ class Pages(AppTestCase):
         self.assertIn("Draft saved:", body)
         self.assertIn("Tier 1", body)
 
+    def test_copy_button_holds_the_draft_for_the_add_on(self):
+        res = self.app.make_draft(form())
+        body = app_mod.render_page(self.app, form(), res)
+        text = app_mod.addon_draft(res.draft, 42980135784467)
+        self.assertIn(f'class="copy copy-draft" data-copy="{ms.esc(text)}"', body)
+        marker, data = text.split("\n", 1)
+        self.assertEqual(marker, app_mod.DRAFT_MARKER)
+        data = json.loads(data)
+        self.assertEqual(data["template_id"], 42980135784467)
+        self.assertEqual(data["title"], "Thundermail::Accounts - IMAP support")
+        self.assertTrue(data["reply_html"].startswith("<p>Hello"))
+        self.assertEqual(len(data["tag"].split()), 1)
+        # The add-on checks the same first line.
+        js = (Path(__file__).parent / "firefox_addon" / "fill_draft.js").read_text()
+        self.assertIn(f'const DRAFT_MARKER = "{app_mod.DRAFT_MARKER}";', js)
+
     def test_values_are_escaped(self):
         bad = '"><script>alert(1)</script>'
         res = self.app.make_draft(form(name="A::B - " + bad, description=bad, reply=bad))
         body = app_mod.render_page(self.app, form(name="A::B - " + bad, description=bad, reply=bad), res)
-        self.assertNotIn("<script>", body)
+        # Only the copy button script of macro_search.py runs (issue #23).
+        self.assertEqual(body.count("<script>"), 1)
+        self.assertIn(f"<script>{ms.COPY_SCRIPT}</script>", body)
+        self.assertNotIn("<script>alert", body)
 
     def test_problems_page_saves_nothing(self):
         f = form(name="no format")
@@ -160,7 +180,7 @@ class Server(AppTestCase):
         self.server.server_close()
         super().tearDown()
 
-    def request(self, method, body=None, host=None, origin="same"):
+    def request(self, method, body=None, host=None, origin="same", path="/"):
         headers = {"Host": host or f"127.0.0.1:{self.port}"}
         if origin == "same":
             origin = f"http://127.0.0.1:{self.port}"
@@ -169,7 +189,7 @@ class Server(AppTestCase):
         if body is not None:
             headers["Content-Type"] = "application/x-www-form-urlencoded"
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
-        conn.request(method, "/", body=body, headers=headers)
+        conn.request(method, path, body=body, headers=headers)
         res = conn.getresponse()
         text = res.read().decode()
         conn.close()
@@ -180,12 +200,25 @@ class Server(AppTestCase):
         self.assertEqual(res.status, 200)
         csp = res.getheader("Content-Security-Policy")
         self.assertIn("default-src 'none'", csp)
-        self.assertNotIn("script", csp)
+        self.assertIn(f"script-src '{ms.COPY_HASH}';", csp)
+        self.assertNotIn("unsafe", csp.split("script-src")[1].split(";")[0])
         self.assertIn("img-src data:;", csp)
         self.assertIn(app_mod.FAVICON, body)  # the pink pencil
         self.assertIn("%23ff1493", app_mod.FAVICON)
         self.assertIn('<form class="draft" method="post" action="/">', body)
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
+        self.assertNotIn("The Firefox add-on copied the text.", body)
+
+    def test_form_page_after_the_add_on_copied_a_text_box(self):
+        res, body = self.request("GET", path="/?from=addon&format=html")
+        self.assertEqual(res.status, 200)
+        self.assertIn("The Firefox add-on copied the text.", body)
+        self.assertIn('<textarea id="reply" name="reply" autofocus></textarea>', body)
+        self.assertIn('<input type="radio" name="format" value="html" checked>', body)
+        # Only "html" chooses HTML. The address never fills in text.
+        res, body = self.request("GET", path="/?from=addon&format=bogus&reply=hello")
+        self.assertIn('<input type="radio" name="format" value="text" checked>', body)
+        self.assertIn('<textarea id="reply" name="reply" autofocus></textarea>', body)
 
     def test_post_from_own_page_makes_a_draft(self):
         res, body = self.request("POST", urlencode(GOOD))

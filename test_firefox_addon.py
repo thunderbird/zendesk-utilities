@@ -51,8 +51,12 @@ class Build(unittest.TestCase):
 
     def test_no_host_permission(self):
         # activeTab gives access to a ticket tab only after the menu item or the shortcut (issue #22).
-        self.assertEqual(self.manifest["permissions"], ["storage", "menus", "activeTab", "scripting"])
-        self.assertEqual(self.manifest["background"]["scripts"], ["apply_macro.js", "background.js"])
+        # clipboardRead: "Fill in the copied macro draft" reads the draft, and clipboardWrite:
+        # "Create a macro draft from this text" copies a text box (issue #23).
+        self.assertEqual(self.manifest["permissions"],
+                         ["storage", "menus", "activeTab", "scripting", "clipboardRead", "clipboardWrite"])
+        self.assertEqual(self.manifest["background"]["scripts"],
+                         ["apply_macro.js", "fill_draft.js", "draft_text.js", "background.js"])
         # On macOS, Firefox reads Option+Shift+M as the typed character "Â", and
         # macOS itself can use Control+Shift+M.
         self.assertEqual(self.manifest["commands"]["find-macro"]["suggested_key"],
@@ -94,16 +98,16 @@ class Build(unittest.TestCase):
             self.assertNotIn("browser.storage", (self.out / name).read_text())
 
     def test_background_never_submits_or_calls_the_api(self):
-        for name in ("background.js", "apply_macro.js"):
+        for name in ("background.js", "apply_macro.js", "fill_draft.js", "draft_text.js"):
             text = (self.out / name).read_text()
-            for word in ("fetch(", "XMLHttpRequest", "/api/v2", "submit"):
+            for word in ("fetch(", "XMLHttpRequest", "/api/v2", "submit", "macro-form-save-button"):
                 self.assertNotIn(word, text.replace("submits the ticket", "").replace("until the agent submits", ""))
         self.assertIn("browser.storage.local", (self.out / "host.js").read_text())
 
     def test_xpi_holds_the_files(self):
         with zipfile.ZipFile(self.xpi) as z:
             self.assertEqual(sorted(z.namelist()), sorted(p.name for p in self.out.iterdir()))
-        for name in ("apply_macro.js", "background.js", "host.js", "icon.svg"):
+        for name in ("apply_macro.js", "fill_draft.js", "draft_text.js", "background.js", "host.js", "icon.svg"):
             self.assertTrue((self.out / name).is_file())
 
     def test_refuses_to_delete_another_folder(self):
@@ -364,6 +368,97 @@ class AddonInFirefox(unittest.TestCase):
         self.ff.js("document.querySelector('button.apply').click()")
         self.ff.wait("document.querySelector('p.error')")
         self.assertIn("The ticket tab is closed.", self.ff.js("document.querySelector('p.error').textContent"))
+
+
+    # --- "Fill in the copied macro draft" (issue #23) ---------------------------
+
+    def fill(self, draft, query=""):
+        """Run fillMacroDraft() in the fake clone form, and return its result, the events, and the form."""
+        page = (HERE / "test_cases" / "fake_admin_macro_form.html").resolve().as_uri() + query
+        self.ff.cmd("browsingContext.navigate", context=self.ff.context, url=page, wait="complete")
+        self.ff.wait("window.ready")
+        script = (HERE / "firefox_addon" / "fill_draft.js").read_text()
+        result = self.ff.js(f"(() => {{ {script}\n return fillMacroDraft({json.dumps(draft)}); }})()")
+        form = self.ff.js("""(() => { const d = document.querySelector('iframe').contentDocument;
+            return { name: d.querySelector('[data-testid=main-section-input-name]').value,
+                     description: d.querySelector('[data-testid=main-section-textarea-description]').value,
+                     tags: [...d.querySelectorAll('#tags span')].map(s => s.firstChild.textContent.trim()) }; })()""")
+        return result, self.ff.js("window.events"), form
+
+    DRAFT = {"template_id": 42, "title": "Thundermail::Accounts - New", "description": "Use for new accounts",
+             "reply_html": "<p>Hello {{ticket.requester.first_name}},</p><p>Read <a href=\"https://example.org\">this</a>.</p>",
+             "tag": "macro_thundermail_accounts_new"}
+
+    def test_7_fill_sets_every_field_and_never_creates(self):
+        result, events, form = self.fill(self.DRAFT)
+        self.assertEqual(result, {"ok": True, "filled": ["name", "description", "reply", "tag"], "problems": []})
+        self.assertEqual(form, {"name": self.DRAFT["title"], "description": self.DRAFT["description"],
+                                "tags": [self.DRAFT["tag"]]})
+        self.assertIn(["setData", self.DRAFT["reply_html"]], events)
+        self.assertIn(["input", "main-section-input-name"], events)
+        self.assertNotIn(["create"], events)
+
+    def test_8_fill_reports_what_it_could_not_fill(self):
+        result, events, form = self.fill(self.DRAFT, "?editors=2&tags=stuck")
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["filled"], ["name", "description"])
+        self.assertEqual(result["problems"], ["The form has 2 reply editors, not one. Copy the reply by hand.",
+                                              f"Remove the template tags, and add the tag {self.DRAFT['tag']} by hand."])
+        self.assertNotIn(["create"], events)
+
+    def test_9_parse_the_draft_of_the_draft_app(self):
+        import new_macro_app as app
+        draft = {"title": self.DRAFT["title"], "description": self.DRAFT["description"], "actions": [
+            {"field": "comment_value_html", "value": self.DRAFT["reply_html"]},
+            {"field": "current_tags", "value": self.DRAFT["tag"]}]}
+        text = app.addon_draft(draft, 42)
+        self.open("#files")
+        script = (HERE / "firefox_addon" / "fill_draft.js").read_text()
+        parse = lambda t: self.ff.js(f"(() => {{ {script}\n return parseMacroDraft({json.dumps(t)}); }})()")
+        self.assertEqual(parse(text), self.DRAFT)
+        self.assertIn("has no macro draft", parse("just some text"))
+        self.assertIn("is damaged", parse(app.DRAFT_MARKER + "\n{not json"))
+        self.assertIn("is incomplete", parse(app.DRAFT_MARKER + "\n" + json.dumps({**self.DRAFT, "tag": ""})))
+        self.assertIn("is incomplete", parse(app.DRAFT_MARKER + "\n" + json.dumps({**self.DRAFT, "template_id": "42"})))
+
+    def test_9_the_add_on_can_read_the_clipboard(self):
+        # With clipboardRead, an add-on page reads the clipboard without a Paste button.
+        self.open("#files")
+        chrome = self.ff.cmd("browsingContext.getTree", **{"moz:scope": "chrome"})["contexts"][0]["context"]
+        self.ff.js('Cc["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper)'
+                   '.copyString("draft text")', chrome)
+        self.assertEqual(self.ff.js("navigator.clipboard.readText()"), "draft text")
+
+
+    def copy_text(self, element_id, select=None):
+        """Run copyEditableText() in the fake text boxes, and return its result and the copied texts."""
+        page = (HERE / "test_cases" / "fake_text_boxes.html").resolve().as_uri()
+        self.ff.cmd("browsingContext.navigate", context=self.ff.context, url=page, wait="complete")
+        if select:
+            self.ff.js(select)
+        script = (HERE / "firefox_addon" / "draft_text.js").read_text()
+        result = self.ff.js(f"(() => {{ {script}\n return copyEditableText({json.dumps(element_id)}); }})()")
+        return result, self.ff.js("window.copied")
+
+    def test_9_copy_a_text_box_for_a_new_draft(self):
+        self.assertEqual(self.copy_text("area"), ({"ok": True, "format": "text"},
+                                                 ["Hello, plain text.\n\nSecond paragraph."]))
+        self.assertEqual(self.copy_text("area", "document.getElementById('area').setSelectionRange(7, 12)"),
+                         ({"ok": True, "format": "text"}, ["plain"]))
+        # A rich text box gives HTML, so that the link stays.
+        self.assertEqual(self.copy_text("rich"), ({"ok": True, "format": "html"}, [
+            '<p>Read <a href="https://example.org/a">this <b>page</b></a>.</p><p>Bye.</p>']))
+        select_link = ("(() => { const r = document.createRange(); "
+                       "r.selectNodeContents(document.querySelector('#rich p')); getSelection().addRange(r); })()")
+        self.assertEqual(self.copy_text("rich", select_link), ({"ok": True, "format": "html"}, [
+            'Read <a href="https://example.org/a">this <b>page</b></a>.']))
+        # CKEditor gives its clean data, without the markup of the editor.
+        self.assertEqual(self.copy_text("ck"), ({"ok": True, "format": "html"}, ["<p>Editor <i>markup</i></p>"]))
+        for element_id, words in (("empty", "is empty"), ("plain", "inside a text box"), ("missing", "inside the text box")):
+            result, copied = self.copy_text(element_id)
+            self.assertFalse(result["ok"])
+            self.assertIn(words, result["message"])
+            self.assertEqual(copied, [])
 
 
 if __name__ == "__main__":

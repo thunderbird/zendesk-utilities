@@ -27,7 +27,8 @@ new_macro.py. Issue #7 adds `POST /api/v2/macros` when we have a token.
 
 The server listens on 127.0.0.1 only, refuses other Host headers (DNS
 rebinding), and accepts a POST only from its own pages (Origin check), so
-another web site cannot submit the form. The CSP forbids scripts.
+another web site cannot submit the form. The CSP allows one script only, the
+copy button script of macro_search.py, by its SHA-256 hash (issue #23).
 """
 
 from __future__ import annotations
@@ -67,7 +68,12 @@ ICON_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="
             '<path d="M9.3 4.2l2.5 2.5" stroke="#ff1493" stroke-width="1.5"/></svg>')
 FAVICON = f'<link rel="icon" href="data:image/svg+xml,{quote(ICON_SVG, safe="")}">'
 
-CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'self'; "
+# The first line of a draft that the Firefox add-on fills into the clone form
+# (issue #23). firefox_addon/fill_draft.js has the same DRAFT_MARKER.
+DRAFT_MARKER = "Zendesk macro draft for the Firefox add-on, version 1"
+
+CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src data:; "
+       f"script-src '{ms.COPY_HASH}'; form-action 'self'; "
        "base-uri 'none'; frame-ancestors 'none'")
 
 
@@ -249,6 +255,8 @@ form.draft button { margin-top: 1rem; font-size: 1.05rem; padding: .4rem 1rem; }
 .copy label { display: block; font-weight: 600; margin: .8rem 0 .2rem; }
 .richreply { border: 1px solid #bbb; border-radius: .3rem; padding: .3rem .8rem; background: #fff; }
 ol.steps li { margin: .4rem 0; }
+.fast { border-left: 4px solid #ff1493; background: #fff0f8; padding: .5rem 1rem; }
+button.copy.copy-draft { font-size: 1rem; color: #fff; background: #0b57d0; border-radius: .3rem; padding: .3rem .8rem; }
 """
 
 
@@ -256,10 +264,21 @@ def page(title: str, body: str) -> str:
     return ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
             f"{FAVICON}<title>{esc(title)}</title><style>{STYLE}</style></head>"
-            f"<body>{body}</body></html>")
+            f"<body>{body}<script>{ms.COPY_SCRIPT}</script></body></html>")
 
 
-def render_form(app: App, form: Form) -> str:
+def addon_draft(draft: dict, template_id: int) -> str:
+    """The text that the copy button copies for the Firefox add-on (issue #23)."""
+    return DRAFT_MARKER + "\n" + json.dumps({
+        "template_id": template_id,
+        "title": draft["title"],
+        "description": draft["description"],
+        "reply_html": " ".join(rules.action_values(draft, "comment_value_html")),
+        "tag": " ".join(rules.tags_of(draft)),
+    }, ensure_ascii=False)
+
+
+def render_form(app: App, form: Form, focus_reply: bool = False) -> str:
     brands = "".join(
         f'<option value="{esc(key)}"{" selected" if form.brand == key else ""}>{esc(b.name)}'
         + ("" if b.template_id else " (no template: give one below)") + "</option>"
@@ -281,7 +300,7 @@ def render_form(app: App, form: Form) -> str:
         '<label for="url">URL <span class="hint">a public Knowledge Base article or web page</span></label>'
         f'<input type="url" id="url" name="url" value="{esc(form.url)}" placeholder="https://support.tb.pro/hc/en-us/articles/...">'
         '<label for="reply">Reply</label>'
-        f'<textarea id="reply" name="reply">{esc(form.reply)}</textarea>'
+        f'<textarea id="reply" name="reply"{" autofocus" if focus_reply else ""}>{esc(form.reply)}</textarea>'
         f'<p>{formats}</p></fieldset>'
         '<details><summary>More options</summary>'
         '<label for="tag">Tag <span class="hint">empty: macro_&lt;service&gt;_&lt;name&gt; from the name</span></label>'
@@ -326,7 +345,14 @@ def render_result(app: App, res: Result) -> str:
         clone = macro_ui.clone_url(app.base, template["id"])
         out.append(
             f'<p class="ok">Draft saved: {esc(res.path)}</p>'
-            "<h2>Create it in Admin Center</h2><ol class=\"steps\">"
+            "<h2>Create it in Admin Center</h2>"
+            '<p class="fast">With the Firefox add-on: '
+            f'<button type="button" class="copy copy-draft" data-copy="{esc(addon_draft(draft, template["id"]))}">'
+            'Copy the draft for the Firefox add-on<span class="copy-status"></span></button> '
+            "Then open the clone of the template with the link in step 1, and press Command+Shift+M "
+            "(Alt+Shift+M on Windows and Linux), or right-click the form and choose "
+            "Fill in the copied macro draft. Read the form, and do step 5.</p>"
+            "<p>Without the add-on:</p><ol class=\"steps\">"
             f'<li><a href="{esc(clone)}" target="_blank" rel="noopener noreferrer">Open the clone of the '
             "template</a>. Nothing is created until you click Create.</li>"
             "<li>Copy each value below into the form. Click in a box, select all, and copy.</li>"
@@ -348,13 +374,20 @@ def render_result(app: App, res: Result) -> str:
     return "".join(out)
 
 
-def render_page(app: App, form: Form, res: Result | None = None) -> str:
+# The add-on menu item "Create a macro draft from this text" copies the text
+# of a text box and opens /?from=addon&format=text or html (issue #23).
+FROM_ADDON = ('<p class="fast">The Firefox add-on copied the text. Click in the Reply box below, and press '
+              "Command+V (Ctrl+V on Windows and Linux). Then fill in the brand, the name, and the "
+              "description.</p>")
+
+
+def render_page(app: App, form: Form, res: Result | None = None, from_addon: bool = False) -> str:
     count = f"{len(app.macros)} macros"
     exported = ms.export_label(app.index.exported_at)
     if exported:
         count += f" · {exported}"
     body = (f'<h1>New Zendesk macro</h1><p class="count">{esc(count)}. This app never sends '
-            "anything to Zendesk.</p>" + render_form(app, form)
+            "anything to Zendesk.</p>" + (FROM_ADDON if from_addon else "") + render_form(app, form, from_addon)
             + (render_result(app, res) if res else ""))
     return page("New Zendesk macro", body)
 
@@ -377,9 +410,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.host_ok():
             return self.reply(403, page("Forbidden", "<h1>Forbidden</h1>"))
-        if urlsplit(self.path).path != "/":
+        url = urlsplit(self.path)
+        if url.path != "/":
             return self.reply(404, page("Not found", '<h1>Not found</h1><p><a href="/">New macro</a></p>'))
-        return self.reply(200, render_page(self.server.app, Form()))
+        # Only the reply format and a notice come from the address, never text.
+        params = parse_qs(url.query)
+        fmt = "html" if params.get("format") == ["html"] else "text"
+        return self.reply(200, render_page(self.server.app, Form(format=fmt),
+                                           from_addon=params.get("from") == ["addon"]))
 
     def do_POST(self):
         # The Origin check blocks cross-site form posts: another web site can

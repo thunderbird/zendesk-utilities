@@ -38,7 +38,7 @@ HERE = Path(__file__).resolve().parent
 HTML = HERE / "macro_search.html"
 DEFAULT_OUT = Path.home() / "zendesk-addon" / "firefox-addon"
 SOURCE_DIR = HERE / "firefox_addon"
-STATIC_FILES = ("manifest.json", "apply_macro.js", "background.js", "host.js", "icon.svg")
+STATIC_FILES = ("manifest.json", "apply_macro.js", "fill_draft.js", "draft_text.js", "background.js", "host.js", "icon.svg")
 SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
 CSP_HASH = re.compile(r"script-src 'sha256-[A-Za-z0-9+/=]+'")
 
