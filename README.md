@@ -32,7 +32,7 @@ For a trial run, add `--limit 3`. To rewrite all files, add `--force`. If the se
 uv run macro_search.py --open
 ```
 
-The app is at `http://127.0.0.1:8765/`. It searches the titles, descriptions, replies, and tags. Open "Filter by tag" to filter the results by category, group, status, the ticket field that a macro changes, and Zendesk tag. The category is the text before the first `::` in the title, for example `Billing` in `Billing::Refund request`. You can select more than one tag. A macro must have one of the selected tags of each group. For example, the categories `Billing` and `Donation` and the status `active` show the active macros of both categories. Click a tag on a result to add it to the filter. The results show as a table, newest update first. With a search query, the best match is first. Click a column heading to sort the table, and click "List" to see the results with a part of the reply. Each result links to the macro in Zendesk Admin Center. Click "Copy" next to a title to copy the title. After you download the macros again, restart the app.
+The app is at `http://127.0.0.1:8765/`. It searches the titles, descriptions, replies, and tags. Open "Filter by tag" to filter the results by category, group, status, the ticket field that a macro changes, and Zendesk tag. The category is the text before the first `::` in the title, for example `Billing` in `Billing::Refund request`. You can select more than one tag. A macro must have one of the selected tags of each group. For example, the categories `Billing` and `Donation` and the status `active` show the active macros of both categories. Click a tag on a result to add it to the filter. The results show as a table, newest update first. With a search query, the best match is first. Click a column heading to sort the table, and click "List" to see the results with a part of the reply. Each result links to the macro in Zendesk Admin Center. Click the copy icon next to a title to copy the title. After you download the macros again, restart the app.
 
 ## Share the search with colleagues
 
@@ -53,6 +53,21 @@ The app is at `http://127.0.0.1:8765/`. It searches the titles, descriptions, re
 If the colleague loads only `macros.json`, the page shows group IDs instead of group names. To add the names, the colleague chooses `groups.json` in the notice on the search page, or drags it onto the page. The search, the tag filters, and the view stay.
 
 The page sends nothing over the network, and it keeps the macros only in memory. When the tab closes, the data is gone. The page shows when you exported the files, for example "Macros exported 2026-11-27 18:24 UTC". To send newer data, run `uv run scrape_macros.py` again.
+
+## Use the search as a Firefox add-on
+
+The Firefox add-on is the same search app as `macro_search.html`. A button on the Firefox toolbar opens it in a new tab. Make the add-on:
+
+```sh
+uv run build_firefox_addon.py
+```
+
+The script writes the folder `dist/firefox-addon` and the file `dist/zendesk-macro-search-1.0.0.xpi`. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
+
+1. In Firefox, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and choose `manifest.json` in `dist/firefox-addon`. Firefox removes the add-on at the next restart.
+2. In Firefox Developer Edition, Nightly, or ESR, set `xpinstall.signatures.required` to `false` in `about:config`. Then open `about:addons` and install the `.xpi` file with "Install Add-on From File".
+
+The add-on asks only for the storage permission. It sends nothing over the network. On the load screen, the "Remember the files on this computer" checkbox is off by default. If you select it, the add-on keeps the loaded files in your Firefox profile, and the next tab shows the macros without a new load. The saved files are not encrypted, and they do not sync to other devices. A backup of your profile folder copies them. To remove them, click "Forget the files" below the results, or remove the add-on.
 
 ## Create a new macro
 
@@ -133,4 +148,10 @@ The tests of `macro_search.html` need a browser. They run in headless Firefox:
 
 ```sh
 uv run --with playwright python -m unittest test_macro_search_html
+```
+
+The tests of the Firefox add-on install it as a temporary add-on in headless Firefox:
+
+```sh
+uv run --with websockets python -m unittest test_firefox_addon
 ```

@@ -10,13 +10,17 @@
   allows no connections, and only the one script whose SHA-256 hash it names.
   After you change the script, test_macro_search_html.py prints the new hash.
 
+  build_firefox_addon.py makes the Firefox add-on from this file (issue #21).
+  The add-on defines window.macroSearchHost, and only then can the page
+  remember the loaded files. This file alone never saves anything.
+
   This file repeats the search rules of macro_search.py. Change both apps in
   the same pull request, and add a case to test_cases/search.json.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-D3GHzDjh+Vky9OesDFZd96wu9eYcxRsNgwtUomnfBmE='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-0el6Xoq1ZusGss+oQrb6Hx+XpJMUMtOHB37XgbIa5gs='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zendesk macros</title>
@@ -714,7 +718,8 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     document.title = st.q ? `${st.q} - Zendesk macros` : "Zendesk macros";
     return `<h1>Zendesk macros</h1>${form}${selectedRow(st)}${tagPicker(st)}${viewToggle(st)}` +
            `<p class="count">${esc(count)}</p>${legend}${notice}` +
-           items + '<p><button type="button" class="link" id="reload">Load other files</button></p>';
+           items + '<p><button type="button" class="link" id="reload">Load other files</button>' +
+           (remembered ? ' · <button type="button" class="link" id="forget">Forget the files</button>' : "") + "</p>";
   }
 
   function renderValue(field, value) {
@@ -749,6 +754,28 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
   let loadError = "";
   let lastPage = "";  // the last search or macro page, to go back to after a load
 
+  // The Firefox add-on defines macroSearchHost before this script (issue #21).
+  // It keeps the files in storage.local, but only after the colleague opts in.
+  const host = window.macroSearchHost || null;
+  let remember = false;    // the colleague wants the files remembered
+  let remembered = false;  // the host has the files now
+
+  // Save the loaded files, or remove the saved files, to match `remember`.
+  async function syncRemembered() {
+    if (!host) return;
+    try {
+      if (remember && loaded.macros) {
+        await host.remember(loaded.macros, loaded.groups);
+        remembered = true;
+      } else if (!remember && remembered) {
+        await host.forget();
+        remembered = false;
+      }
+    } catch (e) {
+      loadError = `Firefox could not ${remember ? "remember" : "forget"} the files: ${e.message}`;
+    }
+  }
+
   function renderLoad() {
     document.title = "Zendesk macros";
     const have = [loaded.macros && `macros.json (${loaded.macros.macros.length} macros)`,
@@ -760,6 +787,10 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       '<p><input type="file" id="files" accept=".json,application/json" multiple></p>' +
       (have.length ? `<p class="meta">Loaded: ${esc(have.join(", "))}</p>` : "") +
       (loaded.macros ? '<p><button type="button" id="show">Search the macros</button></p>' : "") +
+      (host ? `<p><label><input type="checkbox" id="remember"${remember ? " checked" : ""}> ` +
+        "Remember the files on this computer</label></p>" +
+        '<p class="meta">Firefox keeps remembered files in your profile, not encrypted, ' +
+        "until you click Forget the files or remove the add-on.</p>" : "") +
       '<p class="meta">The files stay on this computer. This page sends nothing over the network.</p>' +
       (loadError ? `<p class="error">${esc(loadError)}</p>` : "") + "</div>";
   }
@@ -784,6 +815,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       }
     }
     loadError = errors.join("\n");
+    await syncRemembered();
     if (loaded.macros) {
       useDocuments(loaded.macros, loaded.groups);
       if (stay) { route(true); return; }
@@ -827,10 +859,18 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
   app.addEventListener("change", (event) => {
     if (event.target.id === "files") loadFiles([...event.target.files]);
     if (event.target.id === "groups-file") loadFiles([...event.target.files], true);
+    if (event.target.id === "remember") {
+      remember = event.target.checked;
+      syncRemembered().then(() => route(true));
+    }
   });
   app.addEventListener("click", (event) => {
     if (event.target.id === "reload") location.hash = "#/load";
     if (event.target.id === "show") location.hash = lastPage || "#/";
+    if (event.target.id === "forget") {
+      remember = false;
+      syncRemembered().then(() => route(true));
+    }
   });
   // A click on a "Copy" button copies its data-copy text (macro_search.py: COPY_SCRIPT).
   document.addEventListener("click", (event) => {
@@ -876,7 +916,18 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     parseFilters, parseSort, defaultSort, nextSort, searchQuery,
   });
 
-  route();
+  if (host) {
+    // The add-on: show the remembered files, if the colleague chose to keep them.
+    host.restore().then((docs) => {
+      if (!docs) return;
+      loaded.macros = docs.macros;
+      loaded.groups = docs.groups;
+      remember = remembered = true;
+      useDocuments(loaded.macros, loaded.groups);
+    }, (e) => { loadError = `Firefox could not read the remembered files: ${e.message}`; }).then(() => route());
+  } else {
+    route();
+  }
 })();
 </script>
 </body>
