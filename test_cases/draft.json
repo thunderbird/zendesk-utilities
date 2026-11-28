@@ -1,0 +1,2021 @@
+{
+ "comment": "Shared test cases for the Python and JavaScript macro draft rules (issue #25). The macros are made up. Regenerate the expected values only after you check that a change is intended.",
+ "macros": [
+  {
+   "id": 42980135784467,
+   "title": "Thundermail::Category::Subcategory::New macro template",
+   "description": "Clone me",
+   "active": true,
+   "restriction": {
+    "type": "Group",
+    "id": 1,
+    "ids": [
+     1,
+     2
+    ]
+   },
+   "actions": [
+    {
+     "field": "brand_id",
+     "value": "38173138875795"
+    },
+    {
+     "field": "custom_status_id",
+     "value": "33974533354003"
+    },
+    {
+     "field": "comment_mode_is_public",
+     "value": "true"
+    },
+    {
+     "field": "comment_value_html",
+     "value": "<p>Hello {{ticket.requester.first_name}},</p><p>&nbsp;</p>"
+    },
+    {
+     "field": "current_tags",
+     "value": "macro_x_template"
+    },
+    {
+     "field": "group_id",
+     "value": "current_groups"
+    },
+    {
+     "field": "assignee_id",
+     "value": "current_user"
+    }
+   ]
+  },
+  {
+   "id": 50467223418771,
+   "title": "Thunderbird App Store Reviews::Category::Subcategory::New macro template",
+   "description": "Clone me",
+   "active": true,
+   "restriction": {
+    "type": "Group",
+    "id": 1,
+    "ids": [
+     1,
+     2
+    ]
+   },
+   "actions": [
+    {
+     "field": "brand_id",
+     "value": "48140619564819"
+    },
+    {
+     "field": "custom_status_id",
+     "value": "33974533354003"
+    },
+    {
+     "field": "comment_mode_is_public",
+     "value": "true"
+    },
+    {
+     "field": "comment_value_html",
+     "value": "<p>Hi there,</p>"
+    },
+    {
+     "field": "current_tags",
+     "value": "macro_x_template"
+    },
+    {
+     "field": "group_id",
+     "value": "current_groups"
+    },
+    {
+     "field": "assignee_id",
+     "value": "current_user"
+    }
+   ]
+  },
+  {
+   "id": 900,
+   "title": "Thundermail::Category::Subcategory::New macro template",
+   "description": "Clone me",
+   "active": true,
+   "restriction": {
+    "type": "Group",
+    "id": 1,
+    "ids": [
+     1,
+     2
+    ]
+   },
+   "actions": [
+    {
+     "field": "brand_id",
+     "value": "38173138875795"
+    },
+    {
+     "field": "custom_status_id",
+     "value": "33974533354003"
+    },
+    {
+     "field": "comment_mode_is_public",
+     "value": "true"
+    },
+    {
+     "field": "comment_value_html",
+     "value": "<p>Hello {{ticket.requester.first_name}},</p><p>&nbsp;</p>"
+    },
+    {
+     "field": "current_tags",
+     "value": "macro_x_template"
+    },
+    {
+     "field": "group_id",
+     "value": "current_groups"
+    },
+    {
+     "field": "assignee_id",
+     "value": "current_user"
+    },
+    {
+     "field": "comment_value",
+     "value": "plain fallback"
+    }
+   ]
+  },
+  {
+   "id": 901,
+   "title": "Thundermail::Category::Subcategory::New macro template",
+   "description": "Clone me",
+   "active": true,
+   "restriction": {
+    "type": "Group",
+    "id": 1,
+    "ids": [
+     1,
+     2
+    ]
+   },
+   "actions": [
+    {
+     "field": "brand_id",
+     "value": "38173138875795"
+    },
+    {
+     "field": "custom_status_id",
+     "value": "33974533354003"
+    },
+    {
+     "field": "comment_mode_is_public",
+     "value": "true"
+    },
+    {
+     "field": "comment_value_html",
+     "value": "<p>Hello {{ticket.requester.first_name}},</p><p>&nbsp;</p>"
+    },
+    {
+     "field": "group_id",
+     "value": "current_groups"
+    },
+    {
+     "field": "assignee_id",
+     "value": "current_user"
+    }
+   ]
+  },
+  {
+   "id": 902,
+   "title": "Thundermail::Accounts - Existing macro",
+   "description": "Clone me",
+   "active": true,
+   "restriction": {
+    "type": "Group",
+    "id": 1,
+    "ids": [
+     1,
+     2
+    ]
+   },
+   "actions": [
+    {
+     "field": "brand_id",
+     "value": "38173138875795"
+    },
+    {
+     "field": "custom_status_id",
+     "value": "33974533354003"
+    },
+    {
+     "field": "comment_mode_is_public",
+     "value": "true"
+    },
+    {
+     "field": "comment_value_html",
+     "value": "<p>Hello {{ticket.requester.first_name}},</p><p>&nbsp;</p>"
+    },
+    {
+     "field": "current_tags",
+     "value": "macro_x_template"
+    },
+    {
+     "field": "group_id",
+     "value": "current_groups"
+    },
+    {
+     "field": "assignee_id",
+     "value": "current_user"
+    }
+   ]
+  }
+ ],
+ "slug": [
+  {
+   "text": "Thundermail::Appointment - Adding calendars",
+   "slug": "thundermail_appointment_adding_calendars"
+  },
+  {
+   "text": "  A  b--C  ",
+   "slug": "a_b_c"
+  },
+  {
+   "text": "Café über ß",
+   "slug": "caf_ber"
+  },
+  {
+   "text": "___",
+   "slug": ""
+  },
+  {
+   "text": "x",
+   "slug": "x"
+  }
+ ],
+ "make_tag": [
+  {
+   "brand": "thundermail",
+   "name": "Thundermail::Appointment - Adding calendars",
+   "tag": "macro_thundermail_appointment_adding_calendars"
+  },
+  {
+   "brand": "tfa",
+   "name": "No separator",
+   "tag": "macro_tfa_no_separator"
+  },
+  {
+   "brand": "donors",
+   "name": "Donors::A::B - C d",
+   "tag": "macro_donors_a_b_c_d"
+  }
+ ],
+ "strip_en_us": [
+  {
+   "html": "<a href=\"https://support.tb.pro/hc/en-us/articles/1\">x</a>",
+   "result": "<a href=\"https://support.tb.pro/hc/articles/1\">x</a>"
+  },
+  {
+   "html": "support.mozilla.org/en-US/kb/x and /hc/EN-US/",
+   "result": "support.mozilla.org/kb/x and /hc/"
+  },
+  {
+   "html": "/hc/en-us-x/ and /hc/en-us",
+   "result": "/hc/en-us-x/ and /hc/en-us"
+  }
+ ],
+ "word_count": [
+  {
+   "html": "<p>one two</p><p>three</p>",
+   "count": 3
+  },
+  {
+   "html": "a b\tc\nd",
+   "count": 4
+  },
+  {
+   "html": "",
+   "count": 0
+  },
+  {
+   "html": "<b>bold</b>text",
+   "count": 2
+  }
+ ],
+ "repr": [
+  {
+   "text": "plain",
+   "repr": "'plain'"
+  },
+  {
+   "text": "it's",
+   "repr": "\"it's\""
+  },
+  {
+   "text": "both ' and \"",
+   "repr": "'both \\' and \"'"
+  },
+  {
+   "text": "back\\slash",
+   "repr": "'back\\\\slash'"
+  },
+  {
+   "text": "tab\tnew\nline",
+   "repr": "'tab\\tnew\\nline'"
+  },
+  {
+   "text": "nul\u0000 and   and 　 and é",
+   "repr": "'nul\\x00 and \\u2028 and \\u3000 and é'"
+  }
+ ],
+ "text_to_html": [
+  {
+   "text": "One paragraph.",
+   "html": "<p>One paragraph.</p>"
+  },
+  {
+   "text": "First line\nsecond line\n\nNew paragraph.\r\n\r\nThird.",
+   "html": "<p>First line<br>second line</p><p>New paragraph.</p><p>Third.</p>"
+  },
+  {
+   "text": "See https://support.tb.pro/hc/en-us/articles/1-imap, then reply.",
+   "html": "<p>See <a href=\"https://support.tb.pro/hc/en-us/articles/1-imap\">https://support.tb.pro/hc/en-us/articles/1-imap</a>, then reply.</p>"
+  },
+  {
+   "text": "Links: (https://a.example/x?y=1&z=2) and https://b.example/end.",
+   "html": "<p>Links: (<a href=\"https://a.example/x?y=1&amp;z=2\">https://a.example/x?y=1&amp;z=2</a>) and <a href=\"https://b.example/end\">https://b.example/end</a>.</p>"
+  },
+  {
+   "text": "<b>not html</b> & \"quotes\" 'single'",
+   "html": "<p>&lt;b&gt;not html&lt;/b&gt; &amp; \"quotes\" 'single'</p>"
+  },
+  {
+   "text": "   \n\n  ",
+   "html": ""
+  },
+  {
+   "text": "Fill [[COUNTRY]] and {{ticket.requester.first_name}}",
+   "html": "<p>Fill [[COUNTRY]] and {{ticket.requester.first_name}}</p>"
+  }
+ ],
+ "sanitize_html": [
+  {
+   "html": "<p>Hi&nbsp;<b>there</b></p><p>Bye</p><script>x()</script>",
+   "result": "<p>Hi <b>there</b></p><p>Bye</p>"
+  },
+  {
+   "html": "<P CLASS=a>Upper <STRONG>case</STRONG></P>",
+   "result": "<p>Upper <strong>case</strong></p>"
+  },
+  {
+   "html": "<p>Go <a href=\"https://example.org/a?b=1&amp;c=2\" target=\"_blank\" onclick=\"x()\">here</a></p>",
+   "result": "<p>Go <a href=\"https://example.org/a?b=1&amp;c=2\">here</a></p>"
+  },
+  {
+   "html": "<a href=\"javascript:alert(1)\">run</a> <a href=\"mailto:a@example.org\">mail</a> <a href=\"/relative\">rel</a> <a>none</a>",
+   "result": "run <a href=\"mailto:a@example.org\">mail</a> rel none"
+  },
+  {
+   "html": "<div><span>Inner</span> text</div><br/><hr>",
+   "result": "Inner text<br><hr>"
+  },
+  {
+   "html": "<style>p{color:red}</style><p>Styled</p><!-- comment --><noscript><p>hidden</p></noscript>",
+   "result": "<p>Styled</p>"
+  },
+  {
+   "html": "<ul><li>one</li><li></li><li>two</li></ul><p> </p><h2>Title</h2><h5>small</h5>",
+   "result": "<ul><li>one</li><li>two</li></ul><h2>Title</h2>small"
+  },
+  {
+   "html": "<nav><a href='https://x.example'>menu</a></nav><p>A &lt;tag&gt; &amp; &quot;q&quot; &#x27;s&#39;</p>",
+   "result": "<p>A &lt;tag&gt; &amp; \"q\" 's'</p>"
+  },
+  {
+   "html": "<p>a</p>\n\n\n<p>b</p>\n",
+   "result": "<p>a</p>\n<p>b</p>"
+  },
+  {
+   "html": "<table><tr><td>cell</td></tr></table>",
+   "result": "cell"
+  },
+  {
+   "html": "<script>if (a < b) { x('</p>') }</script><p>after</p>",
+   "result": "<p>after</p>"
+  },
+  {
+   "html": "plain text with & and <3",
+   "result": "plain text with &amp; and &lt;3"
+  },
+  {
+   "html": "<p>Line<br>break</p><pre>code  spaced</pre><blockquote>q</blockquote>",
+   "result": "<p>Line<br>break</p><pre>code  spaced</pre><blockquote>q</blockquote>"
+  },
+  {
+   "html": "<a href=\" https://spaces.example \">trimmed</a>",
+   "result": "<a href=\"https://spaces.example\">trimmed</a>"
+  },
+  {
+   "html": "<p>€ &euro; &copy &unknown; &#8364;</p>",
+   "result": "<p>€ € © &amp;unknown; €</p>"
+  }
+ ],
+ "greeting": [
+  {
+   "template": {
+    "id": 42980135784467,
+    "title": "Thundermail::Category::Subcategory::New macro template",
+    "description": "Clone me",
+    "active": true,
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    },
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>Hello {{ticket.requester.first_name}},</p><p>&nbsp;</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_x_template"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ]
+   },
+   "greeting": "<p>Hello {{ticket.requester.first_name}},</p>"
+  },
+  {
+   "template": {
+    "id": 50467223418771,
+    "title": "Thunderbird App Store Reviews::Category::Subcategory::New macro template",
+    "description": "Clone me",
+    "active": true,
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    },
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "48140619564819"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>Hi there,</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_x_template"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ]
+   },
+   "greeting": ""
+  },
+  {
+   "template": {
+    "id": 5,
+    "title": "Thundermail::Category::Subcategory::New macro template",
+    "description": "Clone me",
+    "active": true,
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    },
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "  <p>Dear {{ticket.requester.name}}!</p><p>x</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_x_template"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ]
+   },
+   "greeting": "<p>Dear {{ticket.requester.name}}!</p>"
+  },
+  {
+   "template": {
+    "id": 6,
+    "title": "Thundermail::Category::Subcategory::New macro template",
+    "description": "Clone me",
+    "active": true,
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    },
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p><b>Hello</b> {{ticket.requester.first_name}}</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_x_template"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ]
+   },
+   "greeting": ""
+  }
+ ],
+ "check_macro": [
+  {
+   "label": "good",
+   "macro": {
+    "title": "Thundermail::Accounts - POP3 support",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>We do not support POP3.</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_pop3_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": []
+  },
+  {
+   "label": "existing title",
+   "macro": {
+    "title": "Thundermail::Accounts - Existing macro",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>We do not support POP3.</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_pop3_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [
+    "thundermail::accounts - existing macro"
+   ],
+   "problems": [
+    {
+     "rule": 1,
+     "message": "a macro named 'Thundermail::Accounts - Existing macro' already exists",
+     "blocking": true
+    }
+   ]
+  },
+  {
+   "label": "bad name",
+   "macro": {
+    "title": "No category name",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>We do not support POP3.</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_pop3_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 2,
+     "message": "name 'No category name' does not match 'Category::Subcategory - Macro name'",
+     "blocking": true
+    }
+   ]
+  },
+  {
+   "label": "quote in name",
+   "macro": {
+    "title": "Bad 'name'",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>We do not support POP3.</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_pop3_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 2,
+     "message": "name \"Bad 'name'\" does not match 'Category::Subcategory - Macro name'",
+     "blocking": true
+    }
+   ]
+  },
+  {
+   "label": "empty description",
+   "macro": {
+    "title": "Thundermail::Accounts - POP3 support",
+    "description": "  ",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>We do not support POP3.</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_pop3_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 3,
+     "message": "the description is empty",
+     "blocking": true
+    }
+   ]
+  },
+  {
+   "label": "no reply",
+   "macro": {
+    "title": "Thundermail::Accounts - POP3 support",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "  "
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_pop3_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 4,
+     "message": "the macro adds no reply",
+     "blocking": true
+    }
+   ]
+  },
+  {
+   "label": "long reply",
+   "macro": {
+    "title": "Thundermail::Accounts - POP3 support",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 word33 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 word45 word46 word47 word48 word49 word50 word51 word52 word53 word54 word55 word56 word57 word58 word59 word60 word61 word62 word63 word64 word65 word66 word67 word68 word69 word70 word71 word72 word73 word74 word75 word76 word77 word78 word79 word80 word81 word82 word83 word84 word85 word86 word87 word88 word89 word90 word91 word92 word93 word94 word95 word96 word97 word98 word99 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149 word150 word151 word152 word153 word154 word155 word156 word157 word158 word159 word160 word161 word162 word163 word164 word165 word166 word167 word168 word169 word170 word171 word172 word173 word174 word175 word176 word177 word178 word179 word180 word181 word182 word183 word184 word185 word186 word187 word188 word189 word190 word191 word192 word193 word194 word195 word196 word197 word198 word199 word200 word201 word202 word203 word204 word205 word206 word207 word208 word209 word210 word211 word212 word213 word214 word215 word216 word217 word218 word219 word220 word221 word222 word223 word224 word225 word226 word227 word228 word229 word230 word231 word232 word233 word234 word235 word236 word237 word238 word239 word240 word241 word242 word243 word244 word245 word246 word247 word248 word249 word250 word251 word252 word253 word254 word255 word256 word257 word258 word259</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_pop3_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 4,
+     "message": "the reply has 260 words; link to a Knowledge Base article for long instructions",
+     "blocking": false
+    }
+   ]
+  },
+  {
+   "label": "markers",
+   "macro": {
+    "title": "Thundermail::Accounts - POP3 support",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>[[COUNTRY]] then [[AMOUNT]] and [[COUNTRY]]</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_pop3_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 0,
+     "message": "the reply has fill-in markers that agents must replace before sending: [[AMOUNT]], [[COUNTRY]]",
+     "blocking": false
+    }
+   ]
+  },
+  {
+   "label": "en-us link",
+   "macro": {
+    "title": "Thundermail::Accounts - POP3 support",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<a href=\"https://support.tb.pro/hc/en-us/articles/1\">kb</a>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_pop3_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 5,
+     "message": "a Knowledge Base link contains an en-us segment",
+     "blocking": true
+    }
+   ]
+  },
+  {
+   "label": "wrong tag",
+   "macro": {
+    "title": "Thundermail::Accounts - POP3 support",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>We do not support POP3.</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_donors_x"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 6,
+     "message": "no tag in the format macro_thundermail_<macro_name>",
+     "blocking": true
+    }
+   ]
+  },
+  {
+   "label": "no tag",
+   "macro": {
+    "title": "Thundermail::Accounts - POP3 support",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>We do not support POP3.</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "plain"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 6,
+     "message": "no tag in the format macro_thundermail_<macro_name>",
+     "blocking": true
+    }
+   ]
+  },
+  {
+   "label": "missing actions",
+   "macro": {
+    "title": "A::B - C",
+    "description": "d",
+    "actions": [
+     {
+      "field": "comment_value",
+      "value": "Reply"
+     },
+     {
+      "field": "set_tags",
+      "value": "macro_any_tag other"
+     }
+    ]
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 7,
+     "message": "the macro does not set the brand",
+     "blocking": true
+    },
+    {
+     "rule": 7,
+     "message": "the macro does not set the ticket status",
+     "blocking": true
+    },
+    {
+     "rule": 7,
+     "message": "the macro does not set the comment mode",
+     "blocking": true
+    },
+    {
+     "rule": 7,
+     "message": "the macro does not set the group",
+     "blocking": true
+    }
+   ]
+  },
+  {
+   "label": "status instead of custom status",
+   "macro": {
+    "title": "Thundermail::Accounts - POP3 support",
+    "description": "Use for POP3 questions",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "status",
+      "value": "solved"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>We do not support POP3.</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_pop3_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "titles": [],
+   "problems": []
+  },
+  {
+   "label": "no brand",
+   "macro": {
+    "title": "A::B - C",
+    "description": "d",
+    "actions": [
+     {
+      "field": "current_tags",
+      "value": "macro_x_y"
+     }
+    ]
+   },
+   "titles": [],
+   "problems": [
+    {
+     "rule": 4,
+     "message": "the macro adds no reply",
+     "blocking": true
+    },
+    {
+     "rule": 7,
+     "message": "the macro does not set the brand",
+     "blocking": true
+    },
+    {
+     "rule": 7,
+     "message": "the macro does not set the ticket status",
+     "blocking": true
+    },
+    {
+     "rule": 7,
+     "message": "the macro does not set the comment mode",
+     "blocking": true
+    },
+    {
+     "rule": 7,
+     "message": "the macro does not set the group",
+     "blocking": true
+    }
+   ]
+  }
+ ],
+ "make_draft": [
+  {
+   "label": "good text",
+   "form": {
+    "brand": "thundermail",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [],
+   "draft": {
+    "title": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>Hello {{ticket.requester.first_name}},</p><p>We support IMAP.</p><p>See <a href=\"https://support.tb.pro/hc/articles/1-imap\">https://support.tb.pro/hc/articles/1-imap</a></p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_imap_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "template_id": 42980135784467,
+   "problems": [],
+   "ready": true
+  },
+  {
+   "label": "good html",
+   "form": {
+    "brand": "thundermail",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "",
+    "reply": "<p>We <b>support</b> IMAP. <a href=\"https://support.tb.pro/hc/en-us/articles/1\">Read</a>.</p>",
+    "format": "html",
+    "no_greeting": false
+   },
+   "errors": [],
+   "draft": {
+    "title": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>Hello {{ticket.requester.first_name}},</p><p>We <b>support</b> IMAP. <a href=\"https://support.tb.pro/hc/articles/1\">Read</a>.</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_imap_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "template_id": 42980135784467,
+   "problems": [],
+   "ready": true
+  },
+  {
+   "label": "own greeting",
+   "form": {
+    "brand": "thundermail",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "",
+    "reply": "Hi {{ticket.requester.first_name}},\n\nYes.",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [],
+   "draft": {
+    "title": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>Hi {{ticket.requester.first_name}},</p><p>Yes.</p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_imap_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "template_id": 42980135784467,
+   "problems": [],
+   "ready": true
+  },
+  {
+   "label": "no greeting",
+   "form": {
+    "brand": "thundermail",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": true
+   },
+   "errors": [],
+   "draft": {
+    "title": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>We support IMAP.</p><p>See <a href=\"https://support.tb.pro/hc/articles/1-imap\">https://support.tb.pro/hc/articles/1-imap</a></p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_imap_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "template_id": 42980135784467,
+   "problems": [],
+   "ready": true
+  },
+  {
+   "label": "own tag",
+   "form": {
+    "brand": "thundermail",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "macro_thundermail_custom",
+    "template": "",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [],
+   "draft": {
+    "title": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>Hello {{ticket.requester.first_name}},</p><p>We support IMAP.</p><p>See <a href=\"https://support.tb.pro/hc/articles/1-imap\">https://support.tb.pro/hc/articles/1-imap</a></p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_custom"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "template_id": 42980135784467,
+   "problems": [],
+   "ready": true
+  },
+  {
+   "label": "spaces in name",
+   "form": {
+    "brand": "thundermail",
+    "name": "  Thundermail::Accounts   -  IMAP  ",
+    "description": "  Use it.  ",
+    "tag": "",
+    "template": "",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [],
+   "draft": {
+    "title": "Thundermail::Accounts - IMAP",
+    "description": "Use it.",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>Hello {{ticket.requester.first_name}},</p><p>We support IMAP.</p><p>See <a href=\"https://support.tb.pro/hc/articles/1-imap\">https://support.tb.pro/hc/articles/1-imap</a></p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_imap"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "template_id": 42980135784467,
+   "problems": [],
+   "ready": true
+  },
+  {
+   "label": "bad name",
+   "form": {
+    "brand": "thundermail",
+    "name": "IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [],
+   "draft": {
+    "title": "IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>Hello {{ticket.requester.first_name}},</p><p>We support IMAP.</p><p>See <a href=\"https://support.tb.pro/hc/articles/1-imap\">https://support.tb.pro/hc/articles/1-imap</a></p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_imap_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "template_id": 42980135784467,
+   "problems": [
+    {
+     "rule": 2,
+     "message": "name 'IMAP support' does not match 'Category::Subcategory - Macro name'",
+     "blocking": true
+    }
+   ],
+   "ready": false
+  },
+  {
+   "label": "missing fields",
+   "form": {
+    "brand": "",
+    "name": " ",
+    "description": "",
+    "tag": "",
+    "template": "",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [
+    "Give the brand.",
+    "Give the name.",
+    "Give the description."
+   ],
+   "draft": null,
+   "template_id": null,
+   "problems": [],
+   "ready": false
+  },
+  {
+   "label": "brand without template",
+   "form": {
+    "brand": "donors",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [
+    "Donor Support has no team template yet. Give a template macro ID."
+   ],
+   "draft": null,
+   "template_id": null,
+   "problems": [],
+   "ready": false
+  },
+  {
+   "label": "template not a number",
+   "form": {
+    "brand": "thundermail",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "abc",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [
+    "The template must be a macro ID, for example 42980135784467."
+   ],
+   "draft": null,
+   "template_id": null,
+   "problems": [],
+   "ready": false
+  },
+  {
+   "label": "other template",
+   "form": {
+    "brand": "tfa",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [],
+   "draft": {
+    "title": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "48140619564819"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>We support IMAP.</p><p>See <a href=\"https://support.tb.pro/hc/articles/1-imap\">https://support.tb.pro/hc/articles/1-imap</a></p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_tfa_accounts_imap_support"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "template_id": 50467223418771,
+   "problems": [],
+   "ready": true
+  },
+  {
+   "label": "template of another brand",
+   "form": {
+    "brand": "tfa",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "42980135784467",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [
+    "Template 42980135784467 is not a Thunderbird App Store Reviews macro."
+   ],
+   "draft": null,
+   "template_id": 42980135784467,
+   "problems": [],
+   "ready": false
+  },
+  {
+   "label": "plain text fallback",
+   "form": {
+    "brand": "thundermail",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "900",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [
+    "Template 900 has a plain text fallback, which this script does not fill in."
+   ],
+   "draft": null,
+   "template_id": 900,
+   "problems": [],
+   "ready": false
+  },
+  {
+   "label": "template without tag",
+   "form": {
+    "brand": "thundermail",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "901",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [
+    "Template 901 must have a reply and a tag action."
+   ],
+   "draft": null,
+   "template_id": 901,
+   "problems": [],
+   "ready": false
+  },
+  {
+   "label": "empty html",
+   "form": {
+    "brand": "thundermail",
+    "name": "Thundermail::Accounts - IMAP support",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "",
+    "reply": "<script>x()</script>",
+    "format": "html",
+    "no_greeting": false
+   },
+   "errors": [
+    "The source has no reply text."
+   ],
+   "draft": null,
+   "template_id": 42980135784467,
+   "problems": [],
+   "ready": false
+  },
+  {
+   "label": "existing title",
+   "form": {
+    "brand": "thundermail",
+    "name": "Thundermail::Accounts - Existing macro",
+    "description": "Use for IMAP questions. Example: #1234",
+    "tag": "",
+    "template": "",
+    "reply": "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap",
+    "format": "text",
+    "no_greeting": false
+   },
+   "errors": [],
+   "draft": {
+    "title": "Thundermail::Accounts - Existing macro",
+    "description": "Use for IMAP questions. Example: #1234",
+    "active": true,
+    "actions": [
+     {
+      "field": "brand_id",
+      "value": "38173138875795"
+     },
+     {
+      "field": "custom_status_id",
+      "value": "33974533354003"
+     },
+     {
+      "field": "comment_mode_is_public",
+      "value": "true"
+     },
+     {
+      "field": "comment_value_html",
+      "value": "<p>Hello {{ticket.requester.first_name}},</p><p>We support IMAP.</p><p>See <a href=\"https://support.tb.pro/hc/articles/1-imap\">https://support.tb.pro/hc/articles/1-imap</a></p>"
+     },
+     {
+      "field": "current_tags",
+      "value": "macro_thundermail_accounts_existing_macro"
+     },
+     {
+      "field": "group_id",
+      "value": "current_groups"
+     },
+     {
+      "field": "assignee_id",
+      "value": "current_user"
+     }
+    ],
+    "restriction": {
+     "type": "Group",
+     "id": 1,
+     "ids": [
+      1,
+      2
+     ]
+    }
+   },
+   "template_id": 42980135784467,
+   "problems": [
+    {
+     "rule": 1,
+     "message": "a macro named 'Thundermail::Accounts - Existing macro' already exists",
+     "blocking": true
+    }
+   ],
+   "ready": false
+  }
+ ]
+}

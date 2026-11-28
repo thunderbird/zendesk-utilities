@@ -22,6 +22,7 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 import macro_search as ms  # noqa: E402
+import new_macro as nm  # noqa: E402
 
 def macro(i, title, reply="", tags="", active=True, groups=None, extra=(), description="", plain=False):
     acts = []
@@ -130,6 +131,10 @@ linked_texts = ["Our page (https://example.org/a), more", "x (https://a.example)
                 "run (javascript:alert(1)) and ftp://a.example", "form (https://f.example/?t={{ticket.id}}&c=[[COUNTRY]])",
                 "HTTPS://UPPER.example/ and https:// alone and https://.", "<b>https://a.example/\"onmouseover=x</b>",
                 "no links {{dc.sig}} [[DATE]]"]
+similar_texts = ["Thundermail::Aliases - Delete Identity setup for every alias", "zebra zebrafish word unique",
+                 "Refund request for a donation with the card", "Translate emails with an add-on translator",
+                 "Nothing here matches anything", "Cafe closing bye {{dc.signature_block}} identity",
+                 "Hello thanks please ticket requester", "roadmap mobile application roadmaps"]
 doc = {
     "comment": "Shared test cases for macro_search.py and macro_search.html (issue #9). The macros are made up. "
                "Regenerate the expected values only after you check that a change is intended.",
@@ -151,6 +156,8 @@ doc = {
     "next_sort": [{"current": c, "column": col, "sort": ms.next_sort(c, col)}
                   for c in ("", "title", "-title", "-updated") for col in ms.SORTS],
     "search_query": [{"args": list(a), "query": ms.search_query(*a)} for a in query_inputs],
+    # Issue #25: new_macro.similar_macros(), which the add-on's draft page repeats.
+    "similar": [{"text": t, "ids": [m["id"] for m in nm.similar_macros(index, t)]} for t in similar_texts],
 }
 out = REPO / "test_cases" / "search.json"
 out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -163,4 +170,5 @@ for t in linked_texts: print("linked:", ms.linked(t))
 for qq in ("roadmaps", "forms example"):
     for r in next(c for c in cases if c["q"] == qq)["results"]: print("snippet:", qq, r["id"], r["snippet_html"])
 print("categories:", index.category_choices())
+for c in doc["similar"]: print("similar:", c["text"], "->", c["ids"])
 for r in next(c for c in cases if c["q"] == "refund")["results"]: print("refund:", r["title_html"], "|", r["snippet_html"])

@@ -278,7 +278,7 @@ def addon_draft(draft: dict, template_id: int) -> str:
     }, ensure_ascii=False)
 
 
-def render_form(app: App, form: Form, focus_reply: bool = False) -> str:
+def render_form(app: App, form: Form) -> str:
     brands = "".join(
         f'<option value="{esc(key)}"{" selected" if form.brand == key else ""}>{esc(b.name)}'
         + ("" if b.template_id else " (no template: give one below)") + "</option>"
@@ -300,7 +300,7 @@ def render_form(app: App, form: Form, focus_reply: bool = False) -> str:
         '<label for="url">URL <span class="hint">a public Knowledge Base article or web page</span></label>'
         f'<input type="url" id="url" name="url" value="{esc(form.url)}" placeholder="https://support.tb.pro/hc/en-us/articles/...">'
         '<label for="reply">Reply</label>'
-        f'<textarea id="reply" name="reply"{" autofocus" if focus_reply else ""}>{esc(form.reply)}</textarea>'
+        f'<textarea id="reply" name="reply">{esc(form.reply)}</textarea>'
         f'<p>{formats}</p></fieldset>'
         '<details><summary>More options</summary>'
         '<label for="tag">Tag <span class="hint">empty: macro_&lt;service&gt;_&lt;name&gt; from the name</span></label>'
@@ -374,20 +374,13 @@ def render_result(app: App, res: Result) -> str:
     return "".join(out)
 
 
-# The add-on menu item "Create a macro draft from this text" copies the text
-# of a text box and opens /?from=addon&format=text or html (issue #23).
-FROM_ADDON = ('<p class="fast">The Firefox add-on copied the text. Click in the Reply box below, and press '
-              "Command+V (Ctrl+V on Windows and Linux). Then fill in the brand, the name, and the "
-              "description.</p>")
-
-
-def render_page(app: App, form: Form, res: Result | None = None, from_addon: bool = False) -> str:
+def render_page(app: App, form: Form, res: Result | None = None) -> str:
     count = f"{len(app.macros)} macros"
     exported = ms.export_label(app.index.exported_at)
     if exported:
         count += f" · {exported}"
     body = (f'<h1>New Zendesk macro</h1><p class="count">{esc(count)}. This app never sends '
-            "anything to Zendesk.</p>" + (FROM_ADDON if from_addon else "") + render_form(app, form, from_addon)
+            "anything to Zendesk.</p>" + render_form(app, form)
             + (render_result(app, res) if res else ""))
     return page("New Zendesk macro", body)
 
@@ -410,14 +403,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.host_ok():
             return self.reply(403, page("Forbidden", "<h1>Forbidden</h1>"))
-        url = urlsplit(self.path)
-        if url.path != "/":
+        if urlsplit(self.path).path != "/":
             return self.reply(404, page("Not found", '<h1>Not found</h1><p><a href="/">New macro</a></p>'))
-        # Only the reply format and a notice come from the address, never text.
-        params = parse_qs(url.query)
-        fmt = "html" if params.get("format") == ["html"] else "text"
-        return self.reply(200, render_page(self.server.app, Form(format=fmt),
-                                           from_addon=params.get("from") == ["addon"]))
+        return self.reply(200, render_page(self.server.app, Form()))
 
     def do_POST(self):
         # The Origin check blocks cross-site form posts: another web site can

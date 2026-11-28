@@ -74,6 +74,11 @@ class SharedCases(unittest.TestCase):
         for case in CASES["search_query"]:
             self.assertEqual(ms.search_query(*case["args"]), case["query"])
 
+    def test_similar_macros(self):
+        import new_macro as nm
+        for case in CASES["similar"]:
+            self.assertEqual([m["id"] for m in nm.similar_macros(self.index, case["text"])], case["ids"])
+
 
 if __name__ == "__main__":
     unittest.main()

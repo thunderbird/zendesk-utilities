@@ -207,18 +207,6 @@ class Server(AppTestCase):
         self.assertIn("%23ff1493", app_mod.FAVICON)
         self.assertIn('<form class="draft" method="post" action="/">', body)
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
-        self.assertNotIn("The Firefox add-on copied the text.", body)
-
-    def test_form_page_after_the_add_on_copied_a_text_box(self):
-        res, body = self.request("GET", path="/?from=addon&format=html")
-        self.assertEqual(res.status, 200)
-        self.assertIn("The Firefox add-on copied the text.", body)
-        self.assertIn('<textarea id="reply" name="reply" autofocus></textarea>', body)
-        self.assertIn('<input type="radio" name="format" value="html" checked>', body)
-        # Only "html" chooses HTML. The address never fills in text.
-        res, body = self.request("GET", path="/?from=addon&format=bogus&reply=hello")
-        self.assertIn('<input type="radio" name="format" value="text" checked>', body)
-        self.assertIn('<textarea id="reply" name="reply" autofocus></textarea>', body)
 
     def test_post_from_own_page_makes_a_draft(self):
         res, body = self.request("POST", urlencode(GOOD))

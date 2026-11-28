@@ -32,6 +32,7 @@ import build_firefox_addon as build
 
 HERE = Path(__file__).parent
 CASES = json.loads((HERE / "test_cases" / "search.json").read_text(encoding="utf-8"))
+DRAFT_CASES = json.loads((HERE / "test_cases" / "draft.json").read_text(encoding="utf-8"))
 SOURCE = (HERE / "macro_search.html").read_text(encoding="utf-8")
 FIREFOX = Path(os.environ.get("FIREFOX", "/Applications/Firefox.app/Contents/MacOS/firefox"))
 ADDON_ID = "zendesk-macro-search@thunderbird.net"
@@ -51,10 +52,8 @@ class Build(unittest.TestCase):
 
     def test_no_host_permission(self):
         # activeTab gives access to a ticket tab only after the menu item or the shortcut (issue #22).
-        # clipboardRead: "Fill in the copied macro draft" reads the draft, and clipboardWrite:
-        # "Create a macro draft from this text" copies a text box (issue #23).
-        self.assertEqual(self.manifest["permissions"],
-                         ["storage", "menus", "activeTab", "scripting", "clipboardRead", "clipboardWrite"])
+        # clipboardRead: "Fill in the copied macro draft" reads a draft of new_macro_app.py (issue #23).
+        self.assertEqual(self.manifest["permissions"], ["storage", "menus", "activeTab", "scripting", "clipboardRead"])
         self.assertEqual(self.manifest["background"]["scripts"],
                          ["apply_macro.js", "fill_draft.js", "draft_text.js", "background.js"])
         # On macOS, Firefox reads Option+Shift+M as the typed character "Â", and
@@ -84,18 +83,18 @@ class Build(unittest.TestCase):
         page = (self.out / "search.html").read_text()
         self.assertEqual((self.out / "search.js").read_text(), build.SCRIPT.search(SOURCE).group(1))
         self.assertEqual(re.findall(r"<script[^>]*>", page),
-                         ['<script src="host.js">', '<script src="search.js">'])
+                         ['<script src="macro_draft.js">', '<script src="host.js">', '<script src="search.js">'])
         self.assertNotIn("<script>", page)
         self.assertNotRegex(page, r"<[^>]+\son[a-z]+=")
         # Except for the scripts and the CSP, the page is macro_search.html.
         page = page.replace("<!-- Made by build_firefox_addon.py from macro_search.html. Do not edit. -->\n", "", 1)
-        page = page.replace('<script src="host.js"></script><script src="search.js"></script>', "SCRIPT")
+        page = page.replace(build.PAGE_SCRIPTS, "SCRIPT")
         self.assertEqual(page.replace("script-src 'self'", "CSP"),
                          build.CSP_HASH.sub("CSP", build.SCRIPT.sub("SCRIPT", SOURCE)))
 
     def test_only_host_js_uses_browser_storage(self):
         for name in ("search.js", "background.js", "apply_macro.js"):
-            self.assertNotIn("browser.storage", (self.out / name).read_text())
+            self.assertNotIn("browser.storage.local", (self.out / name).read_text())
 
     def test_background_never_submits_or_calls_the_api(self):
         for name in ("background.js", "apply_macro.js", "fill_draft.js", "draft_text.js"):
@@ -107,7 +106,8 @@ class Build(unittest.TestCase):
     def test_xpi_holds_the_files(self):
         with zipfile.ZipFile(self.xpi) as z:
             self.assertEqual(sorted(z.namelist()), sorted(p.name for p in self.out.iterdir()))
-        for name in ("apply_macro.js", "fill_draft.js", "draft_text.js", "background.js", "host.js", "icon.svg"):
+        for name in ("apply_macro.js", "fill_draft.js", "draft_text.js", "macro_draft.js", "background.js",
+                     "host.js", "icon.svg"):
             self.assertTrue((self.out / name).is_file())
 
     def test_refuses_to_delete_another_folder(self):
@@ -167,6 +167,12 @@ class Bidi:
             raise RuntimeError(res["exceptionDetails"]["text"])
         value = res["result"].get("value")
         return None if value is None else json.loads(value)
+
+    def run(self, source):
+        """Run a script as it is, for example to load a file into the page."""
+        res = self.cmd("script.evaluate", expression=source, target={"context": self.context}, awaitPromise=False)
+        if res["type"] != "success":
+            raise RuntimeError(res["exceptionDetails"]["text"])
 
     def wait(self, expression, timeout=10):
         end = time.monotonic() + timeout
@@ -437,10 +443,11 @@ class AddonInFirefox(unittest.TestCase):
         if select:
             self.ff.js(select)
         script = (HERE / "firefox_addon" / "draft_text.js").read_text()
-        result = self.ff.js(f"(() => {{ {script}\n return copyEditableText({json.dumps(element_id)}); }})()")
-        return result, self.ff.js("window.copied")
+        result = self.ff.js(f"(() => {{ {script}\n return readEditableText({json.dumps(element_id)}); }})()")
+        text = result.pop("text", None)
+        return result, [text] if text is not None else []
 
-    def test_9_copy_a_text_box_for_a_new_draft(self):
+    def test_9_read_a_text_box_for_a_new_draft(self):
         self.assertEqual(self.copy_text("area"), ({"ok": True, "format": "text"},
                                                  ["Hello, plain text.\n\nSecond paragraph."]))
         self.assertEqual(self.copy_text("area", "document.getElementById('area').setSelectionRange(7, 12)"),
@@ -459,6 +466,103 @@ class AddonInFirefox(unittest.TestCase):
             self.assertFalse(result["ok"])
             self.assertIn(words, result["message"])
             self.assertEqual(copied, [])
+
+
+    # --- the JavaScript draft rules (issue #25) -----------------------------------
+
+    def draft_js(self, expression):
+        """Evaluate an expression with window.macroDraft of macro_draft.js in a plain page."""
+        page = (HERE / "test_cases" / "fake_text_boxes.html").resolve().as_uri()
+        if not self.ff.js("!!window.macroDraft"):
+            self.ff.cmd("browsingContext.navigate", context=self.ff.context, url=page, wait="complete")
+            self.ff.run((HERE / "firefox_addon" / "macro_draft.js").read_text())
+        return self.ff.js(f"(() => {{ const d = window.macroDraft; return {expression}; }})()")
+
+    def test_draft_rules_match_python(self):
+        c = DRAFT_CASES
+        self.ff.cmd("browsingContext.navigate", context=self.ff.context, url="about:blank", wait="complete")
+        for key, fn, args, want in (("slug", "slug", ["text"], "slug"), ("strip_en_us", "stripEnUs", ["html"], "result"),
+                                    ("word_count", "wordCount", ["html"], "count"), ("repr", "pyRepr", ["text"], "repr"),
+                                    ("text_to_html", "textToHtml", ["text"], "html"),
+                                    ("sanitize_html", "sanitizeHtml", ["html"], "result"),
+                                    ("greeting", "greeting", ["template"], "greeting")):
+            got = self.draft_js(f"{json.dumps(c[key])}.map(x => d.{fn}({', '.join('x.' + a for a in args)}))")
+            for case, value in zip(c[key], got):
+                with self.subTest(key=key, case=case[args[0]] if args[0] != "template" else case[args[0]]["id"]):
+                    self.assertEqual(value, case[want])
+        got = self.draft_js(f"{json.dumps(c['make_tag'])}.map(x => d.makeTag(d.BRANDS[x.brand], x.name))")
+        self.assertEqual(got, [x["tag"] for x in c["make_tag"]])
+        got = self.draft_js(f"{json.dumps(c['check_macro'])}.map(x => d.checkMacro(x.macro, new Set(x.titles)))")
+        for case, value in zip(c["check_macro"], got):
+            with self.subTest(check=case["label"]):
+                self.assertEqual(value, case["problems"])
+
+    def test_make_draft_matches_python(self):
+        c = DRAFT_CASES
+        self.ff.cmd("browsingContext.navigate", context=self.ff.context, url="about:blank", wait="complete")
+        titles = sorted({m["title"].lower() for m in c["macros"] if m.get("title")})
+        got = self.draft_js(f"{json.dumps(c['make_draft'])}.map(x => {{ const r = d.makeDraft(x.form, "
+                            f"{json.dumps(c['macros'])}, new Set({json.dumps(titles)})); "
+                            "return {errors: r.errors, draft: r.draft, problems: r.problems, ready: r.ready}; })")
+        for case, value in zip(c["make_draft"], got):
+            with self.subTest(form=case["label"]):
+                self.assertEqual(value, {k: case[k] for k in ("errors", "draft", "problems", "ready")})
+
+
+    def test_draft_page_from_a_text_box(self):
+        reply = "We support IMAP.\n\nSee https://support.tb.pro/hc/en-us/articles/1-imap"
+        self.open("#files")
+        self.ff.js("browser.storage.local.clear()")
+        # What background.js keeps after "Create a macro draft from this text".
+        self.ff.js(f"browser.storage.session.set({{draftText: {{text: {json.dumps(reply)}, format: 'text'}}}})")
+        self.open("#files")
+        self.assertIsNone(self.ff.js("browser.storage.session.get('draftText').then(s => s.draftText || null)"))
+        self.ff.js("window.macroSearchTest.load(%s, %s)" % (json.dumps({"macros": DRAFT_CASES["macros"]}),
+                                                            json.dumps({"groups": [{"id": 1, "name": "Tier 1"}]})))
+        self.ff.js("location.hash = '#/'")
+        self.ff.wait("document.querySelector('a[href=\"#/draft\"]')")
+        self.ff.js("location.hash = '#/draft'")
+        self.ff.wait("document.getElementById('draft')")
+        self.assertEqual(self.ff.js("document.getElementById('reply').value"), reply)
+        self.assertIn("The text of the text box is in the Reply box.", self.ff.js("document.querySelector('.fast').textContent"))
+        self.ff.js("""(() => { const f = document.getElementById('draft');
+            f.brand.value = 'thundermail'; f.name.value = 'Thundermail::Accounts - IMAP support';
+            f.description.value = 'Use for IMAP questions. Example: #1234'; f.requestSubmit(); })()""")
+        self.ff.wait("document.querySelector('p.ok')")
+        good = next(c for c in DRAFT_CASES["make_draft"] if c["label"] == "good text")
+        ready = self.ff.js("browser.storage.session.get('readyDraft').then(s => s.readyDraft)")
+        self.assertEqual(ready["template_id"], good["template_id"])
+        self.assertEqual(ready["title"], "Thundermail::Accounts - IMAP support")
+        self.assertEqual(ready["reply_html"], next(a["value"] for a in good["draft"]["actions"]
+                                                   if a["field"] == "comment_value_html"))
+        self.assertIn("macros/new?macro_id=%d" % good["template_id"],
+                      self.ff.js("document.querySelector('ol.steps a').href"))
+
+        # The download is the body of POST /api/v2/macros, as in ~/zendesk-data/drafts/.
+        link = self.ff.js("(a => [a.download, decodeURIComponent(a.href.split(',')[1])])(document.querySelector('a.download'))")
+        self.assertRegex(link[0], r"^\d{8}-\d{6}-thundermail_accounts_imap_support\.json$")
+        self.assertEqual(link[1], json.dumps({"macro": good["draft"]}, indent=2, ensure_ascii=False) + "\n")
+
+        # Remember is on, so the draft is in storage.local, and a new page lists it.
+        saved = self.ff.js("browser.storage.local.get('drafts').then(s => s.drafts)")
+        self.assertEqual([(d["title"], d["ready"]) for d in saved], [("Thundermail::Accounts - IMAP support", True)])
+        self.open("#files")
+        self.ff.js("window.macroSearchTest.load(%s, %s)" % (json.dumps({"macros": DRAFT_CASES["macros"]}),
+                                                            json.dumps({"groups": [{"id": 1, "name": "Tier 1"}]})))
+        self.ff.js("location.hash = '#/draft'")
+        self.ff.wait("document.querySelector('ul.drafts button[data-action=open]')")
+        self.assertEqual(self.ff.js("document.getElementById('name').value"), "")
+        self.ff.js("document.querySelector('ul.drafts button[data-action=open]').click()")
+        self.ff.wait("document.querySelector('p.ok')")
+        self.assertEqual(self.ff.js("document.getElementById('name').value"), "Thundermail::Accounts - IMAP support")
+        self.ff.js("document.querySelector('ul.drafts button[data-action=remove]').click()")
+        self.ff.wait("!document.querySelector('ul.drafts')")
+        self.ff.wait("browser.storage.local.get('drafts').then(s => s.drafts.length === 0)")
+        # "Forget the files" removes the drafts with the macros.
+        self.ff.js("browser.storage.local.set({drafts: [{saved_at: 'x', form: {}}], macros: {macros: []}})")
+        self.ff.js("window.macroSearchHost.forget()")
+        self.ff.wait("browser.storage.local.get().then(s => Object.keys(s).length === 0)")
+        self.ff.js("browser.storage.session.clear()")
 
 
 if __name__ == "__main__":

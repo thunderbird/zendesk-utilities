@@ -144,6 +144,8 @@ class SharedCasesInBrowser(BrowserTestCase):
                          [c["sort"] for c in CASES["parse_sort"]])
         self.assertEqual(self.page.evaluate(f"cs => cs.map(c => {t}.defaultSort(c.q))", CASES["default_sort"]),
                          [c["sort"] for c in CASES["default_sort"]])
+        self.assertEqual(self.page.evaluate(f"cs => cs.map(c => {t}.similar(c.text))", CASES["similar"]),
+                         [c["ids"] for c in CASES["similar"]])
         self.assertEqual(self.page.evaluate(f"cs => cs.map(c => {t}.nextSort(c.current, c.column))", CASES["next_sort"]),
                          [c["sort"] for c in CASES["next_sort"]])
         self.assertEqual(self.page.evaluate(f"cs => cs.map(c => {t}.searchQuery(...c.args))", CASES["search_query"]),

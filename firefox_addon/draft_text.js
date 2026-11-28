@@ -3,13 +3,13 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 "use strict";
 
-// "Create a macro draft from this text" (issue #23): copy the text of the
-// text box that the agent right-clicked, or only its selected part.
+// "Create a macro draft from this text" (issues #23 and #25): read the text
+// of the text box that the agent right-clicked, or only its selected part.
 // background.js runs this function as a content script in the frame of the
-// click, then opens new_macro_app.py, where the agent pastes the text.
+// click, then opens the draft page of the add-on with the text.
 // A rich text box gives HTML, so that links and paragraphs stay. It must not
 // use any outside name.
-async function copyEditableText(targetElementId) {
+function readEditableText(targetElementId) {
   const el = browser.menus.getTargetElement(targetElementId);
   if (!el) return { ok: false, message: "Right-click inside the text box, and try again." };
   let text, format;
@@ -37,6 +37,5 @@ async function copyEditableText(targetElementId) {
     }
     format = "html";
   }
-  await navigator.clipboard.writeText(text);
-  return { ok: true, format };
+  return { ok: true, format, text };
 }
