@@ -174,21 +174,44 @@ class Pages(unittest.TestCase):
         self.assertIn("&lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot; ✕", evil)
 
     def test_result_chips_add_to_the_filter(self):
-        body = ms.render_search(ms.MacroIndex(MACROS, GROUPS), {"q": "refund", "tag": "donor"})
-        self.assertIn('<a class="chip" href="/?q=refund&amp;group=100&amp;tag=donor">Donor Support</a>', body)
-        self.assertIn('<a class="chip on" href="/?q=refund&amp;tag=donor">donor</a>', body)
-        self.assertIn('<a href="/macro/1?q=refund&amp;tag=donor">', body)
+        body = ms.render_search(ms.MacroIndex(MACROS, GROUPS), {"q": "refund", "tag": "donor", "view": "list"})
+        self.assertIn('<a class="chip" href="/?q=refund&amp;group=100&amp;tag=donor&amp;view=list">Donor Support</a>', body)
+        self.assertIn('<a class="chip on" href="/?q=refund&amp;tag=donor&amp;view=list">donor</a>', body)
+        self.assertIn('<a href="/macro/1?q=refund&amp;tag=donor&amp;view=list">', body)
 
     def test_table_view_and_sort_links(self):
         index = ms.MacroIndex(MACROS, GROUPS)
-        body = ms.render_search(index, {"view": "table", "sort": "-updated"})
-        self.assertIn('<th aria-sort="descending"><a href="/?view=table&amp;sort=updated">Updated ▼</a></th>', body)
-        self.assertIn('<th aria-sort="none"><a href="/?view=table&amp;sort=title">Title</a></th>', body)
-        self.assertIn('<a class="first" href="/?sort=-updated">List</a>'
-                      '<a class="last on" href="/?view=table&amp;sort=-updated" aria-current="true">Table</a>', body)
-        self.assertIn('<input type="hidden" name="view" value="table">', body)
-        self.assertNotIn('class="result"', body)
-        self.assertIn('class="result"', ms.render_search(index, {}))
+        # Issue #20: the table and the newest update first are the defaults.
+        for params in ({}, {"view": "table"}):
+            body = ms.render_search(index, params)
+            self.assertIn('<th aria-sort="descending"><a href="/?sort=updated">Updated ▼</a></th>', body)
+            self.assertIn('<th aria-sort="none"><a href="/?sort=title">Title</a></th>', body)
+            self.assertIn('<a class="first on" href="/" aria-current="true">Table</a>'
+                          '<a class="last" href="/?view=list">List</a>', body)
+            self.assertNotIn('name="view"', body)
+            self.assertNotIn('class="result"', body)
+            self.assertIn('<a href="https://tbpro.zendesk.com/admin/workspaces/agent-workspace/macros/1" '
+                          'target="_blank" rel="noopener noreferrer">Open in Zendesk</a>', body)
+        # With a query, the rank order is the default, so no heading has an arrow.
+        body = ms.render_search(index, {"q": "refund"})
+        self.assertNotIn("▼", body)
+        self.assertIn('<th aria-sort="none"><a href="/?q=refund&amp;sort=-updated">Updated</a></th>', body)
+        body = ms.render_search(index, {"view": "list", "sort": "title"})
+        self.assertIn('class="result"', body)
+        self.assertIn('<input type="hidden" name="view" value="list">', body)
+        self.assertIn('<a class="first" href="/?sort=title">Table</a>'
+                      '<a class="last on" href="/?view=list&amp;sort=title" aria-current="true">List</a>', body)
+
+    def test_copy_buttons_hold_the_plain_title(self):
+        evil = macro(5, "Tie \"A\" <b>&</b>", "Hi")
+        index = ms.MacroIndex([evil], [])
+        button = ('<button type="button" class="copy" data-copy="Tie &quot;A&quot; &lt;b&gt;&amp;&lt;/b&gt;" '
+                  'title="Copy the title" aria-label="Copy the title"><svg ')
+        for body in (ms.render_search(index, {}), ms.render_search(index, {"q": "tie", "view": "list"}),
+                     ms.render_macro(index, 5, "")):
+            self.assertEqual(body.count(button), 1)
+            self.assertEqual(body.count("<script>"), 1)
+            self.assertIn(f"<script>{ms.COPY_SCRIPT}</script>", body)
 
     def test_reply_links_on_the_detail_page(self):
         reply = ('<p><a href="https://roadmaps.example.org/ios/"><b>Our roadmap</b></a>. '
@@ -237,7 +260,7 @@ class Dynamic(unittest.TestCase):
         m = macro(7, "Greeting", "<p>Hello {{ticket.requester.first_name}},</p><p>{{dc.signature}}</p>")
         index = ms.MacroIndex([m], [])
         self.assertIn('<span class="dc">{{ticket.requester.first_name}}</span>',
-                      ms.render_search(index, {"q": "hello"}))
+                      ms.render_search(index, {"q": "hello", "view": "list"}))
         detail = ms.render_macro(index, 7, "")
         self.assertEqual(detail.count('<span class="dc">{{dc.signature}}</span>'), 2)  # reply + action
 
@@ -303,8 +326,10 @@ class Server(unittest.TestCase):
         res, body = self.get("/?q=refund&status=active")
         self.assertEqual(res.status, 200)
         csp = res.getheader("Content-Security-Policy")
-        self.assertIn("default-src 'none'", csp)  # no scripts may run
-        self.assertNotIn("script", csp)
+        self.assertIn("default-src 'none'", csp)
+        # Only the copy button script may run (issue #20).
+        self.assertIn(f"script-src '{ms.COPY_HASH}';", csp)
+        self.assertNotIn("unsafe", csp.split("script-src")[1].split(";")[0])
         self.assertIn("1 of 4 macros", body)
         self.assertIn("<mark>Refund</mark>", body)
         self.assertIn("/admin/workspaces/agent-workspace/macros/1", body)

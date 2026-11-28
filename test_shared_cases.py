@@ -67,6 +67,8 @@ class SharedCases(unittest.TestCase):
             self.assertEqual(ms.parse_filters(case["params"]), case["filters"])
         for case in CASES["parse_sort"]:
             self.assertEqual(ms.parse_sort(case["value"]), case["sort"])
+        for case in CASES["default_sort"]:
+            self.assertEqual(ms.default_sort(case["q"]), case["sort"])
         for case in CASES["next_sort"]:
             self.assertEqual(ms.next_sort(case["current"], case["column"]), case["sort"])
         for case in CASES["search_query"]:

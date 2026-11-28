@@ -99,6 +99,8 @@ queries = [
     query(sort="group"), query(sort="-group"), query(sort="updated"), query(sort="-updated"),
     query(sort="--title"), query(sort="bogus"), query("hello", sort="-title"), query("zebra", sort="updated"),
     query(category=["Tie", "Donation"], sort="-updated"),
+    # Issue #20: the newest update first without a query, the rank order with one.
+    query(category=["Tie", "Donation"]), query("unique zebra"), query("refund", sort="-updated"),
 ]
 cases = []
 for qd in queries:
@@ -110,7 +112,9 @@ filter_inputs = [{}, {"status": "all"}, {"category": ["A", "a", "B", ""], "tag":
                  {"status": ["inactive", "active", "inactive"], "group": ["none"], "field": [], "q": "z"}]
 sort_inputs = ["", "title", "-updated", "--title", "-", "Title", "group-", "bogus"]
 query_inputs = [("", {}, "", "", False), ("refund me", {"category": ["Donation", "::"], "tag": ["a&b"]}, "table", "-updated", True),
-                ("é/ü?", {"group": ["none"], "status": ["active"]}, "list", "", False)]
+                ("é/ü?", {"group": ["none"], "status": ["active"]}, "list", "", False),
+                ("x", {}, "table", "", False), ("", {}, "list", "title", False)]
+default_sort_inputs = ["", "refund", "  ** \"\" ( ", "a OR b"]
 marked_texts = ["Hi {{ticket.requester.first_name}}, {% if x %}yes{% endif %}", "a { b } {single}", "{{<b>x</b>}}",
                 "Donations from [[COUNTRY]] on [[DATE]]", "a [b] [[<x>]]", "[[[ ___ ]]", "Hi. [[Insert questions…",
                 "…AMOUNT]] was charged", "Hi {{x}}. {{dc.donors…", "…first_name}}, hello", "…plain text…",
@@ -143,6 +147,7 @@ doc = {
     "facet_choices": [[k, label, [list(c) for c in cs]] for k, label, cs in index.facet_choices()],
     "parse_filters": [{"params": f, "filters": ms.parse_filters(f)} for f in filter_inputs],
     "parse_sort": [{"value": v, "sort": ms.parse_sort(v)} for v in sort_inputs],
+    "default_sort": [{"q": q, "sort": ms.default_sort(q)} for q in default_sort_inputs],
     "next_sort": [{"current": c, "column": col, "sort": ms.next_sort(c, col)}
                   for c in ("", "title", "-title", "-updated") for col in ms.SORTS],
     "search_query": [{"args": list(a), "query": ms.search_query(*a)} for a in query_inputs],

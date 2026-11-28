@@ -21,12 +21,15 @@ Nothing is written to disk, and the server listens on 127.0.0.1 only.
 Restart the app after a new download to see the new macros.
 
 Macro text comes from Zendesk, so every value is HTML-escaped before it is
-shown, and the Content-Security-Policy forbids scripts on every page.
+shown. The Content-Security-Policy allows one script only, the copy button
+script COPY_SCRIPT, by its SHA-256 hash (issue #20).
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import html
 import json
 import re
@@ -53,7 +56,25 @@ TAG_FIELDS = ("current_tags", "set_tags")
 HIT_START, HIT_END = "\x02", "\x03"  # snippet markers, replaced by <mark>
 MAX_RESULTS = 500
 
-CSP = ("default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; "
+# A click on a "Copy" button copies its data-copy text (issue #20).
+# macro_search.html has the same handler in its script.
+COPY_SCRIPT = """
+"use strict";
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button.copy");
+  if (!button) return;
+  const status = button.querySelector(".copy-status");
+  const done = (label) => {
+    status.textContent = label;
+    setTimeout(() => { status.textContent = ""; }, 1500);
+  };
+  navigator.clipboard.writeText(button.dataset.copy).then(() => done("Copied"), () => done("Copy failed"));
+});
+"""
+COPY_HASH = "sha256-" + base64.b64encode(hashlib.sha256(COPY_SCRIPT.encode("utf-8")).digest()).decode()
+
+CSP = ("default-src 'none'; style-src 'unsafe-inline'; "
+       f"script-src '{COPY_HASH}'; form-action 'self'; "
        "base-uri 'none'; frame-ancestors 'none'")
 
 
@@ -394,6 +415,11 @@ def parse_sort(value: str) -> str:
     return value if value.removeprefix("-") in SORTS and value.count("-") <= 1 else ""
 
 
+def default_sort(q: str) -> str:
+    """Rank order with a query, else the newest update first (issue #20)."""
+    return "" if fts_query(q) else "-updated"
+
+
 def next_sort(current: str, column: str) -> str:
     """The sort after a click on a column heading. Updated starts with the newest."""
     if current == column:
@@ -405,12 +431,12 @@ def next_sort(current: str, column: str) -> str:
 
 def search_query(q: str, filters: dict[str, list[str]], view: str = "", sort: str = "",
                  picker: bool = False) -> str:
-    """The query string of a search page, without "?". The list view is the default."""
+    """The query string of a search page, without "?". The table view is the default."""
     pairs = [("q", q)] if q else []
     for key, _ in FACETS:
         pairs += [(key, v) for v in filters.get(key, [])]
-    if view == "table":
-        pairs.append(("view", "table"))
+    if view == "list":
+        pairs.append(("view", "list"))
     if sort:
         pairs.append(("sort", sort))
     if picker:
@@ -544,13 +570,14 @@ class MacroIndex:
     # Search ------------------------------------------------------------
 
     def search(self, q: str = "", filters=None, sort: str = "") -> list[dict]:
-        """Matching macros, in rank order with a query, else in title order.
+        """Matching macros, in the order of `sort` or of default_sort(q).
 
         `filters` maps tag group keys to value lists (see parse_filters), and
-        `sort` is a column from SORTS, with "-" for descending.
+        `sort` is a column from SORTS, with "-" for descending. Equal sort
+        keys keep the rank order with a query, else the title order.
         """
         filters = parse_filters(filters or {})
-        sort = parse_sort(sort)
+        sort = parse_sort(sort) or default_sort(q)
         query = fts_query(q)
         if query:
             terms = query_terms(q)
@@ -701,6 +728,11 @@ table.results td.updated { white-space: nowrap; }
 .result h2 { font-size: 1.05rem; margin: 0 0 .2rem; }
 .meta { color: #555; font-size: .9rem; }
 .snippet { margin: .3rem 0 0; }
+button.copy { background: none; border: 0; color: #0b57d0; cursor: pointer; font-size: .75rem; padding: 0 .2rem; margin-left: .2rem; vertical-align: middle; }
+button.copy svg { vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.5; }
+button.copy rect + rect { fill: #dbe6fb; }
+button.copy:hover rect + rect { fill: #b9cff7; }
+.copy-status:not(:empty) { margin-left: .2rem; }
 mark { background: #ffe58a; }
 .dc { background: #ffd6ec; color: #8c1257; border-radius: .2rem; padding: 0 .1rem; }
 .fill { background: #ffe2c4; color: #8a4500; border-radius: .2rem; padding: 0 .1rem; }
@@ -718,12 +750,19 @@ def page(title: str, body: str) -> str:
     return ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
             f"<title>{esc(title)}</title><style>{STYLE}</style></head>"
-            f"<body>{body}</body></html>")
+            f"<body>{body}<script>{COPY_SCRIPT}</script></body></html>")
 
 
 def status_badge(macro: dict) -> str:
     return ('<span class="badge active">active</span>' if macro.get("active")
             else '<span class="badge inactive">inactive</span>')
+
+
+def copy_button(macro: dict) -> str:
+    """A button that copies the plain macro title (issue #20)."""
+    return (f'<button type="button" class="copy" data-copy="{esc(macro.get("title"))}" '
+            'title="Copy the title" aria-label="Copy the title">'
+            '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5"/><rect x="5.5" y="5.5" width="9" height="9" rx="1.5"/></svg><span class="copy-status"></span></button>')
 
 
 def zendesk_link(index: MacroIndex, macro_id: int) -> str:
@@ -755,8 +794,9 @@ class SearchState:
     def __init__(self, params):
         self.q = first(params, "q")
         self.filters = parse_filters(params)
-        self.view = "table" if first(params, "view") == "table" else "list"
+        self.view = "list" if first(params, "view") == "list" else "table"
         self.sort = parse_sort(first(params, "sort"))
+        self.shown_sort = self.sort or default_sort(self.q)  # the order of the results
         self.picker = first(params, "picker") == "open"
 
     def url(self, filters=None, view=None, sort=None, picker=False) -> str:
@@ -806,7 +846,7 @@ def macro_chips(index: MacroIndex, st: SearchState, macro: dict, keys=("category
 
 def view_toggle(st: SearchState) -> str:
     links = []
-    for view, label, cls in (("list", "List", "first"), ("table", "Table", "last")):
+    for view, label, cls in (("table", "Table", "first"), ("list", "List", "last")):
         on = st.view == view
         links.append(f'<a class="{cls}{" on" if on else ""}" href="{esc(st.url(view=view))}"'
                      + (' aria-current="true"' if on else "") + f">{label}</a>")
@@ -815,15 +855,15 @@ def view_toggle(st: SearchState) -> str:
 
 def results_table(index: MacroIndex, st: SearchState, shown: list[dict], detail_suffix: str) -> str:
     def th(column: str, label: str) -> str:
-        on = st.sort.removeprefix("-") == column
-        down = st.sort.startswith("-")
+        on = st.shown_sort.removeprefix("-") == column
+        down = st.shown_sort.startswith("-")
         aria = ("descending" if down else "ascending") if on else "none"
         arrow = (" ▼" if down else " ▲") if on else ""
-        return (f'<th aria-sort="{aria}"><a href="{esc(st.url(sort=next_sort(st.sort, column)))}">'
+        return (f'<th aria-sort="{aria}"><a href="{esc(st.url(sort=next_sort(st.shown_sort, column)))}">'
                 f"{label}{arrow}</a></th>")
 
     rows = "".join(
-        f'<tr><td><a href="/macro/{r["id"]}{esc(detail_suffix)}">{marked(r["title"])}</a> {status_badge(r["macro"])}</td>'
+        f'<tr><td><a href="/macro/{r["id"]}{esc(detail_suffix)}">{marked(r["title"])}</a> {status_badge(r["macro"])}{copy_button(r["macro"])} {zendesk_link(index, r["id"])}</td>'
         + "".join(f"<td>{c}</td>" for c in macro_chips(index, st, r["macro"], ("category", "group")))
         + f'<td class="updated">{esc(as_text(r["macro"].get("updated_at"))[:10])}</td></tr>'
         for r in shown)
@@ -839,8 +879,8 @@ def render_search(index: MacroIndex, params) -> str:
 
     hidden = "".join(f'<input type="hidden" name="{key}" value="{esc(v)}">'
                      for key, _ in FACETS for v in st.filters.get(key, []))
-    if st.view == "table":
-        hidden += '<input type="hidden" name="view" value="table">'
+    if st.view == "list":
+        hidden += '<input type="hidden" name="view" value="list">'
     form = (
         '<form class="search" method="get" action="/">'
         f'<input type="search" name="q" value="{esc(st.q)}" placeholder="Search titles, replies, and tags" autofocus>'
@@ -853,7 +893,7 @@ def render_search(index: MacroIndex, params) -> str:
     else:
         items = "".join(
             '<div class="result">'
-            f'<h2><a href="/macro/{r["id"]}{esc(detail_suffix)}">{marked(r["title"])}</a></h2>'
+            f'<h2><a href="/macro/{r["id"]}{esc(detail_suffix)}">{marked(r["title"])}</a>{copy_button(r["macro"])}</h2>'
             f'<div class="meta">{" · ".join([status_badge(r["macro"]), *macro_chips(index, st, r["macro"]), zendesk_link(index, r["id"])])}</div>'
             + (f'<p class="snippet">{marked(r["snippet"])}</p>' if r["snippet"] else "")
             + "</div>"
@@ -891,7 +931,7 @@ def render_macro(index: MacroIndex, macro_id: int, back_qs: str) -> str:
     body = (
         f'<p><a href="/{esc("?" + back_qs if back_qs else "")}">Back to search</a></p>'
         f'<h1>{esc(m.get("title"))}</h1>'
-        f'<p class="meta">{status_badge(m)} · {esc(index.available_for(m))} · {zendesk_link(index, macro_id)}<br>'
+        f'<p class="meta">{status_badge(m)} · {esc(index.available_for(m))} · {zendesk_link(index, macro_id)} · {copy_button(m)}<br>'
         f'Created {esc(m.get("created_at"))} · Updated {esc(m.get("updated_at"))} · ID {macro_id}</p>'
         + (f'<h2>Description</h2><p class="reply">{show(m.get("description"))}</p>' if m.get("description") else "")
         + (f'<h2>Reply</h2><div class="reply">{linked(reply)}</div>' if reply else "")
