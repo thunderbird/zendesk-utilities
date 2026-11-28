@@ -180,6 +180,7 @@ class LoadAndSearch(BrowserTestCase):
         title = "table.results tbody td:first-child a[href^='#/macro/']"
         self.assertEqual(self.page.inner_html(title), "Donation::<mark>Refund</mark> request")
         self.assertIn("Donor Support", self.page.inner_text("table.results tbody"))
+        self.assertEqual(self.page.locator("button.apply").count(), 0)  # only in the add-on (issue #22)
         self.assertEqual(self.page.get_attribute("table.results tbody a:text('Open in Zendesk')", "href"),
                          "https://tbpro.zendesk.com/admin/workspaces/agent-workspace/macros/1")
 

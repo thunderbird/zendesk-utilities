@@ -1,0 +1,88 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+"use strict";
+
+// Choose a macro in the "Apply macro" menu of a Zendesk ticket (issue #22).
+// background.js runs this function in the ticket tab with
+// browser.scripting.executeScript. It must not use any outside name.
+//
+// The agent web app shows no macro ID in the menu, so the function matches
+// the title: an entry shows the last part of the title, an empty part, and
+// the folders with " > " between them. It types the last part into the
+// filter, and it clicks the one entry whose folders and name give the title.
+// It never submits the ticket. Zendesk saves nothing until the agent submits.
+async function applyMacroInZendesk(title) {
+  const OPEN = '[data-test-id="ticket-footer-macro-menu-autocomplete-input"]';
+  const MENU = '[data-test-id="ticket-footer-macro-menu"]';
+  const ITEM = '[data-test-id="ticket-footer-macro-item"]';
+  const CHANGED = "The Zendesk ticket page changed, so the add-on cannot use its Apply macro menu. " +
+                  "Apply the macro by hand, and tell the maintainer.";
+  const norm = (text) => text.split("::").map((part) => part.trim().replace(/\s+/g, " ")).join("::");
+  const visible = (el) => el.getClientRects().length > 0;
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const press = (el) => {
+    for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) {
+      el.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window }));
+    }
+  };
+  async function waitFor(find, ms = 5000) {
+    for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) {
+      const found = find();
+      if (found) return found;
+    }
+    return null;
+  }
+  // The folders and the name of an entry, joined as in the macro title.
+  const entryTitle = (item) => {
+    const parts = item.firstElementChild ? [...item.firstElementChild.children] : [];
+    if (parts.length !== 3) return null;
+    const name = parts[0].textContent.trim();
+    const folders = parts[2].textContent.split(">").map((f) => f.trim()).filter((f) => f);
+    return name ? norm([...folders, name].join("::")) : null;
+  };
+
+  // Zendesk keeps the pages of other open tickets hidden in the same page.
+  const opener = [...document.querySelectorAll(OPEN)].find(visible);
+  if (!opener) {
+    return { ok: false, message: "This page has no Apply macro menu. Open a ticket, and try again." };
+  }
+  const wanted = norm(title);
+  const name = wanted.split("::").pop();
+  opener.scrollIntoView({ block: "nearest" });
+  press(opener);
+  const input = await waitFor(() => {
+    const active = document.activeElement;
+    return active && active.getAttribute("role") === "combobox" ? active : null;
+  });
+  if (!input) return { ok: false, message: CHANGED };
+
+  // A direct value change and an input event, as after typing. React then
+  // sees a new value and filters the menu.
+  const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  setValue.call(input, name);
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+
+  const close = () => input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  const entries = () => {
+    const menu = [...document.querySelectorAll(MENU)].find(visible);
+    return menu ? [...menu.querySelectorAll(ITEM)] : [];
+  };
+  // Wait for a match. The list before the filter can still show for a moment.
+  await waitFor(() => entries().some((item) => entryTitle(item) === wanted), 6000);
+  const items = entries();
+  if (items.some((item) => entryTitle(item) === null)) {
+    close();
+    return { ok: false, message: CHANGED };
+  }
+  const matches = items.filter((item) => entryTitle(item) === wanted);
+  if (matches.length !== 1) {
+    close();
+    return { ok: false, message: matches.length
+      ? `Zendesk has ${matches.length} macros with the title "${title}". Apply the macro by hand.`
+      : `Zendesk shows no macro with the title "${title}". If the macro is new or renamed, ` +
+        "download the macros again, or apply it by hand." };
+  }
+  press(matches[0]);
+  return { ok: true };
+}

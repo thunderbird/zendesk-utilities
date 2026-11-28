@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<!--
+  A made-up copy of the "Apply macro" menu of a Zendesk ticket, for
+  test_firefox_addon.py (issue #22). It has the same data-test-id values and
+  entry parts that a read-only check of the agent web app found. The page
+  filters after a short delay, as the real menu does. The address chooses a
+  variant: ?dup=1 (two macros with one title), ?changed=1 (other entry parts).
+-->
+<html lang="en">
+<head><meta charset="utf-8"><title>Fake ticket</title></head>
+<body>
+<!-- The footer of a hidden ticket tab. The add-on must not use it. -->
+<div style="display: none"><div data-test-id="ticket-footer-macro-menu-autocomplete-input" role="button" id="hidden-opener">Apply macro</div></div>
+<div data-test-id="ticket-footer-macro-menu-autocomplete-input" role="button" id="opener">Apply macro</div>
+<div id="popup"></div>
+<script>
+"use strict";
+const params = new URLSearchParams(location.search);
+const MACROS = ["Thundermail::Aliases - Delete alias", "Thundermail::Aliases - Delete alias draft",
+                "Donation::Card::Update", "Aliases - Delete alias", "Old greeting"];
+if (params.get("dup")) MACROS.push("Thundermail::Aliases - Delete alias");
+window.events = [];
+const entry = (title) => {
+  const parts = title.split("::");
+  const li = document.createElement("li");
+  li.setAttribute("data-test-id", "ticket-footer-macro-item");
+  li.setAttribute("role", "menuitem");
+  const row = document.createElement("div");
+  const texts = params.get("changed") ? [parts.join(" / ")] : [parts.at(-1), "", parts.slice(0, -1).join(" > ")];
+  for (const text of texts) {
+    const span = document.createElement("span");
+    span.textContent = text;
+    row.append(span);
+  }
+  li.append(row);
+  li.addEventListener("click", () => window.events.push(["applied", title]));
+  return li;
+};
+document.getElementById("hidden-opener").addEventListener("click", () => window.events.push(["hidden opener"]));
+document.getElementById("opener").addEventListener("click", () => {
+  const popup = document.getElementById("popup");
+  popup.innerHTML = '<input role="combobox"><ul data-test-id="ticket-footer-macro-menu" role="menu"></ul>';
+  const input = popup.querySelector("input"), menu = popup.querySelector("ul");
+  // Before a filter, the menu shows a list that matches nothing.
+  menu.append(entry("Suggested::Old greeting"));
+  input.focus();
+  input.addEventListener("input", () => setTimeout(() => {
+    menu.replaceChildren(...MACROS.filter((t) => t.split("::").at(-1).includes(input.value)).map(entry));
+  }, 300));
+  input.addEventListener("keydown", (e) => { if (e.key === "Escape") window.events.push(["closed"]); });
+});
+</script>
+</body>
+</html>

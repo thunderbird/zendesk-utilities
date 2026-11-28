@@ -12,7 +12,8 @@
 
   build_firefox_addon.py makes the Firefox add-on from this file (issue #21).
   The add-on defines window.macroSearchHost, and only then can the page
-  remember the loaded files. This file alone never saves anything.
+  remember the loaded files (on by default in the add-on). This file alone
+  never saves anything.
 
   This file repeats the search rules of macro_search.py. Change both apps in
   the same pull request, and add a case to test_cases/search.json.
@@ -20,7 +21,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-VEsB6uTw0B6d+v3LxWsHRYljThlNL2XhWfVvgUJe2Yo='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-EPBBR1gbHjGEtBNeNbc8952UBy3OzoIDvtm0n/XffrA='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zendesk macros</title>
@@ -72,6 +73,7 @@ pre.json { overflow-x: auto; background: #f6f6f6; padding: .8rem; font-size: .8r
 .drop.over { border-color: #0b57d0; background: #f0f5ff; }
 .error { color: #b00020; white-space: pre-wrap; }
 .notice { background: #fff8e1; padding: .4rem .6rem; border-radius: .3rem; font-size: .9rem; }
+button.apply { font-size: .75rem; padding: 0 .5rem; margin-left: .3rem; vertical-align: middle; }
 button.link { background: none; border: none; color: #0b57d0; cursor: pointer; padding: 0; text-decoration: underline; font-size: .9rem; }
 </style>
 </head>
@@ -593,6 +595,18 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
                                        : '<span class="badge inactive">inactive</span>');
 
   // A button that copies the plain macro title (issue #20).
+  // In the "Find a macro" window of the add-on, a button that chooses the
+  // macro in the Zendesk ticket (issue #22). The HTML page alone has none.
+  const applyButton = (m) => (host && host.canApply
+    ? `<button type="button" class="apply" data-id="${esc(m.id)}">Apply</button>` : "");
+
+  // A notice in the "Find a macro" window, and the last error of Apply.
+  const applyNotice = () => (host && host.canApply
+    ? '<p class="notice">Find the macro, and click Apply. The add-on chooses it in the Apply macro menu ' +
+      "of the ticket. Zendesk saves nothing until you submit the ticket.</p>" +
+      (applyError ? `<p class="error">${esc(applyError)}</p>` : "")
+    : "");
+
   const copyButton = (m) => `<button type="button" class="copy" data-copy="${esc(m.title)}" ` +
     'title="Copy the title" aria-label="Copy the title">' +
     '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5"/><rect x="5.5" y="5.5" width="9" height="9" rx="1.5"/></svg><span class="copy-status"></span></button>';
@@ -677,7 +691,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
         `${label}${arrow}</a></th>`;
     };
     const rows = shown.map((r) =>
-      `<tr><td><a href="#/macro/${r.id}${esc(suffix)}">${marked(r.title)}</a> ${statusBadge(r.macro)}${copyButton(r.macro)} ${zendeskLink(r.id)}</td>` +
+      `<tr><td><a href="#/macro/${r.id}${esc(suffix)}">${marked(r.title)}</a> ${statusBadge(r.macro)}${copyButton(r.macro)}${applyButton(r.macro)} ${zendeskLink(r.id)}</td>` +
       macroChips(st, r.macro, ["category", "group"]).map((c) => `<td>${c}</td>`).join("") +
       `<td class="updated">${esc(asText(r.macro.updated_at).slice(0, 10))}</td></tr>`).join("");
     return '<table class="results"><thead><tr>' + th("title", "Title") + th("category", "Category") +
@@ -699,7 +713,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     const shown = results.slice(0, MAX_RESULTS);
     const items = st.view === "table" ? (shown.length ? resultsTable(st, shown, suffix) : "") : shown.map((r) =>
       '<div class="result">' +
-      `<h2><a href="#/macro/${r.id}${esc(suffix)}">${marked(r.title)}</a>${copyButton(r.macro)}</h2>` +
+      `<h2><a href="#/macro/${r.id}${esc(suffix)}">${marked(r.title)}</a>${copyButton(r.macro)}${applyButton(r.macro)}</h2>` +
       `<div class="meta">${[statusBadge(r.macro), ...macroChips(st, r.macro), zendeskLink(r.id)].join(" · ")}</div>` +
       (r.snippet ? `<p class="snippet">${marked(r.snippet)}</p>` : "") +
       "</div>").join("");
@@ -717,7 +731,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       (loadError ? `<p class="error">${esc(loadError)}</p>` : "");
     document.title = st.q ? `${st.q} - Zendesk macros` : "Zendesk macros";
     return `<h1>Zendesk macros</h1>${form}${selectedRow(st)}${tagPicker(st)}${viewToggle(st)}` +
-           `<p class="count">${esc(count)}</p>${legend}${notice}` +
+           `${applyNotice()}<p class="count">${esc(count)}</p>${legend}${notice}` +
            items + '<p><button type="button" class="link" id="reload">Load other files</button>' +
            (remembered ? ' · <button type="button" class="link" id="forget">Forget the files</button>' : "") + "</p>";
   }
@@ -737,9 +751,9 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       `<tr><th>${esc(a.field)}</th><td class="value">${renderValue(a.field, a.value)}</td></tr>`).join("");
     const reply = index.replies.get(id);
     document.title = `${m.title || ""} - Zendesk macros`;
-    return `<p><a href="#/${esc(backQs ? "?" + backQs : "")}">Back to search</a></p>` +
+    return `<p><a href="#/${esc(backQs ? "?" + backQs : "")}">Back to search</a></p>${applyNotice()}` +
       `<h1>${esc(m.title)}</h1>` +
-      `<p class="meta">${statusBadge(m)} · ${esc(availableFor(m))} · ${zendeskLink(id)} · ${copyButton(m)}<br>` +
+      `<p class="meta">${statusBadge(m)} · ${esc(availableFor(m))} · ${zendeskLink(id)} · ${copyButton(m)}${applyButton(m)}<br>` +
       `Created ${esc(m.created_at)} · Updated ${esc(m.updated_at)} · ID ${esc(id)}</p>` +
       (m.description ? `<h2>Description</h2><p class="reply">${show(m.description)}</p>` : "") +
       (reply ? `<h2>Reply</h2><div class="reply">${linked(reply)}</div>` : "") +
@@ -757,8 +771,9 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
   // The Firefox add-on defines macroSearchHost before this script (issue #21).
   // It keeps the files in storage.local, but only after the colleague opts in.
   const host = window.macroSearchHost || null;
-  let remember = false;    // the colleague wants the files remembered
+  let remember = !!host;   // the colleague wants the files remembered: on by default in the add-on
   let remembered = false;  // the host has the files now
+  let applyError = "";     // why the last Apply failed (issue #22)
 
   // Save the loaded files, or remove the saved files, to match `remember`.
   async function syncRemembered() {
@@ -790,7 +805,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       (host ? `<p><label><input type="checkbox" id="remember"${remember ? " checked" : ""}> ` +
         "Remember the files on this computer</label></p>" +
         '<p class="meta">Firefox keeps remembered files in your profile, not encrypted, ' +
-        "until you click Forget the files or remove the add-on.</p>" : "") +
+        "until you click Forget the files or remove the add-on. Clear the checkbox to keep them only in this tab.</p>" : "") +
       '<p class="meta">The files stay on this computer. This page sends nothing over the network.</p>' +
       (loadError ? `<p class="error">${esc(loadError)}</p>` : "") + "</div>";
   }
@@ -867,6 +882,16 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
   app.addEventListener("click", (event) => {
     if (event.target.id === "reload") location.hash = "#/load";
     if (event.target.id === "show") location.hash = lastPage || "#/";
+    const apply = event.target.closest("button.apply");
+    if (apply && host && host.canApply) {
+      const m = index.macros.get(Number(apply.dataset.id));
+      apply.disabled = true;
+      applyError = "";
+      // On success, the add-on closes this window and shows the ticket.
+      host.apply(asText(m.title)).then((r) => r || { ok: false, message: "The add-on did not answer." },
+                                       (e) => ({ ok: false, message: e.message }))
+        .then((r) => { if (!r.ok) { applyError = r.message; route(true); } });
+    }
     if (event.target.id === "forget") {
       remember = false;
       syncRemembered().then(() => route(true));
@@ -898,7 +923,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     if (event.dataTransfer && event.dataTransfer.files.length) loadFiles([...event.dataTransfer.files]);
   });
   // An error of the last load shows only until the next page.
-  window.addEventListener("hashchange", () => { loadError = ""; route(); });
+  window.addEventListener("hashchange", () => { loadError = ""; applyError = ""; route(); });
 
   // For test_macro_search_html.py. It reads nothing and sends nothing.
   window.macroSearchTest = Object.freeze({

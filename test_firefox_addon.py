@@ -20,6 +20,7 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -48,8 +49,13 @@ class Build(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_only_the_storage_permission(self):
-        self.assertEqual(self.manifest["permissions"], ["storage"])
+    def test_no_host_permission(self):
+        # activeTab gives access to a ticket tab only after the menu item or the shortcut (issue #22).
+        self.assertEqual(self.manifest["permissions"], ["storage", "menus", "activeTab", "scripting"])
+        self.assertEqual(self.manifest["background"]["scripts"], ["apply_macro.js", "background.js"])
+        # On macOS, Firefox reads Option+Shift+M as the typed character "Â".
+        self.assertEqual(self.manifest["commands"]["find-macro"]["suggested_key"],
+                         {"default": "Alt+Shift+M", "mac": "MacCtrl+Shift+M"})
         # Without default_area, Firefox hides the button in the Extensions menu.
         self.assertEqual(self.manifest["action"]["default_area"], "navbar")
         for key in ("host_permissions", "optional_permissions", "optional_host_permissions",
@@ -79,18 +85,25 @@ class Build(unittest.TestCase):
         # Except for the scripts and the CSP, the page is macro_search.html.
         page = page.replace("<!-- Made by build_firefox_addon.py from macro_search.html. Do not edit. -->\n", "", 1)
         page = page.replace('<script src="host.js"></script><script src="search.js"></script>', "SCRIPT")
-        self.assertEqual(page.replace("script-src 'self'", "CSP"),
+        page = page.replace('<link rel="icon" href="icon.svg">\n', "", 1)
+        self.assertEqual(page.replace("script-src 'self'; img-src 'self'", "CSP"),
                          build.CSP_HASH.sub("CSP", build.SCRIPT.sub("SCRIPT", SOURCE)))
 
     def test_only_host_js_uses_browser_storage(self):
-        for name in ("search.js", "background.js"):
+        for name in ("search.js", "background.js", "apply_macro.js"):
             self.assertNotIn("browser.storage", (self.out / name).read_text())
+
+    def test_background_never_submits_or_calls_the_api(self):
+        for name in ("background.js", "apply_macro.js"):
+            text = (self.out / name).read_text()
+            for word in ("fetch(", "XMLHttpRequest", "/api/v2", "submit"):
+                self.assertNotIn(word, text.replace("submits the ticket", "").replace("until the agent submits", ""))
         self.assertIn("browser.storage.local", (self.out / "host.js").read_text())
 
     def test_xpi_holds_the_files(self):
         with zipfile.ZipFile(self.xpi) as z:
             self.assertEqual(sorted(z.namelist()), sorted(p.name for p in self.out.iterdir()))
-        for name in ("background.js", "host.js", "icon.svg"):
+        for name in ("apply_macro.js", "background.js", "host.js", "icon.svg"):
             self.assertTrue((self.out / name).is_file())
 
     def test_refuses_to_delete_another_folder(self):
@@ -237,6 +250,22 @@ class AddonInFirefox(unittest.TestCase):
         self.assertIn(url, self.ff.js(tabs, chrome))
         self.ff.js("gBrowser.removeTab(gBrowser.tabs.at(-1))", chrome)
 
+    def test_0_shortcut_opens_the_search(self):
+        # Outside a Zendesk ticket, the shortcut opens the search in a tab (issue #22).
+        chrome = self.ff.cmd("browsingContext.getTree", **{"moz:scope": "chrome"})["contexts"][0]["context"]
+        modifiers = "control,shift" if sys.platform == "darwin" else "alt,shift"
+        keys = (f"[...document.querySelectorAll('key[modifiers=\"{modifiers}\"]')]"
+                ".filter(k => (k.getAttribute('key') || '').toUpperCase() === 'M')")
+        self.assertEqual(self.ff.js(f"{keys}.length", chrome), 1)
+        self.ff.js(f"{keys}[0].doCommand()", chrome)
+        url = f"moz-extension://{self.uuid}/search.html"
+        tabs = "gBrowser.tabs.map(t => t.linkedBrowser.currentURI.spec)"
+        end = time.monotonic() + 10
+        while url not in self.ff.js(tabs, chrome) and time.monotonic() < end:
+            time.sleep(0.05)
+        self.assertIn(url, self.ff.js(tabs, chrome))
+        self.ff.js("gBrowser.removeTab(gBrowser.tabs.at(-1))", chrome)
+
     def test_1_shared_cases(self):
         self.open("#files")
         self.ff.js("window.macroSearchTest.load(%s, %s)" % (
@@ -246,9 +275,11 @@ class AddonInFirefox(unittest.TestCase):
                          % json.dumps(CASES["search"]))
         self.assertEqual(got, [c["results"] for c in CASES["search"]])
 
-    def test_2_files_are_not_remembered_by_default(self):
+    def test_2_files_are_not_remembered_after_opt_out(self):
         self.open("#files")
-        self.assertFalse(self.ff.js("document.getElementById('remember').checked"))
+        # Remember is on by default. The colleague clears the checkbox.
+        self.assertTrue(self.ff.js("document.getElementById('remember').checked"))
+        self.ff.js("document.getElementById('remember').click()")
         self.ff.set_files("#files", [self.macros, self.groups])
         self.ff.wait("document.querySelector('form#search')")
         self.assertEqual(self.stored(), [])
@@ -257,7 +288,6 @@ class AddonInFirefox(unittest.TestCase):
 
     def test_3_remember_and_forget(self):
         self.open("#files")
-        self.ff.js("document.getElementById('remember').click()")
         self.ff.set_files("#files", [self.macros, self.groups])
         self.ff.wait("document.querySelector('form#search')")
         self.ff.wait("document.getElementById('forget')")
@@ -279,7 +309,61 @@ class AddonInFirefox(unittest.TestCase):
         self.ff.wait("!document.getElementById('forget')")
         self.assertEqual(self.stored(), [])
         self.open("#files")
-        self.assertFalse(self.ff.js("document.getElementById('remember').checked"))
+        # The files are gone, and the next load is remembered again by default.
+        self.assertTrue(self.ff.js("document.getElementById('remember').checked"))
+
+
+    # --- "Find a macro" (issue #22) -------------------------------------------
+
+    def apply(self, title, query=""):
+        """Run apply_macro.js in the fake ticket page, and return its result and the page events."""
+        page = (HERE / "test_cases" / "fake_zendesk_ticket.html").resolve().as_uri() + query
+        self.ff.cmd("browsingContext.navigate", context=self.ff.context, url=page, wait="complete")
+        script = (HERE / "firefox_addon" / "apply_macro.js").read_text()
+        result = self.ff.js(f"(() => {{ {script}\n return applyMacroInZendesk({json.dumps(title)}); }})()")
+        return result, self.ff.js("window.events")
+
+    def test_4_apply_chooses_the_one_matching_entry(self):
+        result, events = self.apply("Thundermail::Aliases - Delete alias")
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(events, [["applied", "Thundermail::Aliases - Delete alias"]])
+        # Spaces around "::" do not matter.
+        result, events = self.apply("Donation :: Card ::Update")
+        self.assertEqual((result, events), ({"ok": True}, [["applied", "Donation::Card::Update"]]))
+
+    def test_5_apply_stops_without_one_match(self):
+        result, events = self.apply("Thundermail::Aliases - Delete alias", "?dup=1")
+        self.assertFalse(result["ok"])
+        self.assertIn("2 macros with the title", result["message"])
+        self.assertEqual(events, [["closed"]])
+        result, events = self.apply("Thundermail::Renamed macro")
+        self.assertIn("shows no macro with the title", result["message"])
+        self.assertEqual(events, [["closed"]])
+        result, events = self.apply("Thundermail::Aliases - Delete alias", "?changed=1")
+        self.assertIn("ticket page changed", result["message"])
+        self.assertEqual(events, [["closed"]])
+
+    def test_6_apply_buttons_only_in_the_find_a_macro_window(self):
+        load = "window.macroSearchTest.load(%s, %s)" % (json.dumps({"macros": CASES["macros"]}),
+                                                         json.dumps({"groups": CASES["groups"]}))
+        self.open("#files")
+        self.ff.js("browser.storage.local.clear()")
+        self.ff.js(load)
+        self.ff.js("location.hash = '#/?q=refund'")
+        self.ff.wait("document.querySelector('table.results')")
+        self.assertEqual(self.ff.js("document.querySelectorAll('button.apply').length"), 0)
+
+        # A ticket tab that does not exist: Apply shows the error of background.js.
+        self.ff.cmd("browsingContext.navigate", context=self.ff.context,
+                    url=f"moz-extension://{self.uuid}/search.html?pick=987654", wait="complete")
+        self.ff.wait("document.querySelector('#files')")
+        self.ff.js(load)
+        self.ff.js("location.hash = '#/?q=refund'")
+        self.ff.wait("document.querySelector('button.apply')")
+        self.assertIn("Zendesk saves nothing until you submit", self.ff.js("document.querySelector('.notice').textContent"))
+        self.ff.js("document.querySelector('button.apply').click()")
+        self.ff.wait("document.querySelector('p.error')")
+        self.assertIn("The ticket tab is closed.", self.ff.js("document.querySelector('p.error').textContent"))
 
 
 if __name__ == "__main__":
