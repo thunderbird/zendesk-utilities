@@ -20,7 +20,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-0el6Xoq1ZusGss+oQrb6Hx+XpJMUMtOHB37XgbIa5gs='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-VEsB6uTw0B6d+v3LxWsHRYljThlNL2XhWfVvgUJe2Yo='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zendesk macros</title>
@@ -916,17 +916,21 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     parseFilters, parseSort, defaultSort, nextSort, searchQuery,
   });
 
+  route();
   if (host) {
     // The add-on: show the remembered files, if the colleague chose to keep them.
+    // The load screen shows first, so that the page is never empty.
     host.restore().then((docs) => {
       if (!docs) return;
       loaded.macros = docs.macros;
       loaded.groups = docs.groups;
       remember = remembered = true;
       useDocuments(loaded.macros, loaded.groups);
-    }, (e) => { loadError = `Firefox could not read the remembered files: ${e.message}`; }).then(() => route());
-  } else {
-    route();
+      route();
+    }, (e) => {
+      loadError = `Firefox could not read the remembered files: ${e.message}`;
+      route();
+    });
   }
 })();
 </script>
