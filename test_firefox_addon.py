@@ -55,7 +55,7 @@ class Build(unittest.TestCase):
         # clipboardRead: "Fill in the copied macro draft" reads a draft of new_macro_app.py (issue #23).
         self.assertEqual(self.manifest["permissions"], ["storage", "menus", "activeTab", "scripting", "clipboardRead"])
         self.assertEqual(self.manifest["background"]["scripts"],
-                         ["apply_macro.js", "fill_draft.js", "draft_text.js", "background.js"])
+                         ["apply_macro.js", "fill_draft.js", "draft_text.js", "insert_text.js", "background.js"])
         # On macOS, Firefox reads Option+Shift+M as the typed character "Â", and
         # macOS itself can use Control+Shift+M.
         self.assertEqual(self.manifest["commands"]["find-macro"]["suggested_key"],
@@ -97,7 +97,7 @@ class Build(unittest.TestCase):
             self.assertNotIn("browser.storage.local", (self.out / name).read_text())
 
     def test_background_never_submits_or_calls_the_api(self):
-        for name in ("background.js", "apply_macro.js", "fill_draft.js", "draft_text.js"):
+        for name in ("background.js", "apply_macro.js", "fill_draft.js", "draft_text.js", "insert_text.js"):
             text = (self.out / name).read_text()
             for word in ("fetch(", "XMLHttpRequest", "/api/v2", "submit", "macro-form-save-button"):
                 self.assertNotIn(word, text.replace("submits the ticket", "").replace("until the agent submits", ""))
@@ -106,8 +106,8 @@ class Build(unittest.TestCase):
     def test_xpi_holds_the_files(self):
         with zipfile.ZipFile(self.xpi) as z:
             self.assertEqual(sorted(z.namelist()), sorted(p.name for p in self.out.iterdir()))
-        for name in ("apply_macro.js", "fill_draft.js", "draft_text.js", "macro_draft.js", "background.js",
-                     "host.js", "icon.svg"):
+        for name in ("apply_macro.js", "fill_draft.js", "draft_text.js", "insert_text.js", "macro_draft.js",
+                     "background.js", "host.js", "icon.svg"):
             self.assertTrue((self.out / name).is_file())
 
     def test_refuses_to_delete_another_folder(self):
@@ -563,6 +563,62 @@ class AddonInFirefox(unittest.TestCase):
         self.ff.js("window.macroSearchHost.forget()")
         self.ff.wait("browser.storage.local.get().then(s => Object.keys(s).length === 0)")
         self.ff.js("browser.storage.session.clear()")
+
+
+    # --- "Find a macro" outside a Zendesk ticket ---------------------------------
+
+    def insert(self, element_id, text, html="", select=None):
+        """Mark a fake text box, insert a reply, and return the results and the box."""
+        page = (HERE / "test_cases" / "fake_text_boxes.html").resolve().as_uri()
+        self.ff.cmd("browsingContext.navigate", context=self.ff.context, url=page, wait="complete")
+        if select:
+            self.ff.js(select)
+        self.ff.run((HERE / "firefox_addon" / "insert_text.js").read_text())
+        mark = self.ff.js(f"markTextBox({json.dumps(element_id)}, 'tok')")
+        result = self.ff.js(f"insertMacroText('tok', {json.dumps(text)}, {json.dumps(html)})") if mark else None
+        box = self.ff.js(f"(e => e && (e.value ?? e.innerHTML))(document.getElementById({json.dumps(element_id)}))")
+        return mark, result, box
+
+    def test_insert_a_reply_into_any_text_box(self):
+        reply = "Hello {{ticket.requester.first_name}},\n\nRead this (https://example.org)."
+        # A textarea: the reply replaces the selection, and the selection is the search query.
+        mark, result, box = self.insert("area", reply, select="document.getElementById('area').setSelectionRange(7, 12)")
+        self.assertEqual(mark, {"token": "tok", "selection": "plain"})
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(box, "Hello, " + reply + " text.\n\nSecond paragraph.")
+        # A one-line input gets one line.
+        mark, result, box = self.insert("line", reply, select="document.getElementById('line').setSelectionRange(8, 8)")
+        self.assertEqual(box, "one line" + "Hello {{ticket.requester.first_name}}, Read this (https://example.org).")
+        # A code editor (CodeMirror) gets the plain text, not the HTML.
+        mark, result, box = self.insert("editor", "Typed reply", "<p>Hello</p>")
+        self.assertEqual(result, {"ok": True})
+        self.assertIn("Typed reply", box)
+        self.assertNotIn("Hello", box)
+        # A plain rich text box: the browser inserts the HTML.
+        mark, result, box = self.insert("rich", reply, "<p>Inserted <b>reply</b></p>",
+                                        select="(() => { const r = document.createRange(); r.selectNodeContents("
+                                               "document.querySelector('#rich p')); getSelection().addRange(r); "
+                                               "document.getElementById('rich').focus(); })()")
+        self.assertIn("Inserted <b>reply</b>", box)
+        self.assertNotIn("Read <a", box)
+        # Not a text box, and a box without the mark.
+        self.assertEqual(self.insert("plain", reply)[0], None)
+        self.ff.run((HERE / "firefox_addon" / "insert_text.js").read_text())
+        self.assertIn("The text box is gone", self.ff.js("insertMacroText('other', 'x', '')")["message"])
+
+    def test_insert_buttons_in_the_find_a_macro_window(self):
+        self.ff.cmd("browsingContext.navigate", context=self.ff.context,
+                    url=f"moz-extension://{self.uuid}/search.html?insert=987654&frame=0&token=abc#/?q=refund", wait="complete")
+        self.ff.wait("document.querySelector('#files')")
+        self.ff.js("window.macroSearchTest.load(%s, %s)" % (json.dumps({"macros": CASES["macros"]}),
+                                                            json.dumps({"groups": CASES["groups"]})))
+        self.ff.js("location.hash = '#/?q=refund&view=table'")
+        self.ff.wait("document.querySelector('button.apply')")
+        self.assertEqual(self.ff.js("document.querySelector('button.apply').textContent"), "Insert")
+        self.assertIn("puts the reply of the macro into the text box", self.ff.js("document.querySelector('.notice').textContent"))
+        self.ff.js("document.querySelector('button.apply').click()")
+        self.ff.wait("document.querySelector('p.error')")
+        self.assertIn("Firefox could not reach the text box", self.ff.js("document.querySelector('p.error').textContent"))
 
 
 if __name__ == "__main__":
