@@ -38,7 +38,7 @@ The app is at `http://127.0.0.1:8765/`. It searches the titles, descriptions, re
 
 `macro_search.html` is the same search app as one HTML file. It runs in any modern browser on Windows, macOS, and Linux, with nothing to install.
 
-1. Send your colleague `macro_search.html` from the latest GitHub release, together with `~/zendesk-data/macros/macros.json` and `~/zendesk-data/groups/groups.json`. Use Thundermail Send or another secure channel for the two JSON files.
+1. Send your colleague `macro_search.html` from the [macro_search.html 1.2.0 release](https://github.com/thunderbird/zendesk-utilities/releases/tag/macro-search-html-v1.2.0), together with `~/zendesk-data/macros/macros.json` and `~/zendesk-data/groups/groups.json`. Use Thundermail Send or another secure channel for the two JSON files.
 2. The colleague opens `macro_search.html` in a browser. To do this, the colleague double-clicks the file, or drags it onto a browser window. The colleague can also open it from a terminal:
 
    | System | Firefox | Default browser |
