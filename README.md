@@ -62,7 +62,7 @@ The Firefox add-on is the same search app as `macro_search.html`. A pink magnifi
 uv run build_firefox_addon.py
 ```
 
-The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.2.0.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
+The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.3.0.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
 
 1. In Firefox, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and choose `manifest.json` in `~/zendesk-addon/firefox-addon`. Firefox removes the add-on at the next restart.
 2. In Firefox Developer Edition, Nightly, or ESR, set `xpinstall.signatures.required` to `false` in `about:config`. Then open `about:addons` and install the `.xpi` file with "Install Add-on From File".
@@ -153,7 +153,17 @@ With the Firefox add-on, steps 2 and 3 are faster:
 
 The add-on fills only the clone of the template in the draft. If it cannot fill a field, it tells you which field to copy by hand.
 
-To start a draft from a text that you wrote, for example in the "Public reply" or "Internal note" box of a ticket, right-click the text box, and choose "Create a macro draft from this text". To use only a part of the text, select that part first. The add-on copies the text, and it opens the app with the right reply format. A rich text box gives HTML, so that the links stay. Click in the Reply box of the app, and press Command+V (Ctrl+V on Windows and Linux). The app must be running.
+### Draft a macro in the add-on
+
+The add-on has its own draft page with the same rules as `new_macro_app.py`, so you need no Python and no terminal. It cannot read a URL. For a support article, use `new_macro_app.py`, or copy the article text.
+
+1. Right-click a text box, for example the "Public reply" or "Internal note" box of a ticket, and choose "Create a macro draft from this text". To use only a part of the text, select that part first. A rich text box gives HTML, so that the links stay. Alternatively, click "New macro draft" below the search results.
+2. The draft page opens with the text in the Reply box. Choose the brand, give the name and the description, and click "Check the draft".
+3. The page shows the problems, the similar macros, and the tag. When the draft is ready, click "Open the clone of the template", and press Command+Shift+M (Alt+Shift+M on Windows and Linux) in the clone form. The add-on fills in the form. Read it, and click Create.
+
+The draft page lists your last ten checked drafts under "Recent drafts". Click "Open" to continue a draft, or "Remove" to delete it. While "Remember the files on this computer" is selected, the add-on keeps these drafts in your Firefox profile, so they survive a restart, and "Forget the files" removes them with the macros. Without that setting, the add-on keeps them only until you close Firefox.
+
+A ready draft has a "Download the draft" link. It saves the same JSON file as `new_macro_app.py` writes to `~/zendesk-data/drafts/`, which is the body for `POST /api/v2/macros`. Firefox saves it in your Downloads folder.
 
 The app reads a URL as a signed-out visitor. If a page needs a sign-in, or builds its text with JavaScript, copy the text from your browser and paste it.
 

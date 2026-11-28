@@ -21,7 +21,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-EPBBR1gbHjGEtBNeNbc8952UBy3OzoIDvtm0n/XffrA='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-FAZSHRc6mRl4VRbhjgtb3X4kYkcUHzYoWdqsCqJmlcY='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%226.5%22%20r%3D%224.5%22%20fill%3D%22%23ffc2e8%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M10%2010l4.5%204.5%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
@@ -411,6 +411,46 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
 
   const adminUrl = (id) => `https://${SUBDOMAIN}.zendesk.com/admin/workspaces/agent-workspace/macros/${id}`;
 
+  // new_macro.py: similar_macros(). The existing macros that share the most
+  // distinctive words with a draft (issue #25). The words are the terms of
+  // an FTS5 OR query, ranked with the same bm25() as the search.
+  const STOP_WORDS = new Set(["this", "that", "with", "your", "have", "from", "will", "they", "what", "when",
+    "which", "there", "their", "about", "would", "could", "should", "these", "those",
+    "into", "just", "than", "then", "them", "were", "been", "being", "also", "please",
+    "hello", "thanks", "thank", "ticket", "requester", "first_name"]);
+
+  function similarMacros(text, limit = 5) {
+    text = text.replace(/\{\{.*?\}\}/g, " ");
+    const words = new Set((text.match(/[\p{L}\p{Nl}\p{No}]{4,}/gu) || []).map((w) => w.toLowerCase()));
+    if (!index.docFreq) {
+      // fts5vocab 'row': the number of macros that have a term in any column.
+      index.docFreq = new Map();
+      for (const d of index.docs.values()) {
+        for (const term of new Set(d.cols.flat())) index.docFreq.set(term, (index.docFreq.get(term) || 0) + 1);
+      }
+    }
+    const df = (w) => index.docFreq.get(w) || 0;
+    const common = Math.max(3, index.docs.size * 0.3);
+    const terms = [...words].filter((w) => !STOP_WORDS.has(w) && df(w) > 0 && df(w) <= common)
+      .sort((a, b) => (df(a) - df(b)) || (a < b ? -1 : a > b ? 1 : 0)).slice(0, 20);
+    if (!terms.length) return [];
+    const n = index.docs.size, avgdl = index.total / n;
+    const idf = terms.map((t) => { const v = Math.log((n - df(t) + 0.5) / (df(t) + 0.5)); return v <= 0 ? 1e-6 : v; });
+    const scored = [];
+    for (const [id, d] of index.docs) {
+      let score = 0, hit = false;
+      terms.forEach((t, i) => {
+        const f = d.cols.reduce((sum, col, c) => sum + WEIGHTS[c] * col.filter((x) => x === t).length, 0);
+        if (!f) return;
+        hit = true;
+        score += idf[i] * ((f * (K1 + 1.0)) / (f + K1 * (1 - B + B * d.len / avgdl)));
+      });
+      if (hit) scored.push([id, score]);
+    }
+    scored.sort((x, y) => (y[1] - x[1]) || (x[0] - y[0]));
+    return scored.slice(0, limit).map(([id]) => index.macros.get(id));
+  }
+
   function groupChoices() {
     const counts = new Map();
     let unrestricted = 0;
@@ -734,7 +774,8 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     return `<h1>Zendesk macros</h1>${form}${selectedRow(st)}${tagPicker(st)}${viewToggle(st)}` +
            `${applyNotice()}<p class="count">${esc(count)}</p>${legend}${notice}` +
            items + '<p><button type="button" class="link" id="reload">Load other files</button>' +
-           (remembered ? ' · <button type="button" class="link" id="forget">Forget the files</button>' : "") + "</p>";
+           (remembered ? ' · <button type="button" class="link" id="forget">Forget the files</button>' : "") +
+           (host && host.draftPage ? ' · <a href="#/draft">New macro draft</a>' : "") + "</p>";
   }
 
   function renderValue(field, value) {
@@ -850,14 +891,29 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
   }
 
+  // The add-on's draft page (issue #25) gets the macros and the helpers of this page.
+  const draftApi = () => Object.freeze({
+    macros: [...index.macros.values()], similar: (text) => similarMacros(text), esc, linked, htmlToText,
+    availableFor, adminUrl, base: `https://${SUBDOMAIN}.zendesk.com`, remember,
+    count: `${index.macros.size} macros` + (exportLabel(index.exportedAt) ? ` · ${exportLabel(index.exportedAt)}` : ""),
+  });
+
   function route(keepScroll = false) {
-    if (!index || location.hash === "#/load") { render(renderLoad()); return; }
+    if (!index || location.hash === "#/load") {
+      // After the load, go to the page that the address asked for.
+      if (!index && location.hash !== "#/load") lastPage = location.hash;
+      render(renderLoad());
+      return;
+    }
     lastPage = location.hash;
     const hash = location.hash.replace(/^#\/?/, "");
     const [path, query = ""] = hash.split(/\?(.*)/s);
     const params = new URLSearchParams(query);
     const detail = /^macro\/(\d+)$/.exec(path);
-    if (detail && index.macros.has(Number(detail[1]))) {
+    if (path === "draft" && host && host.draftPage) {
+      document.title = "New Zendesk macro";
+      render(host.draftPage.render(draftApi()));
+    } else if (detail && index.macros.has(Number(detail[1]))) {
       render(renderMacro(Number(detail[1]), query));
     } else {
       render(renderSearch(params));
@@ -866,6 +922,12 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
   }
 
   app.addEventListener("submit", (event) => {
+    if (event.target.id === "draft" && host && host.draftPage) {
+      event.preventDefault();
+      host.draftPage.submit(new FormData(event.target), draftApi());
+      route(true);
+      return;
+    }
     if (event.target.id !== "search") return;
     event.preventDefault();
     const data = new FormData(event.target);
@@ -881,6 +943,8 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     }
   });
   app.addEventListener("click", (event) => {
+    if (index && host && host.draftPage && location.hash.startsWith("#/draft") &&
+        host.draftPage.click(event.target, draftApi())) { route(true); return; }
     if (event.target.id === "reload") location.hash = "#/load";
     if (event.target.id === "show") location.hash = lastPage || "#/";
     const apply = event.target.closest("button.apply");
@@ -940,6 +1004,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     categoryChoices() { return categoryChoices(); },
     facetChoices() { return facetChoices(); },
     parseFilters, parseSort, defaultSort, nextSort, searchQuery,
+    similar(text) { return similarMacros(text).map((m) => m.id); },
   });
 
   route();

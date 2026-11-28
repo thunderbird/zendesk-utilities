@@ -38,7 +38,9 @@ HERE = Path(__file__).resolve().parent
 HTML = HERE / "macro_search.html"
 DEFAULT_OUT = Path.home() / "zendesk-addon" / "firefox-addon"
 SOURCE_DIR = HERE / "firefox_addon"
-STATIC_FILES = ("manifest.json", "apply_macro.js", "fill_draft.js", "draft_text.js", "background.js", "host.js", "icon.svg")
+STATIC_FILES = ("manifest.json", "apply_macro.js", "fill_draft.js", "draft_text.js", "macro_draft.js", "background.js", "host.js", "icon.svg")
+# The draft rules and the host first, then the script of macro_search.html.
+PAGE_SCRIPTS = '<script src="macro_draft.js"></script><script src="host.js"></script><script src="search.js"></script>'
 SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
 CSP_HASH = re.compile(r"script-src 'sha256-[A-Za-z0-9+/=]+'")
 
@@ -48,7 +50,7 @@ def addon_files(html: str) -> dict[str, str]:
     scripts = SCRIPT.findall(html)
     if len(scripts) != 1 or len(CSP_HASH.findall(html)) != 1:
         raise ValueError("macro_search.html must have one inline script and one script-src hash")
-    page = SCRIPT.sub(lambda _: '<script src="host.js"></script><script src="search.js"></script>', html)
+    page = SCRIPT.sub(lambda _: PAGE_SCRIPTS, html)
     page = CSP_HASH.sub("script-src 'self'", page)
     page = page.replace("<!doctype html>\n", "<!doctype html>\n<!-- Made by build_firefox_addon.py "
                         "from macro_search.html. Do not edit. -->\n", 1)

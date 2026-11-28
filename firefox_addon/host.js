@@ -13,19 +13,26 @@
 // the macro in that ticket.
 const pickTab = Number(new URLSearchParams(location.search).get("pick")) || 0;
 
+// The draft page of macro_draft.js (issue #25), at #/draft of the search page.
+const draftPage = window.macroDraft ? window.macroDraft.page : null;
+
 window.macroSearchHost = Object.freeze({
+  draftPage,
   canApply: pickTab > 0,
   apply(title) {
     return browser.runtime.sendMessage({ type: "apply-macro", tabId: pickTab, title });
   },
   async restore() {
+    if (draftPage) await draftPage.init();
     const { macros, groups } = await browser.storage.local.get(["macros", "groups"]);
     return macros && Array.isArray(macros.macros) ? { macros, groups: groups || null } : null;
   },
   async remember(macros, groups) {
-    await browser.storage.local.clear();
+    // Only the files: the saved drafts of the draft page stay.
+    await browser.storage.local.remove(["macros", "groups"]);
     await browser.storage.local.set(groups ? { macros, groups } : { macros });
   },
+  // Everything: the files and the saved drafts.
   forget() {
     return browser.storage.local.clear();
   },

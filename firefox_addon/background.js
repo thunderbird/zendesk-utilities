@@ -12,8 +12,9 @@
 // applyMacroInZendesk() comes from apply_macro.js, and parseMacroDraft(),
 // fillMacroDraft(), and showAddonMessage() from fill_draft.js. The manifest
 // loads both files first. "Create a macro draft from this text", in any text
-// box, copies the text with copyEditableText() of draft_text.js and opens
-// the draft app.
+// box, reads the text with readEditableText() of draft_text.js, keeps it in
+// storage.session (memory only), and opens the draft page of the add-on
+// (issue #25).
 //
 // The add-on has no host permission. A click on the menu item or the
 // shortcut gives it access to that one tab (activeTab) until the tab loads
@@ -39,23 +40,22 @@ browser.runtime.onInstalled.addListener(() => {
   browser.menus.create({ id: "create-draft", title: "Create a macro draft from this text", contexts: ["editable"] });
 });
 
-const DRAFT_APP = "http://127.0.0.1:8766/";
-
 async function createDraft(info, tab) {
   let result;
   try {
     [{ result }] = await browser.scripting.executeScript({
       target: { tabId: tab.id, frameIds: [info.frameId || 0] },
-      func: copyEditableText, args: [info.targetElementId],
+      func: readEditableText, args: [info.targetElementId],
     });
   } catch (e) {
     result = { ok: false, message: `Firefox could not read this text box: ${e.message}` };
   }
   if (!result || !result.ok) {
-    await message(tab.id, (result && result.message) || "Firefox could not copy the text.", false);
+    await message(tab.id, (result && result.message) || "Firefox could not read the text.", false);
     return;
   }
-  await browser.tabs.create({ url: `${DRAFT_APP}?from=addon&format=${result.format}` });
+  await browser.storage.session.set({ draftText: { text: result.text, format: result.format } });
+  await browser.tabs.create({ url: `${PAGE}#/draft` });
 }
 
 async function message(tabId, text, ok) {
@@ -68,14 +68,20 @@ async function fillDraft(tab) {
     await message(tab.id, "Open the clone of the template with the link of the draft app, and try again.", false);
     return;
   }
-  let text;
+  // A draft copied in new_macro_app.py comes first, then the last ready
+  // draft of the add-on's draft page (issue #25).
+  let text = "";
   try {
     text = await navigator.clipboard.readText();
   } catch (e) {
-    await message(tab.id, `Firefox could not read the clipboard: ${e.message}`, false);
-    return;
+    text = "";
   }
-  const draft = parseMacroDraft(text);
+  let draft = parseMacroDraft(text);
+  if (typeof draft === "string" && !text.trim().startsWith(DRAFT_MARKER)) {
+    const { readyDraft } = await browser.storage.session.get("readyDraft");
+    if (readyDraft) draft = readyDraft;
+    else draft = "There is no macro draft. Make one on the draft page of the add-on, or copy one in the draft app.";
+  }
   if (typeof draft === "string") {
     await message(tab.id, draft, false);
     return;
