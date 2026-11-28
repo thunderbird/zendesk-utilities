@@ -138,6 +138,8 @@ class SharedCasesInBrowser(BrowserTestCase):
                          [c["filters"] for c in CASES["parse_filters"]])
         self.assertEqual(self.page.evaluate(f"cs => cs.map(c => {t}.parseSort(c.value))", CASES["parse_sort"]),
                          [c["sort"] for c in CASES["parse_sort"]])
+        self.assertEqual(self.page.evaluate(f"cs => cs.map(c => {t}.defaultSort(c.q))", CASES["default_sort"]),
+                         [c["sort"] for c in CASES["default_sort"]])
         self.assertEqual(self.page.evaluate(f"cs => cs.map(c => {t}.nextSort(c.current, c.column))", CASES["next_sort"]),
                          [c["sort"] for c in CASES["next_sort"]])
         self.assertEqual(self.page.evaluate(f"cs => cs.map(c => {t}.searchQuery(...c.args))", CASES["search_query"]),
@@ -173,10 +175,13 @@ class LoadAndSearch(BrowserTestCase):
         self.assertEqual(self.page.inner_text(".selected"), "Status: active ✕ · Clear all")
         self.assertEqual(self.page.inner_text(".count"),
                          f"1 of {len(CASES['macros'])} macros · Macros exported 2026-11-27 18:00 UTC")
-        self.assertEqual(self.page.inner_html(".result h2 a"), "Donation::<mark>Refund</mark> request")
-        self.assertIn("Donor Support", self.page.inner_text(".result .meta"))
+        title = "table.results tbody td:first-child a[href^='#/macro/']"
+        self.assertEqual(self.page.inner_html(title), "Donation::<mark>Refund</mark> request")
+        self.assertIn("Donor Support", self.page.inner_text("table.results tbody"))
+        self.assertEqual(self.page.get_attribute("table.results tbody a:text('Open in Zendesk')", "href"),
+                         "https://tbpro.zendesk.com/admin/workspaces/agent-workspace/macros/1")
 
-        self.page.click(".result h2 a")
+        self.page.click(title)
         self.page.wait_for_selector("h2:text('Actions')")
         self.assertEqual(self.page.inner_text("h1"), "Donation::Refund request")
         self.assertIn('<span class="dc">{{ticket.requester.first_name}}</span>', self.page.inner_html("div.reply"))
@@ -191,10 +196,10 @@ class LoadAndSearch(BrowserTestCase):
         self.page.wait_for_selector("details.tagpicker[open]")
         self.page.click(".tagpicker .chip:text('Tie')")
         self.page.wait_for_function("location.hash === '#/?q=zebra&category=Tie&picker=open'")
-        self.assertEqual(self.page.locator(".result").count(), 2)
+        self.assertEqual(self.page.locator("table.results tbody tr").count(), 2)
         self.page.click(".tagpicker .chip:text('Cut')")
         self.page.wait_for_function("location.hash === '#/?q=zebra&category=Tie&category=Cut&picker=open'")
-        self.assertEqual(self.page.locator(".result").count(), 3)
+        self.assertEqual(self.page.locator("table.results tbody tr").count(), 3)
         self.assertEqual(self.page.inner_text(".selected"), "Category: Tie ✕ or Cut ✕ · Clear all")
         self.page.click(".tagpicker .chip:text('inactive')")
         self.page.wait_for_selector("text=0 of 13 macros")
@@ -202,30 +207,56 @@ class LoadAndSearch(BrowserTestCase):
         self.page.wait_for_selector("text=3 of 13 macros")
         # A chip on a result adds its value, and a submitted query keeps the filters.
         self.page.evaluate("location.hash = '#/'")
-        self.page.wait_for_selector(".result")
-        self.page.click(".result .meta a.chip:text('(no category)')")
+        self.page.wait_for_selector("table.results")
+        self.page.click("table.results td a.chip:text('(no category)')")
         self.page.wait_for_function("location.hash === '#/?category=%3A%3A'")
         self.assertTrue(self.page.inner_text(".count").startswith("3 of "))
         self.page.fill("input[name=q]", "hello")
         self.page.click("button[type=submit]")
         self.page.wait_for_function("location.hash === '#/?q=hello&category=%3A%3A'")
-        self.assertEqual(self.page.locator(".result").count(), 1)
+        self.assertEqual(self.page.locator("table.results tbody tr").count(), 1)
 
     def test_table_view_and_sorting(self):
         self.page.evaluate("([m, g]) => window.macroSearchTest.load(m, g)",
                            [{"macros": CASES["macros"]}, {"groups": CASES["groups"]}])
+        # Issue #20: the table and the newest update first are the defaults.
         self.page.evaluate("location.hash = '#/?category=Tie&category=Donation'")
-        self.page.wait_for_selector(".view-toggle")
-        self.page.click(".view-toggle a:text('Table')")
         self.page.wait_for_selector("table.results")
-        self.page.click("th a:text('Updated')")
-        self.page.wait_for_function("location.hash.endsWith('view=table&sort=-updated')")
         expected = next(c for c in CASES["search"] if c["sort"] == "-updated" and c["filters"])["ids"]
-        ids = self.page.eval_on_selector_all("table.results tbody td:first-child a",
+        ids = self.page.eval_on_selector_all("table.results tbody td:first-child a[href^='#/macro/']",
                                              "as => as.map(a => Number(a.hash.match(/macro\\/(\\d+)/)[1]))")
         self.assertEqual(ids, expected)
         self.assertEqual(self.page.get_attribute("th[aria-sort=descending] a", "href"),
-                         "#/?category=Tie&category=Donation&view=table&sort=updated")
+                         "#/?category=Tie&category=Donation&sort=updated")
+        self.page.click(".view-toggle a:text('List')")
+        self.page.wait_for_function("location.hash === '#/?category=Tie&category=Donation&view=list'")
+        self.assertEqual(self.page.locator(".result").count(), len(expected))
+        self.page.click(".view-toggle a:text('Table')")
+        self.page.wait_for_selector("table.results")
+        self.page.click("th a:text('Updated')")
+        self.page.wait_for_function("location.hash === '#/?category=Tie&category=Donation&sort=updated'")
+        self.assertEqual(self.page.locator("th[aria-sort=ascending]").count(), 1)
+
+    def test_copy_button_copies_the_plain_title(self):
+        self.page.evaluate("([m, g]) => window.macroSearchTest.load(m, g)",
+                           [{"macros": CASES["macros"]}, {"groups": CASES["groups"]}])
+        self.assertTrue(self.page.evaluate("() => typeof navigator.clipboard.writeText === 'function'"))
+        # Record the copied text, so that the test does not need clipboard permissions.
+        self.page.evaluate("""() => {
+            window.copied = [];
+            navigator.clipboard.writeText = (text) => { window.copied.push(text); return Promise.resolve(); };
+        }""")
+        title = "<b>Escape</b> & \"quotes\" 'single'"
+        for view in ("", "&view=list"):
+            self.page.evaluate(f"location.hash = '#/?q=escape{view}'")
+            self.page.wait_for_selector("button.copy")
+            self.page.click("button.copy")
+            self.page.wait_for_selector("button.copy .copy-status:text('Copied')")
+        self.page.evaluate("location.hash = '#/macro/9'")
+        self.page.wait_for_selector("h2:text('Actions')")
+        self.page.click("button.copy")
+        self.page.wait_for_selector("button.copy .copy-status:text('Copied')")
+        self.assertEqual(self.page.evaluate("() => window.copied"), [title, title, title])
 
     def test_add_groups_later_keeps_the_search(self):
         # A fresh page, so that no file from another test is loaded (issue #18).

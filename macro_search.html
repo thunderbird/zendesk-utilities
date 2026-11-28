@@ -16,7 +16,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-BlLtS96nKX9EszIdgNylEwnkIxxM8lLv+8nmkEviyMc='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-D3GHzDjh+Vky9OesDFZd96wu9eYcxRsNgwtUomnfBmE='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zendesk macros</title>
@@ -48,6 +48,11 @@ table.results td.updated { white-space: nowrap; }
 .result h2 { font-size: 1.05rem; margin: 0 0 .2rem; }
 .meta { color: #555; font-size: .9rem; }
 .snippet { margin: .3rem 0 0; }
+button.copy { background: none; border: 0; color: #0b57d0; cursor: pointer; font-size: .75rem; padding: 0 .2rem; margin-left: .2rem; vertical-align: middle; }
+button.copy svg { vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.5; }
+button.copy rect + rect { fill: #dbe6fb; }
+button.copy:hover rect + rect { fill: #b9cff7; }
+.copy-status:not(:empty) { margin-left: .2rem; }
 mark { background: #ffe58a; }
 .dc { background: #ffd6ec; color: #8c1257; border-radius: .2rem; padding: 0 .1rem; }
 .fill { background: #ffe2c4; color: #8a4500; border-radius: .2rem; padding: 0 .1rem; }
@@ -342,6 +347,9 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
   const parseSort = (value) =>
     (SORTS.includes(value.replace(/^-/, "")) && (value.match(/-/g) || []).length <= 1 ? value : "");
 
+  // Rank order with a query, else the newest update first (issue #20).
+  const defaultSort = (q) => (queryTerms(q).length ? "" : "-updated");
+
   // The sort after a click on a column heading. Updated starts with the newest.
   function nextSort(current, column) {
     if (current === column) return "-" + column;
@@ -349,12 +357,12 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     return column === "updated" ? "-updated" : column;
   }
 
-  // The query string of a search page, without "?". The list view is the default.
+  // The query string of a search page, without "?". The table view is the default.
   function searchQuery(q, filters, view = "", sort = "", picker = false) {
     const qs = new URLSearchParams();
     if (q) qs.append("q", q);
     for (const [key] of FACETS) for (const v of filters[key] || []) qs.append(key, v);
-    if (view === "table") qs.append("view", "table");
+    if (view === "list") qs.append("view", "list");
     if (sort) qs.append("sort", sort);
     if (picker) qs.append("picker", "open");
     return qs.toString();
@@ -476,7 +484,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
 
   function search(q = "", filters = {}, sort = "") {
     filters = parseFilters(filters || {});
-    sort = parseSort(sort || "");
+    sort = parseSort(sort || "") || defaultSort(q);
     const terms = queryTerms(q);
     let rows;
     if (terms.length) {
@@ -580,6 +588,11 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
   const statusBadge = (m) => (m.active ? '<span class="badge active">active</span>'
                                        : '<span class="badge inactive">inactive</span>');
 
+  // A button that copies the plain macro title (issue #20).
+  const copyButton = (m) => `<button type="button" class="copy" data-copy="${esc(m.title)}" ` +
+    'title="Copy the title" aria-label="Copy the title">' +
+    '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5"/><rect x="5.5" y="5.5" width="9" height="9" rx="1.5"/></svg><span class="copy-status"></span></button>';
+
   const zendeskLink = (id) =>
     `<a href="${esc(adminUrl(id))}" target="_blank" rel="noopener noreferrer">Open in Zendesk</a>`;
 
@@ -595,10 +608,11 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     const st = {
       q: params.get("q") || "",
       filters: parseFilters(params),
-      view: params.get("view") === "table" ? "table" : "list",
+      view: params.get("view") === "list" ? "list" : "table",
       sort: parseSort(params.get("sort") || ""),
       picker: params.get("picker") === "open",
     };
+    st.shownSort = st.sort || defaultSort(st.q);  // the order of the results
     st.url = ({ filters = st.filters, view = st.view, sort = st.sort, picker = false } = {}) => {
       const qs = searchQuery(st.q, filters, view, sort, picker);
       return qs ? `#/?${qs}` : "#/";
@@ -642,7 +656,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       chip(valueLabel(key, v), st.url({ filters: withValue(st.filters, key, v) }), st.selected(key, v))).join(" "));
 
   function viewToggle(st) {
-    const links = [["list", "List", "first"], ["table", "Table", "last"]].map(([view, label, cls]) => {
+    const links = [["table", "Table", "first"], ["list", "List", "last"]].map(([view, label, cls]) => {
       const on = st.view === view;
       return `<a class="${cls}${on ? " on" : ""}" href="${esc(st.url({ view }))}"` +
         (on ? ' aria-current="true"' : "") + `>${label}</a>`;
@@ -652,14 +666,14 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
 
   function resultsTable(st, shown, suffix) {
     const th = (column, label) => {
-      const on = st.sort.replace(/^-/, "") === column, down = st.sort.startsWith("-");
+      const on = st.shownSort.replace(/^-/, "") === column, down = st.shownSort.startsWith("-");
       const aria = on ? (down ? "descending" : "ascending") : "none";
       const arrow = on ? (down ? " ▼" : " ▲") : "";
-      return `<th aria-sort="${aria}"><a href="${esc(st.url({ sort: nextSort(st.sort, column) }))}">` +
+      return `<th aria-sort="${aria}"><a href="${esc(st.url({ sort: nextSort(st.shownSort, column) }))}">` +
         `${label}${arrow}</a></th>`;
     };
     const rows = shown.map((r) =>
-      `<tr><td><a href="#/macro/${r.id}${esc(suffix)}">${marked(r.title)}</a> ${statusBadge(r.macro)}</td>` +
+      `<tr><td><a href="#/macro/${r.id}${esc(suffix)}">${marked(r.title)}</a> ${statusBadge(r.macro)}${copyButton(r.macro)} ${zendeskLink(r.id)}</td>` +
       macroChips(st, r.macro, ["category", "group"]).map((c) => `<td>${c}</td>`).join("") +
       `<td class="updated">${esc(asText(r.macro.updated_at).slice(0, 10))}</td></tr>`).join("");
     return '<table class="results"><thead><tr>' + th("title", "Title") + th("category", "Category") +
@@ -673,7 +687,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     const suffix = qs ? `?${qs}` : "";
     let hidden = FACETS.flatMap(([key]) => (st.filters[key] || []).map((v) =>
       `<input type="hidden" name="${key}" value="${esc(v)}">`)).join("");
-    if (st.view === "table") hidden += '<input type="hidden" name="view" value="table">';
+    if (st.view === "list") hidden += '<input type="hidden" name="view" value="list">';
     const form =
       '<form class="search" id="search">' +
       `<input type="search" name="q" value="${esc(st.q)}" placeholder="Search titles, replies, and tags" autofocus>` +
@@ -681,7 +695,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     const shown = results.slice(0, MAX_RESULTS);
     const items = st.view === "table" ? (shown.length ? resultsTable(st, shown, suffix) : "") : shown.map((r) =>
       '<div class="result">' +
-      `<h2><a href="#/macro/${r.id}${esc(suffix)}">${marked(r.title)}</a></h2>` +
+      `<h2><a href="#/macro/${r.id}${esc(suffix)}">${marked(r.title)}</a>${copyButton(r.macro)}</h2>` +
       `<div class="meta">${[statusBadge(r.macro), ...macroChips(st, r.macro), zendeskLink(r.id)].join(" · ")}</div>` +
       (r.snippet ? `<p class="snippet">${marked(r.snippet)}</p>` : "") +
       "</div>").join("");
@@ -720,7 +734,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     document.title = `${m.title || ""} - Zendesk macros`;
     return `<p><a href="#/${esc(backQs ? "?" + backQs : "")}">Back to search</a></p>` +
       `<h1>${esc(m.title)}</h1>` +
-      `<p class="meta">${statusBadge(m)} · ${esc(availableFor(m))} · ${zendeskLink(id)}<br>` +
+      `<p class="meta">${statusBadge(m)} · ${esc(availableFor(m))} · ${zendeskLink(id)} · ${copyButton(m)}<br>` +
       `Created ${esc(m.created_at)} · Updated ${esc(m.updated_at)} · ID ${esc(id)}</p>` +
       (m.description ? `<h2>Description</h2><p class="reply">${show(m.description)}</p>` : "") +
       (reply ? `<h2>Reply</h2><div class="reply">${linked(reply)}</div>` : "") +
@@ -818,6 +832,17 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     if (event.target.id === "reload") location.hash = "#/load";
     if (event.target.id === "show") location.hash = lastPage || "#/";
   });
+  // A click on a "Copy" button copies its data-copy text (macro_search.py: COPY_SCRIPT).
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("button.copy");
+    if (!button) return;
+    const status = button.querySelector(".copy-status");
+    const done = (label) => {
+      status.textContent = label;
+      setTimeout(() => { status.textContent = ""; }, 1500);
+    };
+    navigator.clipboard.writeText(button.dataset.copy).then(() => done("Copied"), () => done("Copy failed"));
+  });
   // Without these handlers, the browser opens a dropped file instead.
   window.addEventListener("dragover", (event) => {
     event.preventDefault();
@@ -848,7 +873,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     fieldChoices() { return fieldChoices(); },
     categoryChoices() { return categoryChoices(); },
     facetChoices() { return facetChoices(); },
-    parseFilters, parseSort, nextSort, searchQuery,
+    parseFilters, parseSort, defaultSort, nextSort, searchQuery,
   });
 
   route();
