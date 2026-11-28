@@ -171,6 +171,28 @@ A ready draft has a "Download the draft" link. It saves the same JSON file as `n
 
 The app reads a URL as a signed-out visitor. If a page needs a sign-in, or builds its text with JavaScript, copy the text from your browser and paste it.
 
+## Differences between the Python and JavaScript versions
+
+The search and the draft rules exist twice: in Python for the maintainer, and in JavaScript for colleagues. Shared test cases in `test_cases/` make sure that both versions give the same results.
+
+| | Python | JavaScript |
+| --- | --- | --- |
+| Search | `macro_search.py`: a server on 127.0.0.1 that reads `~/zendesk-data`. Restart it after a new download. | `macro_search.html`: one file with nothing to install. You load the two JSON files. The add-on uses the same page. |
+| Search results | The same search, ranking, filters, highlights, and styles. | The same. |
+| Saved files | The data stays in `~/zendesk-data`. | The HTML page keeps the files only in memory. The add-on remembers them in the Firefox profile, unless you clear "Remember the files". |
+| Apply a macro to a ticket | No. | The add-on: "Find a macro" and "Apply" on a ticket. |
+| Insert a reply in another text box | No. | The add-on: "Find a macro" and "Insert". |
+| Reply source of a draft | Pasted text, pasted HTML, or the URL of a public page. | Pasted text or HTML, or the text box that you right-clicked. No URL. |
+| Draft rules | `macro_rules.py` and `new_macro.py`. | `firefox_addon/macro_draft.js`, with the same results. |
+| Saved drafts | `~/zendesk-data/drafts/`. | The last ten drafts in the Firefox profile, and "Download the draft". |
+| Create the macro | `new_macro.py` can click Create in Admin Center. `new_macro_app.py` shows the values to copy. | The add-on fills in the clone form. You click Create. |
+
+Small differences in the draft rules:
+
+- The add-on has no URL field, so its message for a missing reply is "Paste the reply." The Python apps say "Give a URL or paste the reply."
+- If the template is not in `macros.json`, the add-on asks for a newer `macros.json`, and the Python apps ask you to run `uv run scrape_macros.py`.
+- Python compares titles with `casefold()`, and JavaScript with `toLowerCase()`. They differ only for a few letters, for example "ß".
+
 ## Tests
 
 The tests use no browser and no network.
@@ -190,3 +212,5 @@ The tests of the Firefox add-on install it as a temporary add-on in headless Fir
 ```sh
 uv run --with websockets python -m unittest test_firefox_addon
 ```
+
+After a change to the search rules, run `uv run test_cases/generate.py`. After a change to the draft rules, run `uv run test_cases/generate_draft.py`. Then read the diff of the JSON file, and change the other language.
