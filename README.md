@@ -56,18 +56,28 @@ The page sends nothing over the network, and it keeps the macros only in memory.
 
 ## Use the search as a Firefox add-on
 
-The Firefox add-on is the same search app as `macro_search.html`. A button on the Firefox toolbar opens it in a new tab. Make the add-on:
+The Firefox add-on is the same search app as `macro_search.html`. A pink magnifier button on the Firefox toolbar opens it in a new tab. Make the add-on:
 
 ```sh
 uv run build_firefox_addon.py
 ```
 
-The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.0.0.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
+The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.1.0.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
 
 1. In Firefox, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and choose `manifest.json` in `~/zendesk-addon/firefox-addon`. Firefox removes the add-on at the next restart.
 2. In Firefox Developer Edition, Nightly, or ESR, set `xpinstall.signatures.required` to `false` in `about:config`. Then open `about:addons` and install the `.xpi` file with "Install Add-on From File".
 
-The add-on asks only for the storage permission. It sends nothing over the network. On the load screen, the "Remember the files on this computer" checkbox is off by default. If you select it, the add-on keeps the loaded files in your Firefox profile, and the next tab shows the macros without a new load. The saved files are not encrypted, and they do not sync to other devices. A backup of your profile folder copies them. To remove them, click "Forget the files" below the results, or remove the add-on.
+The add-on has no permission to read websites, and it sends nothing over the network. On the load screen, the "Remember the files on this computer" checkbox is on by default. The add-on then keeps the loaded files in your Firefox profile, and the next tab shows the macros without a new load. To keep the files only in the open tab, clear the checkbox before you load them. The saved files are not encrypted, and they do not sync to other devices. A backup of your profile folder copies them. To remove them, click "Forget the files" below the results, or remove the add-on.
+
+### Apply a macro to a ticket
+
+1. On a ticket in the Zendesk agent web app, right-click in the "Public reply" or "Internal note" box, and choose "Find a macro". Alternatively, press Alt+Shift+M (Control+Shift+M on macOS).
+2. The add-on shows the macro search in a small window. Find the macro, and click "Apply".
+3. The add-on chooses the macro in the "Apply macro" menu of the ticket, and the window closes. Zendesk applies the reply, the tags, and the fields of the macro. Zendesk saves nothing until you submit the ticket.
+
+The add-on never submits a ticket. It gets access to the ticket tab only when you use the menu item or the shortcut, and it loses the access when the tab shows another page. To change the shortcut, open `about:addons`, click the gear button, and choose "Manage Extension Shortcuts".
+
+The Zendesk menu shows no macro ID, so the add-on finds the macro by its title. If the title changed after your last download, the add-on shows a message, and you apply the macro by hand. Run `uv run scrape_macros.py` again to get the new titles.
 
 ## Create a new macro
 

@@ -38,7 +38,7 @@ HERE = Path(__file__).resolve().parent
 HTML = HERE / "macro_search.html"
 DEFAULT_OUT = Path.home() / "zendesk-addon" / "firefox-addon"
 SOURCE_DIR = HERE / "firefox_addon"
-STATIC_FILES = ("manifest.json", "background.js", "host.js", "icon.svg")
+STATIC_FILES = ("manifest.json", "apply_macro.js", "background.js", "host.js", "icon.svg")
 SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
 CSP_HASH = re.compile(r"script-src 'sha256-[A-Za-z0-9+/=]+'")
 
@@ -49,7 +49,9 @@ def addon_files(html: str) -> dict[str, str]:
     if len(scripts) != 1 or len(CSP_HASH.findall(html)) != 1:
         raise ValueError("macro_search.html must have one inline script and one script-src hash")
     page = SCRIPT.sub(lambda _: '<script src="host.js"></script><script src="search.js"></script>', html)
-    page = CSP_HASH.sub("script-src 'self'", page)
+    page = CSP_HASH.sub("script-src 'self'; img-src 'self'", page)
+    # The pink icon of the add-on as the tab icon, so that the tab is easy to find.
+    page = page.replace("<title>", '<link rel="icon" href="icon.svg">\n<title>', 1)
     page = page.replace("<!doctype html>\n", "<!doctype html>\n<!-- Made by build_firefox_addon.py "
                         "from macro_search.html. Do not edit. -->\n", 1)
     return {"search.html": page, "search.js": scripts[0]}
