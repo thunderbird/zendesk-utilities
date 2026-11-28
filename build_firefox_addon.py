@@ -10,8 +10,12 @@
 
 """Build the Firefox add-on of the macro search app (issue #21).
 
-  uv run build_firefox_addon.py            # dist/firefox-addon/ and dist/*.xpi
+  uv run build_firefox_addon.py            # ~/zendesk-addon/firefox-addon/ and the .xpi file
   uv run build_firefox_addon.py --out DIR
+
+The default folder is outside ~/Documents. macOS can stop Firefox from
+reading the files of an add-on in ~/Documents: the toolbar button then
+shows, but the search page stays empty.
 
 The add-on reuses macro_search.html. An add-on page cannot run an inline
 script, so this script moves the inline script into search.js, and
@@ -32,6 +36,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HTML = HERE / "macro_search.html"
+DEFAULT_OUT = Path.home() / "zendesk-addon" / "firefox-addon"
 SOURCE_DIR = HERE / "firefox_addon"
 STATIC_FILES = ("manifest.json", "background.js", "host.js", "icon.svg")
 SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
@@ -64,19 +69,23 @@ def build(out: Path) -> Path:
     for name, text in addon_files(HTML.read_text(encoding="utf-8")).items():
         (out / name).write_text(text, encoding="utf-8")
     xpi = out.parent / f"zendesk-macro-search-{manifest['version']}.xpi"
-    with zipfile.ZipFile(xpi, "w", zipfile.ZIP_DEFLATED) as z:
+    # A new file, not a rewrite: Firefox can have the old .xpi file open, and
+    # a rewrite in place gives it broken files.
+    tmp = xpi.with_suffix(".xpi.tmp")
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
         for path in sorted(out.iterdir()):
             z.write(path, path.name)
+    tmp.replace(xpi)
     return xpi
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Build the Firefox add-on of the macro search app.")
-    ap.add_argument("--out", type=Path, default=HERE / "dist" / "firefox-addon",
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT,
                     help="output directory (default: %(default)s)")
     args = ap.parse_args(argv)
     try:
-        xpi = build(args.out)
+        xpi = build(args.out.expanduser())
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

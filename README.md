@@ -62,9 +62,9 @@ The Firefox add-on is the same search app as `macro_search.html`. A button on th
 uv run build_firefox_addon.py
 ```
 
-The script writes the folder `dist/firefox-addon` and the file `dist/zendesk-macro-search-1.0.0.xpi`. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
+The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.0.0.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
 
-1. In Firefox, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and choose `manifest.json` in `dist/firefox-addon`. Firefox removes the add-on at the next restart.
+1. In Firefox, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and choose `manifest.json` in `~/zendesk-addon/firefox-addon`. Firefox removes the add-on at the next restart.
 2. In Firefox Developer Edition, Nightly, or ESR, set `xpinstall.signatures.required` to `false` in `about:config`. Then open `about:addons` and install the `.xpi` file with "Install Add-on From File".
 
 The add-on asks only for the storage permission. It sends nothing over the network. On the load screen, the "Remember the files on this computer" checkbox is off by default. If you select it, the add-on keeps the loaded files in your Firefox profile, and the next tab shows the macros without a new load. The saved files are not encrypted, and they do not sync to other devices. A backup of your profile folder copies them. To remove them, click "Forget the files" below the results, or remove the add-on.

@@ -50,6 +50,8 @@ class Build(unittest.TestCase):
 
     def test_only_the_storage_permission(self):
         self.assertEqual(self.manifest["permissions"], ["storage"])
+        # Without default_area, Firefox hides the button in the Extensions menu.
+        self.assertEqual(self.manifest["action"]["default_area"], "navbar")
         for key in ("host_permissions", "optional_permissions", "optional_host_permissions",
                     "content_scripts", "web_accessible_resources", "externally_connectable"):
             self.assertNotIn(key, self.manifest)
@@ -140,10 +142,10 @@ class Bidi:
                     raise RuntimeError(f"{method}: {msg.get('message')}")
                 return msg["result"]
 
-    def js(self, expression):
+    def js(self, expression, context=None):
         """The value of a JavaScript expression. JSON.stringify keeps it simple."""
         res = self.cmd("script.evaluate", expression=f"Promise.resolve({expression}).then(JSON.stringify)",
-                       target={"context": self.context}, awaitPromise=True)
+                       target={"context": context or self.context}, awaitPromise=True)
         if res["type"] != "success":
             raise RuntimeError(res["exceptionDetails"]["text"])
         value = res["result"].get("value")
@@ -218,6 +220,22 @@ class AddonInFirefox(unittest.TestCase):
 
     def stored(self):
         return self.ff.js("browser.storage.local.get().then(s => Object.keys(s).sort())")
+
+    def test_0_toolbar_button_opens_the_search(self):
+        chrome = self.ff.cmd("browsingContext.getTree", **{"moz:scope": "chrome"})["contexts"][0]["context"]
+        button = "document.getElementById('zendesk-macro-search_thunderbird_net-BAP')"
+        end = time.monotonic() + 10
+        while not self.ff.js(f"!!{button}", chrome) and time.monotonic() < end:
+            time.sleep(0.05)
+        self.assertEqual(self.ff.js(f"{button}.closest('#nav-bar') !== null", chrome), True)
+        self.ff.js(f"{button}.click()", chrome)
+        url = f"moz-extension://{self.uuid}/search.html"
+        tabs = "gBrowser.tabs.map(t => t.linkedBrowser.currentURI.spec)"
+        end = time.monotonic() + 10
+        while url not in self.ff.js(tabs, chrome) and time.monotonic() < end:
+            time.sleep(0.05)
+        self.assertIn(url, self.ff.js(tabs, chrome))
+        self.ff.js("gBrowser.removeTab(gBrowser.tabs.at(-1))", chrome)
 
     def test_1_shared_cases(self):
         self.open("#files")
