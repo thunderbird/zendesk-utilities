@@ -14,6 +14,8 @@ uv run scrape_macros.py --limit 3                           # trial download
 uv run macro_search.py --open                               # search app on 127.0.0.1:8765
 uv run new_macro.py --brand tfa --name ... --description ... --file r.html --dry-run
 uv run new_macro_app.py --open                              # draft app on 127.0.0.1:8766
+uv run build_firefox_addon.py                               # Firefox add-on into dist/
+uv run --with websockets python -m unittest test_firefox_addon   # add-on in Firefox
 ```
 
 Use `uv` for all Python work. Each script has a PEP 723 inline metadata block for its dependencies. There is no `pyproject.toml`.
@@ -35,6 +37,8 @@ All requests go through `ctx.request`, not `fetch()` inside a page, as in thunde
 `new_macro_app.py` is the draft part of `new_macro.py` as a standard-library web app. It reuses the functions of `new_macro.py`, so keep both on the same draft rules. It never writes to Zendesk: it shows the values to copy into the Admin Center clone. It reads URLs with `urllib` and no cookies. Besides the Host check of `macro_search.py`, every POST must have an `Origin` of the app itself, which blocks cross-site form posts. For this reason the referrer policy is `same-origin`, because `no-referrer` makes the browser send `Origin: null`.
 
 `macro_search.html` (issue #9) is the same search app as one file for colleagues. It repeats the "query and matching" section, the index, and the rendering of `macro_search.py` in JavaScript, and it reproduces the FTS5 `bm25()` formula, so both apps rank the same way. Keep the two apps synchronized: every change to search, ranking, filters, highlights, escaping, or CSS goes into both files in the same pull request. Add the case to `test_cases/generate.py`, run it, and read the diff of `test_cases/search.json`. `test_shared_cases.py` runs the cases against Python, and `test_macro_search_html.py` runs them in Firefox. After any change to the inline script, update the `script-src 'sha256-…'` value in the CSP. The failing test prints the new value. The page must never use the network, `localStorage`, or inline event handlers.
+
+The Firefox add-on (issue #21) is made from `macro_search.html` by `build_firefox_addon.py`, so never copy the search code into `firefox_addon/`. An add-on page cannot run an inline script, so the build moves the script into `search.js` and loads `firefox_addon/host.js` first. `host.js` defines `window.macroSearchHost`, the only code that uses `browser.storage.local`. The page saves files only after the colleague selects "Remember the files on this computer", which is off by default. The add-on is unsigned until 2027. Its only permission is `storage`. `test_firefox_addon.py` installs it over WebDriver BiDi with `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1`, in a temporary profile only. BiDi `input.setFiles` fails in add-on pages, so the test uses a `DataTransfer`.
 
 ## Data location
 

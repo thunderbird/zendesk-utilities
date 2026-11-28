@@ -153,6 +153,8 @@ class LoadAndSearch(BrowserTestCase):
         # A fresh page: after a load, the app goes back to the last search or macro page.
         self.page.goto(HTML.resolve().as_uri())
         self.page.wait_for_selector("#files")
+        # Only the Firefox add-on can remember files (issue #21).
+        self.assertEqual(self.page.locator("#remember").count(), 0)
         with tempfile.TemporaryDirectory() as tmp:
             macros = Path(tmp) / "macros.json"
             groups = Path(tmp) / "groups.json"
