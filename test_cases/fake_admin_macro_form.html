@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<!--
+  A made-up copy of the Admin Center clone form of a macro, for
+  test_firefox_addon.py (issue #23). It has the same iframe and data-testid
+  values that a read-only check of Admin Center found, and a fake CKEditor
+  instance. ?editors=2 shows two reply editors. ?tags=stuck ignores Enter in
+  the tag input.
+-->
+<html lang="en">
+<head><meta charset="utf-8"><title>Fake clone form</title></head>
+<body>
+<iframe data-testid="mountpoint-iframe" srcdoc='<!doctype html><body>
+  <input data-testid="main-section-input-name" value="Template name">
+  <textarea data-testid="main-section-textarea-description">Template description</textarea>
+  <div class="ck-editor__editable" contenteditable="true"><p>Template reply</p></div>
+  <div id="tags"><span>template_tag <button type="button" data-testid="tags-input-remove-tag">x</button></span></div>
+  <input data-testid="tags-input" value="">
+  <button type="button" data-testid="macro-form-save-button">Create</button>
+</body>'></iframe>
+<script>
+"use strict";
+const params = new URLSearchParams(location.search);
+window.events = [];
+const frame = document.querySelector("iframe");
+frame.addEventListener("load", () => {
+  const doc = frame.contentDocument;
+  const editors = [...doc.querySelectorAll(".ck-editor__editable")];
+  if (params.get("editors") === "2") editors[0].after(editors[0].cloneNode(true));
+  for (const el of doc.querySelectorAll(".ck-editor__editable")) {
+    el.ckeditorInstance = { data: el.innerHTML, setData(html) { this.data = html; window.events.push(["setData", html]); },
+                            getData() { return this.data; } };
+  }
+  doc.addEventListener("click", (e) => {
+    if (e.target.dataset.testid === "tags-input-remove-tag") e.target.parentElement.remove();
+    if (e.target.dataset.testid === "macro-form-save-button") window.events.push(["create"]);
+  });
+  const tagInput = doc.querySelector("[data-testid=tags-input]");
+  tagInput.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || params.get("tags") === "stuck" || !tagInput.value) return;
+    const chip = doc.createElement("span");
+    chip.innerHTML = '<button type="button" data-testid="tags-input-remove-tag">x</button>';
+    chip.prepend(tagInput.value + " ");
+    doc.getElementById("tags").append(chip);
+    tagInput.value = "";
+  });
+  for (const el of doc.querySelectorAll("input, textarea")) {
+    el.addEventListener("input", () => window.events.push(["input", el.dataset.testid]));
+  }
+  window.ready = true;
+});
+</script>
+</body>
+</html>

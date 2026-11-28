@@ -62,7 +62,7 @@ The Firefox add-on is the same search app as `macro_search.html`. A pink magnifi
 uv run build_firefox_addon.py
 ```
 
-The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.1.1.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
+The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.2.0.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
 
 1. In Firefox, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and choose `manifest.json` in `~/zendesk-addon/firefox-addon`. Firefox removes the add-on at the next restart.
 2. In Firefox Developer Edition, Nightly, or ESR, set `xpinstall.signatures.required` to `false` in `about:config`. Then open `about:addons` and install the `.xpi` file with "Install Add-on From File".
@@ -143,6 +143,17 @@ The app never sends anything to Zendesk. You create the macro yourself:
 2. Copy the name, the description, and the reply from the app into the form. Copy the reply from the formatted box, so that the links stay.
 3. Replace the template tag with the new tag.
 4. Click Create, and test the macro as described above.
+
+With the Firefox add-on, steps 2 and 3 are faster:
+
+1. In the app, click "Copy the draft for the Firefox add-on".
+2. Click "Open the clone of the template".
+3. In the clone form, press Command+Shift+M on macOS or Alt+Shift+M on Windows and Linux. Alternatively, right-click the form, and choose "Fill in the copied macro draft".
+4. The add-on fills in the name, the description, the reply, and the tag, and it shows what it filled in. It never clicks Create. Read the form, and click Create.
+
+The add-on fills only the clone of the template in the draft. If it cannot fill a field, it tells you which field to copy by hand.
+
+To start a draft from a text that you wrote, for example in the "Public reply" or "Internal note" box of a ticket, right-click the text box, and choose "Create a macro draft from this text". To use only a part of the text, select that part first. The add-on copies the text, and it opens the app with the right reply format. A rich text box gives HTML, so that the links stay. Click in the Reply box of the app, and press Command+V (Ctrl+V on Windows and Linux). The app must be running.
 
 The app reads a URL as a signed-out visitor. If a page needs a sign-in, or builds its text with JavaScript, copy the text from your browser and paste it.
 

@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<!--
+  Made-up text boxes for test_firefox_addon.py (issue #23): a textarea, a
+  plain rich text box, and a rich text box with a fake CKEditor instance.
+  The page stands in for the browser API of a content script: menus
+  .getTargetElement() finds an element by its ID, and the clipboard keeps
+  the copied text in window.copied.
+-->
+<html lang="en">
+<head><meta charset="utf-8"><title>Fake text boxes</title></head>
+<body>
+<textarea id="area">Hello, plain text.
+
+Second paragraph.</textarea>
+<div id="rich" contenteditable="true"><p>Read <a href="https://example.org/a">this <b>page</b></a>.</p><p>Bye.</p></div>
+<div id="ck" contenteditable="true"><p class="ck-internal" data-x="1">Editor <i>markup</i></p></div>
+<div id="empty" contenteditable="true"><p><br></p></div>
+<p id="plain">Not editable.</p>
+<script>
+"use strict";
+window.copied = [];
+window.browser = { menus: { getTargetElement: (id) => document.getElementById(id) } };
+Object.defineProperty(navigator, "clipboard", {
+  value: { writeText: (text) => { window.copied.push(text); return Promise.resolve(); } },
+});
+const ck = document.getElementById("ck");
+ck.wrappedJSObject = { ckeditorInstance: { getData: () => "<p>Editor <i>markup</i></p>" } };
+</script>
+</body>
+</html>
