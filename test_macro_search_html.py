@@ -93,6 +93,15 @@ class BrowserTestCase(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [])
 
+    def wait_until(self, expression: str, timeout: float = 5.0):
+        """Poll from Python: wait_for_function() needs eval(), which the page CSP blocks."""
+        import time
+        end = time.monotonic() + timeout
+        while not self.page.evaluate(expression):
+            if time.monotonic() > end:
+                self.fail(f"timeout: {expression}")
+            self.page.wait_for_timeout(30)
+
 
 class SharedCasesInBrowser(BrowserTestCase):
     @classmethod
@@ -249,6 +258,38 @@ class LoadAndSearch(BrowserTestCase):
                 self.page.evaluate("location.hash = '#/'")
                 self.page.wait_for_function("!document.querySelector('details.full[open]')")
 
+    def test_incremental_search(self):
+        """Issue #27: the results change while the agent types, without a new history entry."""
+        self.page.evaluate("([m, g]) => window.macroSearchTest.load(m, g)",
+                           [{"macros": CASES["macros"]}, {"groups": CASES["groups"]}])
+        self.page.evaluate("location.hash = '#/?category=Tie&category=Thundermail&sort=title&picker=open'")
+        self.page.wait_for_selector("details.tagpicker[open]")
+        length = self.page.evaluate("history.length")
+        box = self.page.locator("input[name=q]")
+        box.click()
+        box.press_sequentially("zeb", delay=40)
+        self.wait_until("location.hash === '#/?q=zeb&category=Tie&category=Thundermail&sort=title&picker=open'")
+        self.page.wait_for_selector("text=2 of 13 macros")
+        self.assertEqual(self.page.evaluate("history.length"), length)
+        self.assertTrue(self.page.evaluate("document.activeElement.name === 'q'"))
+        self.assertEqual(self.page.locator("details.tagpicker[open]").count(), 1)
+        self.assertEqual(self.page.locator("table.results tbody tr:not(.full)").count(), 2)
+        self.assertIn("<mark>zeb", self.page.inner_html("table.results").lower())
+        # The cursor stays where the agent types, also in the middle of the text.
+        box.evaluate("b => b.setSelectionRange(0, 0)")
+        box.press_sequentially("u", delay=40)
+        self.wait_until("location.hash.startsWith('#/?q=uzeb&')")
+        self.page.wait_for_selector("text=0 of 13 macros")
+        self.assertEqual(self.page.evaluate("[document.activeElement.selectionStart, document.activeElement.value]"),
+                         [1, "uzeb"])
+        box.fill("")
+        self.wait_until("location.hash === '#/?category=Tie&category=Thundermail&sort=title&picker=open'")
+        self.assertEqual(self.page.evaluate("history.length"), length)
+        # Enter still works and keeps the sort.
+        box.press_sequentially("zebra", delay=10)
+        box.press("Enter")
+        self.wait_until("location.hash === '#/?q=zebra&category=Tie&category=Thundermail&sort=title'")
+
     def test_table_view_and_sorting(self):
         self.page.evaluate("([m, g]) => window.macroSearchTest.load(m, g)",
                            [{"macros": CASES["macros"]}, {"groups": CASES["groups"]}])
@@ -262,12 +303,12 @@ class LoadAndSearch(BrowserTestCase):
         self.assertEqual(self.page.get_attribute("th[aria-sort=descending] a", "href"),
                          "#/?category=Tie&category=Donation&sort=updated")
         self.page.click(".view-toggle a:text('List')")
-        self.page.wait_for_function("location.hash === '#/?category=Tie&category=Donation&view=list'")
+        self.wait_until("location.hash === '#/?category=Tie&category=Donation&view=list'")
         self.assertEqual(self.page.locator(".result").count(), len(expected))
         self.page.click(".view-toggle a:text('Table')")
         self.page.wait_for_selector("table.results")
         self.page.click("th a:text('Updated')")
-        self.page.wait_for_function("location.hash === '#/?category=Tie&category=Donation&sort=updated'")
+        self.wait_until("location.hash === '#/?category=Tie&category=Donation&sort=updated'")
         self.assertEqual(self.page.locator("th[aria-sort=ascending]").count(), 1)
 
     def test_copy_button_copies_the_plain_title(self):
@@ -311,7 +352,7 @@ class LoadAndSearch(BrowserTestCase):
             self.page.evaluate("location.hash = '#/load'")
             self.page.wait_for_selector("text=Choose groups.json to add group names. The loaded macros stay.")
             self.page.click("#show")
-            self.page.wait_for_function(f"location.hash === '{search}'")
+            self.wait_until(f"location.hash === '{search}'")
 
             # A file that is not groups.json is an error, and the search stays.
             self.page.set_input_files("#groups-file", [str(macros)])
@@ -347,6 +388,47 @@ class LoadAndSearch(BrowserTestCase):
         self.page.wait_for_selector("h1:text('Links::Unsafe and dynamic')")
         self.assertEqual(self.page.locator("div.reply a[href^='javascript']").count(), 0)
         self.assertEqual(self.page.locator("div.reply a .dc").inner_text(), "{{ticket.id}}")
+
+
+
+class PythonAppIncrementalSearch(BrowserTestCase):
+    """Issue #27 in macro_search.py: the page gets the results from its own server."""
+
+    @classmethod
+    def setUpClass(cls):
+        import threading
+        cls.server = ms.make_server(ms.MacroIndex(CASES["macros"], CASES["groups"]), port=0)
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        super().setUpClass()
+        cls.page.goto(f"http://127.0.0.1:{cls.server.server_address[1]}/?view=list&sort=-title")
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def test_incremental_search(self):
+        self.page.wait_for_selector("form.search")
+        length = self.page.evaluate("history.length")
+        box = self.page.locator("input[name=q]")
+        box.click()
+        box.press_sequentially("refu", delay=40)
+        self.wait_until("location.search === '?q=refu&view=list&sort=-title'")
+        self.page.wait_for_selector("text=2 of 13 macros")
+        self.assertEqual(self.page.evaluate("history.length"), length)
+        self.assertTrue(self.page.evaluate("document.activeElement.name === 'q'"))
+        self.assertEqual(self.page.evaluate("document.activeElement.value"), "refu")
+        self.assertIn("<mark>refu", self.page.inner_html("#results").lower())
+        self.assertEqual(self.page.title(), "refu - Zendesk macros")
+        # The copy buttons of the new results are there.
+        self.assertGreater(self.page.locator("#results button.copy").count(), 0)
+        box.fill("")
+        self.wait_until("location.search === '?view=list&sort=-title'")
+        self.page.wait_for_selector("text=13 of 13 macros")
+        box.press_sequentially("zebra", delay=10)
+        box.press("Enter")
+        self.wait_until("location.search === '?q=zebra&view=list&sort=-title'")
 
 
 if __name__ == "__main__":

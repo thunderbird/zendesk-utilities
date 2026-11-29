@@ -21,7 +21,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-/Q2mx4yeOcbA+XPBCxdhyz8odHnbrjmAjjTK0ILUbd4='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-wAPYe3mZiGdcPuuojgutc9qHAFKjxhWyoK83K1G5na8='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%226.5%22%20r%3D%224.5%22%20fill%3D%22%23ffc2e8%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M10%2010l4.5%204.5%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
@@ -777,6 +777,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     let hidden = FACETS.flatMap(([key]) => (st.filters[key] || []).map((v) =>
       `<input type="hidden" name="${key}" value="${esc(v)}">`)).join("");
     if (st.view === "list") hidden += '<input type="hidden" name="view" value="list">';
+    if (st.sort) hidden += `<input type="hidden" name="sort" value="${esc(st.sort)}">`;
     const form =
       '<form class="search" id="search">' +
       `<input type="search" name="q" value="${esc(st.q)}" placeholder="Search titles, replies, and tags" autofocus>` +
@@ -801,11 +802,11 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       " or drag it onto this page.</p>") +
       (loadError ? `<p class="error">${esc(loadError)}</p>` : "");
     document.title = st.q ? `${st.q} - Zendesk macros` : "Zendesk macros";
-    return `<h1>Zendesk macros</h1>${form}${selectedRow(st)}${tagPicker(st)}${viewToggle(st)}` +
-           `${applyNotice()}<p class="count">${esc(count)}</p>${legend}${notice}` +
+    return `<h1>Zendesk macros</h1>${form}<div id="results">${selectedRow(st)}${tagPicker(st)}${viewToggle(st)}` +
+           `${applyNotice()}<p class="count" aria-live="polite">${esc(count)}</p>${legend}${notice}` +
            items + '<p><button type="button" class="link" id="reload">Load other files</button>' +
            (remembered ? ' · <button type="button" class="link" id="forget">Forget the files</button>' : "") +
-           (host && host.draftPage ? ' · <a href="#/draft">New macro draft</a>' : "") + "</p>";
+           (host && host.draftPage ? ' · <a href="#/draft">New macro draft</a>' : "") + "</p></div>";
   }
 
   function renderValue(field, value) {
@@ -961,8 +962,42 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     if (event.target.id !== "search") return;
     event.preventDefault();
     const data = new FormData(event.target);
-    const qs = searchQuery(String(data.get("q") || ""), parseFilters(data), data.get("view") || "");
+    const qs = searchQuery(String(data.get("q") || ""), parseFilters(data), data.get("view") || "",
+                           data.get("sort") || "");
+    clearTimeout(liveTimer);
     location.hash = qs ? `#/?${qs}` : "#/";
+  });
+  // The results change while the agent types (issue #27, macro_search.py:
+  // COPY_SCRIPT). After a pause, only the #results part changes, so the search
+  // box keeps the focus and the cursor. The address changes without a new
+  // history entry and without a hashchange event.
+  let liveTimer = 0;
+  function liveSearch() {
+    const form = document.getElementById("search"), results = document.getElementById("results");
+    if (!form || !results || !index) return;
+    const data = new FormData(form);
+    const picker = results.querySelector("details.tagpicker");
+    const qs = searchQuery(String(data.get("q") || ""), parseFilters(data), data.get("view") || "",
+                           data.get("sort") || "", Boolean(picker && picker.open));
+    const hash = qs ? `#/?${qs}` : "#/";
+    if (hash === location.hash) return;
+    history.replaceState(null, "", hash);
+    lastPage = hash;
+    const tpl = document.createElement("template");
+    tpl.innerHTML = renderSearch(new URLSearchParams(qs));
+    const fresh = tpl.content.getElementById("results");
+    // Keep the count element, so that a screen reader reads the new count.
+    const count = results.querySelector(".count"), freshCount = fresh.querySelector(".count");
+    if (count && freshCount) {
+      count.textContent = freshCount.textContent;
+      freshCount.replaceWith(count);
+    }
+    results.replaceChildren(...fresh.childNodes);
+  }
+  app.addEventListener("input", (event) => {
+    if (event.target.name !== "q" || !event.target.closest("form#search")) return;
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(liveSearch, 150);
   });
   app.addEventListener("change", (event) => {
     if (event.target.id === "files") loadFiles([...event.target.files]);
