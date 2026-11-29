@@ -591,16 +591,17 @@ class MacroIndex:
                     (query, *WEIGHTS),
                 ).fetchall()]
             rows = [(i, highlight(clean(self.macros[i].get("title") or ""), terms),
-                     snippet(self.replies[i], terms)) for i in ids]
+                     snippet(self.replies[i], terms), highlight(self.replies[i], terms)) for i in ids]
         else:
-            rows = [(i, self.macros[i].get("title", ""), shorten(self.replies[i])) for i in self.order]
+            rows = [(i, self.macros[i].get("title", ""), shorten(self.replies[i]), self.replies[i])
+                    for i in self.order]
 
         if sort:
             column = sort.removeprefix("-")
             # A stable sort: equal keys keep the rank or title order.
             rows.sort(key=lambda r: self.sort_key(self.macros[r[0]], column), reverse=sort.startswith("-"))
-        return [{"id": i, "title": title, "snippet": snip, "macro": self.macros[i]}
-                for i, title, snip in rows if matches(self.macros[i], filters)]
+        return [{"id": i, "title": title, "snippet": snip, "full": full, "macro": self.macros[i]}
+                for i, title, snip, full in rows if matches(self.macros[i], filters)]
 
 
 def export_label(exported_at) -> str:
@@ -674,17 +675,48 @@ def _trim_url(url: str) -> str:
 
 
 def linked(text: str) -> str:
-    """show() for the reply text, with every http, https, and mailto URL as a link."""
-    out, pos = [], 0
-    for m in URL.finditer(text):
+    """show() for the reply text, with every http, https, and mailto URL as a link.
+
+    The text can have hit markers (issue #26). The URLs are found in the text
+    without them, and a hit that crosses the start or the end of a link closes
+    and opens again there, so every <mark> is inside or outside the <a>.
+    """
+    plain = text.replace(HIT_START, "").replace(HIT_END, "")
+    chars = [i for i, c in enumerate(text) if c not in (HIT_START, HIT_END)]
+    out, pos, hit = [], 0, False
+
+    def part(end: int) -> str:
+        nonlocal pos, hit
+        chunk = text[pos:end]
+        pos = end
+        balanced = (HIT_START if hit else "") + chunk
+        for c in chunk:
+            if c in (HIT_START, HIT_END):
+                hit = c == HIT_START
+        balanced += HIT_END if hit else ""
+        return show(balanced.replace(HIT_START + HIT_END, ""))
+
+    for m in URL.finditer(plain):
         url = _trim_url(m.group())
         if not URL_START.match(url):
             continue
-        out.append(show(text[pos:m.start()]))
-        out.append(f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{show(url)}</a>')
-        pos = m.start() + len(url)
-    out.append(show(text[pos:]))
+        out.append(part(chars[m.start()]))
+        out.append(f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
+                   f'{part(chars[m.start() + len(url) - 1] + 1)}</a>')
+    out.append(part(len(text)))
     return "".join(out)
+
+
+def full_text(text: str) -> str:
+    """The whole reply of a search result, with links and <mark> (issue #26)."""
+    return linked(text).replace(HIT_START, "<mark>").replace(HIT_END, "</mark>")
+
+
+def full_text_box(text: str) -> str:
+    """A collapsed disclosure triangle with the whole reply, or "" without a reply."""
+    if not text:
+        return ""
+    return f'<details class="full"><summary>Full text</summary><div class="reply">{full_text(text)}</div></details>'
 
 
 # A snippet can cut a placeholder or a fill-in marker at either end:
@@ -732,6 +764,10 @@ table.results td.updated { white-space: nowrap; }
 .result h2 { font-size: 1.05rem; margin: 0 0 .2rem; }
 .meta { color: #555; font-size: .9rem; }
 .snippet { margin: .3rem 0 0; }
+details.full { margin: .3rem 0 0; }
+details.full > summary { cursor: pointer; color: #555; font-size: .9rem; }
+details.full .reply { margin-top: .3rem; }
+table.results tr.full td { border-top: 0; padding-top: 0; }
 button.copy { background: none; border: 0; color: #0b57d0; cursor: pointer; font-size: .75rem; padding: 0 .2rem; margin-left: .2rem; vertical-align: middle; }
 button.copy svg { vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.5; }
 button.copy rect + rect { fill: #dbe6fb; }
@@ -870,6 +906,7 @@ def results_table(index: MacroIndex, st: SearchState, shown: list[dict], detail_
         f'<tr><td><a href="/macro/{r["id"]}{esc(detail_suffix)}">{marked(r["title"])}</a> {status_badge(r["macro"])}{copy_button(r["macro"])} {zendesk_link(index, r["id"])}</td>'
         + "".join(f"<td>{c}</td>" for c in macro_chips(index, st, r["macro"], ("category", "group")))
         + f'<td class="updated">{esc(as_text(r["macro"].get("updated_at"))[:10])}</td></tr>'
+        + (f'<tr class="full"><td colspan="4">{full_text_box(r["full"])}</td></tr>' if r["full"] else "")
         for r in shown)
     return ('<table class="results"><thead><tr>' + th("title", "Title") + th("category", "Category")
             + th("group", "Available for") + th("updated", "Updated") + f"</tr></thead><tbody>{rows}</tbody></table>")
@@ -900,7 +937,7 @@ def render_search(index: MacroIndex, params) -> str:
             f'<h2><a href="/macro/{r["id"]}{esc(detail_suffix)}">{marked(r["title"])}</a>{copy_button(r["macro"])}</h2>'
             f'<div class="meta">{" · ".join([status_badge(r["macro"]), *macro_chips(index, st, r["macro"]), zendesk_link(index, r["id"])])}</div>'
             + (f'<p class="snippet">{marked(r["snippet"])}</p>' if r["snippet"] else "")
-            + "</div>"
+            + full_text_box(r["full"]) + "</div>"
             for r in shown)
     count = f"{len(results)} of {len(index.macros)} macros"
     if len(results) > len(shown):

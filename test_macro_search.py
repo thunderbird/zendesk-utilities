@@ -233,6 +233,22 @@ class Pages(unittest.TestCase):
         self.assertNotIn('href="javascript', body)
         self.assertEqual([r["id"] for r in index.search("roadmaps")], [7])
 
+    def test_full_text_triangle(self):
+        """Issue #26: every result with a reply has a collapsed triangle with the whole reply."""
+        reply = '<p>We sent your <b>refund</b>. Read <a href="https://a.example/refund">this</a>.</p>'
+        index = ms.MacroIndex([macro(1, "Donation::Refund", reply), macro(2, "No reply", tags="x")], [])
+        link = '<a href="https://a.example/refund" target="_blank" rel="noopener noreferrer">https://a.example/<mark>refund</mark></a>'
+        box = ('<details class="full"><summary>Full text</summary><div class="reply">'
+               f'We sent your <mark>refund</mark>. Read this ({link}).</div></details>')
+        for view in ("list", "table"):
+            with self.subTest(view):
+                body = ms.render_search(index, {"q": "refund", "view": view})
+                self.assertIn(box, body)
+                self.assertNotIn("<details class=\"full\" open", body)
+                body = ms.render_search(index, {"view": view})
+                self.assertEqual(body.count('<details class="full">'), 1)
+        self.assertIn('<tr class="full"><td colspan="4"><details class="full">', ms.render_search(index, {}))
+
     def test_search_input_is_escaped(self):
         body = ms.render_search(ms.MacroIndex(MACROS, GROUPS), {"q": '"><script>x</script>'})
         self.assertNotIn("<script>x", body)

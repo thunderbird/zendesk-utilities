@@ -21,7 +21,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-b/FuOoo/UvGRwwq46eUuL8BOageWsKsyO8YLlR1qRiM='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-/Q2mx4yeOcbA+XPBCxdhyz8odHnbrjmAjjTK0ILUbd4='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%226.5%22%20r%3D%224.5%22%20fill%3D%22%23ffc2e8%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M10%2010l4.5%204.5%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
@@ -54,6 +54,10 @@ table.results td.updated { white-space: nowrap; }
 .result h2 { font-size: 1.05rem; margin: 0 0 .2rem; }
 .meta { color: #555; font-size: .9rem; }
 .snippet { margin: .3rem 0 0; }
+details.full { margin: .3rem 0 0; }
+details.full > summary { cursor: pointer; color: #555; font-size: .9rem; }
+details.full .reply { margin-top: .3rem; }
+table.results tr.full td { border-top: 0; padding-top: 0; }
 button.copy { background: none; border: 0; color: #0b57d0; cursor: pointer; font-size: .75rem; padding: 0 .2rem; margin-left: .2rem; vertical-align: middle; }
 button.copy svg { vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.5; }
 button.copy rect + rect { fill: #dbe6fb; }
@@ -559,9 +563,10 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       }
       scored.sort((x, y) => (y[1] - x[1]) || (x[0] - y[0]));
       rows = scored.map(([id]) => [id, highlight(clean(index.macros.get(id).title || ""), terms),
-                                   snippet(index.replies.get(id), terms)]);
+                                   snippet(index.replies.get(id), terms), highlight(index.replies.get(id), terms)]);
     } else {
-      rows = index.order.map((id) => [id, index.macros.get(id).title || "", shorten(index.replies.get(id))]);
+      rows = index.order.map((id) => [id, index.macros.get(id).title || "", shorten(index.replies.get(id)),
+                                      index.replies.get(id)]);
     }
     if (sort) {
       // A stable sort: equal keys keep the rank or title order.
@@ -571,7 +576,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       rows = keyed.map((x) => x[1]);
     }
     return rows.filter(([id]) => matches(index.macros.get(id), filters))
-      .map(([id, title, snip]) => ({ id, title, snippet: snip, macro: index.macros.get(id) }));
+      .map(([id, title, snip, full]) => ({ id, title, snippet: snip, full, macro: index.macros.get(id) }));
   }
 
   // --- rendering (macro_search.py: pages) -----------------------------------
@@ -607,19 +612,40 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
   }
 
   // show() for the reply text, with every http, https, and mailto URL as a link.
+  // The text can have hit markers (issue #26). The URLs are found in the text
+  // without them, and a hit that crosses the start or the end of a link closes
+  // and opens again there, so every <mark> is inside or outside the <a>.
   function linked(text) {
+    const plain = text.replaceAll(HIT_START, "").replaceAll(HIT_END, "");
+    const chars = [];
+    for (let i = 0; i < text.length; i++) if (text[i] !== HIT_START && text[i] !== HIT_END) chars.push(i);
     const out = [];
-    let pos = 0;
-    for (const m of text.matchAll(URL_RE)) {
+    let pos = 0, hit = false;
+    const part = (end) => {
+      const chunk = text.slice(pos, end);
+      pos = end;
+      let balanced = (hit ? HIT_START : "") + chunk;
+      for (const c of chunk) if (c === HIT_START || c === HIT_END) hit = c === HIT_START;
+      balanced += hit ? HIT_END : "";
+      return show(balanced.replaceAll(HIT_START + HIT_END, ""));
+    };
+    for (const m of plain.matchAll(URL_RE)) {
       const url = trimUrl(m[0]);
       if (!URL_START.test(url)) continue;
-      out.push(show(text.slice(pos, m.index)));
-      out.push(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${show(url)}</a>`);
-      pos = m.index + url.length;
+      out.push(part(chars[m.index]));
+      out.push(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">` +
+               `${part(chars[m.index + url.length - 1] + 1)}</a>`);
     }
-    out.push(show(text.slice(pos)));
+    out.push(part(text.length));
     return out.join("");
   }
+
+  // The whole reply of a search result, with links and <mark> (issue #26).
+  const fullText = (text) => linked(text).replaceAll(HIT_START, "<mark>").replaceAll(HIT_END, "</mark>");
+
+  // A collapsed disclosure triangle with the whole reply, or "" without a reply.
+  const fullTextBox = (text) => (text ? '<details class="full"><summary>Full text</summary>' +
+    `<div class="reply">${fullText(text)}</div></details>` : "");
 
   function marked(text) {
     let h = show(text).replace(PARTIAL, (m) => `<span class="dc">${m}</span>`);
@@ -737,7 +763,8 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     const rows = shown.map((r) =>
       `<tr><td><a href="#/macro/${r.id}${esc(suffix)}">${marked(r.title)}</a> ${statusBadge(r.macro)}${copyButton(r.macro)}${applyButton(r.macro)} ${zendeskLink(r.id)}</td>` +
       macroChips(st, r.macro, ["category", "group"]).map((c) => `<td>${c}</td>`).join("") +
-      `<td class="updated">${esc(asText(r.macro.updated_at).slice(0, 10))}</td></tr>`).join("");
+      `<td class="updated">${esc(asText(r.macro.updated_at).slice(0, 10))}</td></tr>` +
+      (r.full ? `<tr class="full"><td colspan="4">${fullTextBox(r.full)}</td></tr>` : "")).join("");
     return '<table class="results"><thead><tr>' + th("title", "Title") + th("category", "Category") +
       th("group", "Available for") + th("updated", "Updated") + `</tr></thead><tbody>${rows}</tbody></table>`;
   }
@@ -760,7 +787,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       `<h2><a href="#/macro/${r.id}${esc(suffix)}">${marked(r.title)}</a>${copyButton(r.macro)}${applyButton(r.macro)}</h2>` +
       `<div class="meta">${[statusBadge(r.macro), ...macroChips(st, r.macro), zendeskLink(r.id)].join(" · ")}</div>` +
       (r.snippet ? `<p class="snippet">${marked(r.snippet)}</p>` : "") +
-      "</div>").join("");
+      fullTextBox(r.full) + "</div>").join("");
     let count = `${results.length} of ${index.macros.size} macros`;
     if (results.length > shown.length) count += ` (first ${shown.length} shown)`;
     const exported = exportLabel(index.exportedAt);
@@ -1000,9 +1027,9 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     load(macrosDoc, groupsDoc) { useDocuments(macrosDoc, groupsDoc); },
     search(q, filters, sort) {
       return search(q, filters, sort).map((r) =>
-        ({ id: r.id, title_html: marked(r.title), snippet_html: marked(r.snippet) }));
+        ({ id: r.id, title_html: marked(r.title), snippet_html: marked(r.snippet), full_html: fullText(r.full) }));
     },
-    marked, htmlToText, linked, exportLabel,
+    marked, htmlToText, linked, fullText, exportLabel,
     availableFor(id) { return availableFor(index.macros.get(id)); },
     groupChoices() { return groupChoices(); },
     fieldChoices() { return fieldChoices(); },
