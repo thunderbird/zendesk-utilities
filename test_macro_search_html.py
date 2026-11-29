@@ -123,6 +123,11 @@ class SharedCasesInBrowser(BrowserTestCase):
                                  [c["text"] for c in CASES["linked"]])
         self.assertEqual(got, [c["html"] for c in CASES["linked"]])
 
+    def test_full_text(self):
+        got = self.page.evaluate("ts => ts.map(t => window.macroSearchTest.fullText(t))",
+                                 [c["text"] for c in CASES["full_text"]])
+        self.assertEqual(got, [c["html"] for c in CASES["full_text"]])
+
     def test_names_choices_and_export_label(self):
         t = "window.macroSearchTest"
         self.assertEqual(self.page.evaluate(f"ids => ids.map(i => {t}.availableFor(i))",
@@ -205,10 +210,10 @@ class LoadAndSearch(BrowserTestCase):
         self.page.wait_for_selector("details.tagpicker[open]")
         self.page.click(".tagpicker .chip:text('Tie')")
         self.page.wait_for_function("location.hash === '#/?q=zebra&category=Tie&picker=open'")
-        self.assertEqual(self.page.locator("table.results tbody tr").count(), 2)
+        self.assertEqual(self.page.locator("table.results tbody tr:not(.full)").count(), 2)
         self.page.click(".tagpicker .chip:text('Cut')")
         self.page.wait_for_function("location.hash === '#/?q=zebra&category=Tie&category=Cut&picker=open'")
-        self.assertEqual(self.page.locator("table.results tbody tr").count(), 3)
+        self.assertEqual(self.page.locator("table.results tbody tr:not(.full)").count(), 3)
         self.assertEqual(self.page.inner_text(".selected"), "Category: Tie ✕ or Cut ✕ · Clear all")
         self.page.click(".tagpicker .chip:text('inactive')")
         self.page.wait_for_selector("text=0 of 13 macros")
@@ -223,7 +228,26 @@ class LoadAndSearch(BrowserTestCase):
         self.page.fill("input[name=q]", "hello")
         self.page.click("button[type=submit]")
         self.page.wait_for_function("location.hash === '#/?q=hello&category=%3A%3A'")
-        self.assertEqual(self.page.locator("table.results tbody tr").count(), 1)
+        self.assertEqual(self.page.locator("table.results tbody tr:not(.full)").count(), 1)
+
+    def test_full_text_triangle(self):
+        """Issue #26: a collapsed triangle on each result shows the whole reply."""
+        self.page.evaluate("([m, g]) => window.macroSearchTest.load(m, g)",
+                           [{"macros": CASES["macros"]}, {"groups": CASES["groups"]}])
+        for view in ("table", "list"):
+            with self.subTest(view):
+                self.page.evaluate(f"location.hash = '#/?q=roadmaps&view={view}'")
+                self.page.wait_for_selector("details.full")
+                box = self.page.locator("details.full")
+                self.assertEqual(box.count(), 1)
+                self.assertIsNone(box.get_attribute("open"))
+                self.assertFalse(box.locator("div.reply").is_visible())
+                box.locator("summary").click()
+                self.assertTrue(box.locator("div.reply").is_visible())
+                self.assertIn("<mark>roadmaps</mark>", box.locator("div.reply").inner_html())
+                self.assertIn("Here is our roadmap", box.locator("div.reply").inner_text())
+                self.page.evaluate("location.hash = '#/'")
+                self.page.wait_for_function("!document.querySelector('details.full[open]')")
 
     def test_table_view_and_sorting(self):
         self.page.evaluate("([m, g]) => window.macroSearchTest.load(m, g)",

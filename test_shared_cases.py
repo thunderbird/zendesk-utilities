@@ -31,7 +31,7 @@ class SharedCases(unittest.TestCase):
             with self.subTest(label(case)):
                 res = self.index.search(case["q"], case["filters"], case["sort"])
                 got = [{"id": r["id"], "title_html": ms.marked(r["title"]),
-                        "snippet_html": ms.marked(r["snippet"])} for r in res]
+                        "snippet_html": ms.marked(r["snippet"]), "full_html": ms.full_text(r["full"])} for r in res]
                 self.assertEqual(got, case["results"])
                 self.assertEqual([r["id"] for r in res], case["ids"])
 
@@ -49,6 +49,11 @@ class SharedCases(unittest.TestCase):
         for case in CASES["linked"]:
             with self.subTest(case["text"]):
                 self.assertEqual(ms.linked(case["text"]), case["html"])
+
+    def test_full_text(self):
+        for case in CASES["full_text"]:
+            with self.subTest(case["text"]):
+                self.assertEqual(ms.full_text(case["text"]), case["html"])
 
     def test_names_choices_and_export_label(self):
         macros = {m["id"]: m for m in CASES["macros"]}

@@ -107,7 +107,8 @@ cases = []
 for qd in queries:
     res = index.search(qd["q"], qd["filters"], qd["sort"])
     cases.append({**qd, "ids": [r["id"] for r in res],
-                  "results": [{"id": r["id"], "title_html": ms.marked(r["title"]), "snippet_html": ms.marked(r["snippet"])} for r in res]})
+                  "results": [{"id": r["id"], "title_html": ms.marked(r["title"]), "snippet_html": ms.marked(r["snippet"]),
+                                  "full_html": ms.full_text(r["full"])} for r in res]})
 
 filter_inputs = [{}, {"status": "all"}, {"category": ["A", "a", "B", ""], "tag": "x", "unknown": ["y"]},
                  {"status": ["inactive", "active", "inactive"], "group": ["none"], "field": [], "q": "z"}]
@@ -131,6 +132,12 @@ linked_texts = ["Our page (https://example.org/a), more", "x (https://a.example)
                 "run (javascript:alert(1)) and ftp://a.example", "form (https://f.example/?t={{ticket.id}}&c=[[COUNTRY]])",
                 "HTTPS://UPPER.example/ and https:// alone and https://.", "<b>https://a.example/\"onmouseover=x</b>",
                 "no links {{dc.sig}} [[DATE]]"]
+# Issue #26: hits inside, across, and around links in the full text.
+H, E = ms.HIT_START, ms.HIT_END
+full_texts = ["see " + H + "https" + E + "://a.example/x now", H + "see https" + E + "://a.example/x now",
+              "see https://a." + H + "example/x now" + E, H + "a https://a.example b https://b.example c" + E,
+              "x https://a.example" + H + ", then" + E + " y", "{{ticket." + H + "id" + E + "}} [[" + H + "DATE" + E + "]]",
+              "plain " + H + "hit" + E, ""]
 similar_texts = ["Thundermail::Aliases - Delete Identity setup for every alias", "zebra zebrafish word unique",
                  "Refund request for a donation with the card", "Translate emails with an add-on translator",
                  "Nothing here matches anything", "Cafe closing bye {{dc.signature_block}} identity",
@@ -144,6 +151,7 @@ doc = {
     "marked": [{"text": t, "html": ms.marked(t)} for t in marked_texts],
     "html_to_text": [{"html": h, "text": ms.html_to_text(h)} for h in html_cases],
     "linked": [{"text": t, "html": ms.linked(t)} for t in linked_texts],
+    "full_text": [{"text": t, "html": ms.full_text(t)} for t in full_texts],
     "available_for": [{"id": m["id"], "text": index.available_for(m)} for m in macros],
     "export_label": [{"value": v, "label": ms.export_label(v)} for v in ("2026-11-27T18:00:05Z", None, "yesterday")],
     "group_choices": [list(c) for c in index.group_choices()],
@@ -167,6 +175,7 @@ for qq in ("identity", "zebrafish", "requester"):
     for r in next(c for c in cases if c["q"] == qq)["results"]: print("snippet:", qq, r["id"], r["snippet_html"])
 for h in html_cases[6:]: print("html_to_text:", repr(h), "->", repr(ms.html_to_text(h)))
 for t in linked_texts: print("linked:", ms.linked(t))
+for t in full_texts: print("full_text:", ms.full_text(t))
 for qq in ("roadmaps", "forms example"):
     for r in next(c for c in cases if c["q"] == qq)["results"]: print("snippet:", qq, r["id"], r["snippet_html"])
 print("categories:", index.category_choices())
