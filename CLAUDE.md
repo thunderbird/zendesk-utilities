@@ -19,6 +19,8 @@ uv run build_firefox_addon.py                               # Firefox add-on int
 uv run --with websockets python -m unittest test_firefox_addon   # add-on in Firefox
 ```
 
+`.github/workflows/tests.yml` (issue #29) runs the offline tests with `python -m unittest` on Python 3.10 and a current Python for each pull request. It uses `python`, not `uv`, because the runners may not have uv. The Firefox tests run only locally.
+
 Use `uv` for all Python work. Each script has a PEP 723 inline metadata block for its dependencies. There is no `pyproject.toml`.
 
 ## Architecture
