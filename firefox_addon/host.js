@@ -20,8 +20,15 @@ const insertTab = Number(params.get("insert")) || 0;
 // The draft page of macro_draft.js (issue #25), at #/draft of the search page.
 const draftPage = window.macroDraft ? window.macroDraft.page : null;
 
+// "Add-on 1.5.0, build da74c2d" at the bottom of the search page (issue #30).
+// build_firefox_addon.py writes the git commit into search.html.
+const buildMeta = document.querySelector('meta[name="macro-search-build"]');
+const build = `Add-on ${browser.runtime.getManifest().version}` +
+  (buildMeta && buildMeta.content ? `, build ${buildMeta.content}` : "");
+
 window.macroSearchHost = Object.freeze({
   draftPage,
+  build,
   canApply: pickTab > 0 || insertTab > 0,
   insertMode: insertTab > 0,
   apply({ title, text, html }) {

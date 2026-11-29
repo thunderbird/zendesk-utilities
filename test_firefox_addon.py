@@ -88,9 +88,21 @@ class Build(unittest.TestCase):
         self.assertNotRegex(page, r"<[^>]+\son[a-z]+=")
         # Except for the scripts and the CSP, the page is macro_search.html.
         page = page.replace("<!-- Made by build_firefox_addon.py from macro_search.html. Do not edit. -->\n", "", 1)
+        page = re.sub(r'<meta name="macro-search-build" content="[^"]*">', "", page, count=1)
         page = page.replace(build.PAGE_SCRIPTS, "SCRIPT")
         self.assertEqual(page.replace("script-src 'self'", "CSP"),
                          build.CSP_HASH.sub("CSP", build.SCRIPT.sub("SCRIPT", SOURCE)))
+
+    def test_build_label(self):
+        """Issue #30: search.html has the git commit of the build."""
+        label = build.build_label()
+        self.assertRegex(label, r"^[0-9a-f]{4,40}(\+changes)?$")
+        page = (self.out / "search.html").read_text()
+        self.assertIn(f'<meta charset="utf-8"><meta name="macro-search-build" content="{label}">', page)
+        self.assertNotIn("macro-search-build", build.addon_files(SOURCE)["search.html"])
+        with tempfile.TemporaryDirectory() as tmp:
+            build.build(Path(tmp) / "addon", label="")
+            self.assertNotIn("macro-search-build", (Path(tmp) / "addon" / "search.html").read_text())
 
     def test_only_host_js_uses_browser_storage(self):
         for name in ("search.js", "background.js", "apply_macro.js"):
@@ -284,6 +296,12 @@ class AddonInFirefox(unittest.TestCase):
         got = self.ff.js("%s.map(c => window.macroSearchTest.search(c.q, c.filters, c.sort))"
                          % json.dumps(CASES["search"]))
         self.assertEqual(got, [c["results"] for c in CASES["search"]])
+        # Issue #30: the search page shows the add-on version and the build.
+        self.ff.js("location.hash = '#/?q=zebra'")
+        self.ff.wait("document.getElementById('results')")
+        version = json.loads((HERE / "firefox_addon" / "manifest.json").read_text())["version"]
+        self.assertIn(f"Add-on {version}, build {build.build_label()}",
+                      self.ff.js("document.getElementById('results').textContent"))
 
     def test_2_files_are_not_remembered_after_opt_out(self):
         self.open("#files")

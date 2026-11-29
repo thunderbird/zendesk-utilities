@@ -1,0 +1,5 @@
+#!/bin/sh
+# After git checkout and git switch of a branch, not of single files (issue #30).
+# See githooks/rebuild-addon.
+[ "$3" = 1 ] || exit 0
+exec "$(git rev-parse --show-toplevel)/githooks/rebuild-addon" "$1" "$2"
