@@ -1,0 +1,23 @@
+#!/bin/sh
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Rebuild ~/zendesk-addon/firefox-addon after git changes main (issue #30).
+# post-merge and post-checkout call this script with the old and the new
+# commit. It never stops the git command. Turn the hooks on once:
+#
+#   git config core.hooksPath githooks
+
+old=$1
+new=$2
+[ "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)" = main ] || exit 0
+# git diff --quiet exits with 0 only when the add-on files did not change.
+git diff --quiet "$old" "$new" -- macro_search.html firefox_addon build_firefox_addon.py 2>/dev/null && exit 0
+cd "$(git rev-parse --show-toplevel)" || exit 0
+if command -v uv >/dev/null 2>&1 && uv run build_firefox_addon.py; then
+  echo "Firefox add-on rebuilt. Click \"Reload\" in about:debugging#/runtime/this-firefox."
+else
+  echo "warning: the Firefox add-on was not rebuilt. Run: uv run build_firefox_addon.py" >&2
+fi
+exit 0

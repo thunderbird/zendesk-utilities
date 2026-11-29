@@ -1,0 +1,3 @@
+#!/bin/sh
+# After git merge and git pull (issue #30). See githooks/rebuild-addon.
+exec "$(git rev-parse --show-toplevel)/githooks/rebuild-addon" ORIG_HEAD HEAD
