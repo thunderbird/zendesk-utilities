@@ -56,8 +56,12 @@ TAG_FIELDS = ("current_tags", "set_tags")
 HIT_START, HIT_END = "\x02", "\x03"  # snippet markers, replaced by <mark>
 MAX_RESULTS = 500
 
-# A click on a "Copy" button copies its data-copy text (issue #20).
-# macro_search.html has the same handler in its script.
+# The one script of the pages. A click on a "Copy" button copies its data-copy
+# text (issue #20). On the search page, the results change while the agent
+# types (issue #27): after a pause, the script gets the same search page from
+# this server and replaces only the #results part, so the search box keeps the
+# focus and the cursor. macro_search.html has the same handlers in its script.
+# new_macro_app.py uses this script for the copy buttons only.
 COPY_SCRIPT = """
 "use strict";
 document.addEventListener("click", (event) => {
@@ -70,6 +74,47 @@ document.addEventListener("click", (event) => {
   };
   navigator.clipboard.writeText(button.dataset.copy).then(() => done("Copied"), () => done("Copy failed"));
 });
+{
+const form = document.querySelector("form.search");
+const results = document.getElementById("results");
+if (form && results) {
+  let timer = 0, latest = 0;
+  const update = async () => {
+    const qs = new URLSearchParams(new FormData(form));
+    if (!qs.get("q")) qs.delete("q");
+    const picker = results.querySelector("details.tagpicker");
+    if (picker && picker.open) qs.set("picker", "open");
+    const url = "/" + (qs.toString() ? "?" + qs : "");
+    if (url === location.pathname + location.search) return;
+    const request = ++latest;
+    let doc;
+    try {
+      const res = await fetch(url, { headers: { Accept: "text/html" } });
+      if (!res.ok) return;
+      doc = new DOMParser().parseFromString(await res.text(), "text/html");
+    } catch (e) {
+      return;  // Enter and the Search button still work.
+    }
+    const fresh = doc.getElementById("results");
+    if (request !== latest || !fresh) return;
+    // Keep the count element, so that a screen reader reads the new count.
+    const count = results.querySelector(".count"), freshCount = fresh.querySelector(".count");
+    if (count && freshCount) {
+      count.textContent = freshCount.textContent;
+      freshCount.replaceWith(count);
+    }
+    results.replaceChildren(...fresh.childNodes);
+    document.title = doc.title;
+    history.replaceState(null, "", url);
+  };
+  form.addEventListener("input", (event) => {
+    if (event.target.name !== "q") return;
+    clearTimeout(timer);
+    timer = setTimeout(update, 150);
+  });
+  form.addEventListener("submit", () => clearTimeout(timer));
+}
+}
 """
 COPY_HASH = "sha256-" + base64.b64encode(hashlib.sha256(COPY_SCRIPT.encode("utf-8")).digest()).decode()
 
@@ -78,7 +123,7 @@ COPY_HASH = "sha256-" + base64.b64encode(hashlib.sha256(COPY_SCRIPT.encode("utf-
 FAVICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%226.5%22%20r%3D%224.5%22%20fill%3D%22%23ffc2e8%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M10%2010l4.5%204.5%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">'
 
 CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src data:; "
-       f"script-src '{COPY_HASH}'; form-action 'self'; "
+       f"script-src '{COPY_HASH}'; connect-src 'self'; form-action 'self'; "
        "base-uri 'none'; frame-ancestors 'none'")
 
 
@@ -922,6 +967,8 @@ def render_search(index: MacroIndex, params) -> str:
                      for key, _ in FACETS for v in st.filters.get(key, []))
     if st.view == "list":
         hidden += '<input type="hidden" name="view" value="list">'
+    if st.sort:
+        hidden += f'<input type="hidden" name="sort" value="{esc(st.sort)}">'
     form = (
         '<form class="search" method="get" action="/">'
         f'<input type="search" name="q" value="{esc(st.q)}" placeholder="Search titles, replies, and tags" autofocus>'
@@ -947,8 +994,8 @@ def render_search(index: MacroIndex, params) -> str:
     exported = export_label(index.exported_at)
     if exported:
         count += f" · {exported}"
-    body = (f'<h1>Zendesk macros</h1>{form}{selected_row(index, st)}{tag_picker(index, st)}{view_toggle(st)}'
-            f'<p class="count">{esc(count)}</p>{legend}{items}')
+    body = (f'<h1>Zendesk macros</h1>{form}<div id="results">{selected_row(index, st)}{tag_picker(index, st)}{view_toggle(st)}'
+            f'<p class="count" aria-live="polite">{esc(count)}</p>{legend}{items}</div>')
     return page(f"{st.q} - Zendesk macros" if st.q else "Zendesk macros", body)
 
 

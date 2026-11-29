@@ -249,6 +249,15 @@ class Pages(unittest.TestCase):
                 self.assertEqual(body.count('<details class="full">'), 1)
         self.assertIn('<tr class="full"><td colspan="4"><details class="full">', ms.render_search(index, {}))
 
+    def test_incremental_search_parts(self):
+        """Issue #27: the script replaces #results, and the form keeps the sort."""
+        body = ms.render_search(ms.MacroIndex(MACROS, GROUPS), {"q": "refund", "sort": "-title", "view": "list"})
+        self.assertIn('<input type="hidden" name="view" value="list"><input type="hidden" name="sort" value="-title">'
+                      '<button type="submit">Search</button></form><div id="results">', body)
+        self.assertIn('<p class="count" aria-live="polite">', body)
+        self.assertTrue(body.endswith(f"</div><script>{ms.COPY_SCRIPT}</script></body></html>"))
+        self.assertNotIn('name="sort"', ms.render_search(ms.MacroIndex(MACROS, GROUPS), {"q": "refund"}))
+
     def test_search_input_is_escaped(self):
         body = ms.render_search(ms.MacroIndex(MACROS, GROUPS), {"q": '"><script>x</script>'})
         self.assertNotIn("<script>x", body)
@@ -353,6 +362,8 @@ class Server(unittest.TestCase):
         # Only the copy button script may run (issue #20).
         self.assertIn(f"script-src '{ms.COPY_HASH}';", csp)
         self.assertNotIn("unsafe", csp.split("script-src")[1].split(";")[0])
+        # Incremental search (issue #27) reads this server only.
+        self.assertIn("connect-src 'self';", csp)
         self.assertIn("1 of 4 macros", body)
         self.assertIn("<mark>Refund</mark>", body)
         self.assertIn("/admin/workspaces/agent-workspace/macros/1", body)
