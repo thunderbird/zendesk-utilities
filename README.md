@@ -38,7 +38,7 @@ The app is at `http://127.0.0.1:8765/`. It searches the titles, descriptions, re
 
 `macro_search.html` is the same search app as one HTML file. It runs in any modern browser on Windows, macOS, and Linux, with nothing to install.
 
-1. Send your colleague `macro_search.html` from the [macro_search.html 1.2.0 release](https://github.com/thunderbird/zendesk-utilities/releases/tag/macro-search-html-v1.2.0), together with `~/zendesk-data/macros/macros.json` and `~/zendesk-data/groups/groups.json`. Use Thundermail Send or another secure channel for the two JSON files.
+1. Send your colleague `macro_search.html` from the [macro_search.html 1.3.0 release](https://github.com/thunderbird/zendesk-utilities/releases/tag/macro-search-html-v1.3.0), together with `~/zendesk-data/macros/macros.json` and `~/zendesk-data/groups/groups.json`. Use Thundermail Send or another secure channel for the two JSON files.
 2. The colleague opens `macro_search.html` in a browser. To do this, the colleague double-clicks the file, or drags it onto a browser window. The colleague can also open it from a terminal:
 
    | System | Firefox | Default browser |
@@ -62,7 +62,7 @@ The Firefox add-on is the same search app as `macro_search.html`. A pink magnifi
 uv run build_firefox_addon.py
 ```
 
-The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.4.0.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
+The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.5.0.xpi`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
 
 1. In Firefox, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and choose `manifest.json` in `~/zendesk-addon/firefox-addon`. Firefox removes the add-on at the next restart.
 2. In Firefox Developer Edition, Nightly, or ESR, set `xpinstall.signatures.required` to `false` in `about:config`. Then open `about:addons` and install the `.xpi` file with "Install Add-on From File".
