@@ -9,16 +9,18 @@
   filters after a short delay, as the real menu does. The address chooses a
   variant: ?dup=1 (two macros with one title), ?changed=1 (other entry parts),
   ?brand=<name> (the brand field of the ticket sidebar, issue #34; without it,
-  the open ticket has no brand field).
+  the open ticket has no brand field), ?twice=1 (two shown brand fields).
 -->
 <html lang="en">
 <head><meta charset="utf-8"><title>Fake ticket</title></head>
 <body>
-<!-- The footer of a hidden ticket tab. The add-on must not use it. -->
+<!-- The footers of hidden ticket tabs. The add-on must not use them. The real
+     agent web app hides an earlier ticket with visibility: hidden. -->
 <div style="display: none"><div data-test-id="ticket-footer-macro-menu-autocomplete-input" role="button" id="hidden-opener">Apply macro</div></div>
+<div style="visibility: hidden"><div data-test-id="ticket-footer-macro-menu-autocomplete-input" role="button" id="invisible-opener">Apply macro</div></div>
 <div data-test-id="ticket-footer-macro-menu-autocomplete-input" role="button" id="opener">Apply macro</div>
 <!-- The brand field of a hidden ticket, and the one of the open ticket. -->
-<div style="display: none" data-test-id="ticket-system-field-brand-select" data-garden-id="dropdowns.combobox">
+<div style="visibility: hidden" data-test-id="ticket-system-field-brand-select" data-garden-id="dropdowns.combobox">
   <div role="combobox" data-garden-id="dropdowns.combobox.trigger"><div data-garden-id="dropdowns.combobox.value"><div data-garden-id="typography.ellipsis">Donor Support</div></div></div>
 </div>
 <div id="sidebar"></div>
@@ -32,6 +34,7 @@ if (params.get("dup")) MACROS.push("Thundermail::Aliases - Delete alias");
 if (params.get("brand")) {
   const field = document.querySelector('[data-test-id="ticket-system-field-brand-select"]').cloneNode(true);
   field.removeAttribute("style");
+  if (params.get("twice")) document.getElementById("sidebar").append(field.cloneNode(true));
   field.querySelector('[data-garden-id="typography.ellipsis"]').textContent = params.get("brand");
   document.getElementById("sidebar").append(field);
 }
@@ -53,6 +56,7 @@ const entry = (title) => {
   return li;
 };
 document.getElementById("hidden-opener").addEventListener("click", () => window.events.push(["hidden opener"]));
+document.getElementById("invisible-opener").addEventListener("click", () => window.events.push(["hidden opener"]));
 document.getElementById("opener").addEventListener("click", () => {
   const popup = document.getElementById("popup");
   popup.innerHTML = '<input role="combobox"><ul data-test-id="ticket-footer-macro-menu" role="menu"></ul>';

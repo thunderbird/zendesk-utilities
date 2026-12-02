@@ -62,7 +62,7 @@ The Firefox add-on is the same search app as `macro_search.html`. A pink magnifi
 uv run build_firefox_addon.py
 ```
 
-The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.7.0.xpi`. The bottom of the add-on's search page shows the version and the git commit of the build, for example "Add-on 1.7.0, build da74c2d". "+changes" after the commit means that the build had add-on files with changes that were not committed.
+The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.7.1.xpi`. The bottom of the add-on's search page shows the version and the git commit of the build, for example "Add-on 1.7.1, build da74c2d". "+changes" after the commit means that the build had add-on files with changes that were not committed.
 
 To rebuild the folder each time git changes `main`, turn on the hooks of the repository once:
 

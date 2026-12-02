@@ -116,6 +116,12 @@ class Build(unittest.TestCase):
                 self.assertNotIn(word, text.replace("submits the ticket", "").replace("until the agent submits", ""))
         self.assertIn("browser.storage.local", (self.out / "host.js").read_text())
 
+    def test_apply_runs_in_the_page_world(self):
+        # Zendesk did not react to the clicks of applyMacroInZendesk() in a
+        # content script. The tests run it in the page world, as the add-on does.
+        source = (self.out / "background.js").read_text()
+        self.assertRegex(source, r'world: "MAIN", func: applyMacroInZendesk\b')
+
     def test_xpi_holds_the_files(self):
         with zipfile.ZipFile(self.xpi) as z:
             self.assertEqual(sorted(z.namelist()), sorted(p.name for p in self.out.iterdir()))
@@ -398,7 +404,8 @@ class AddonInFirefox(unittest.TestCase):
         # Issue #34: only the brand field of the open ticket counts.
         script = (HERE / "firefox_addon" / "apply_macro.js").read_text()
         for query, brand in [("", ""), ("?brand=Thundermail", "Thundermail"),
-                             ("?brand=Thunderbird%20App%20Store%20Reviews", "Thunderbird App Store Reviews")]:
+                             ("?brand=Thunderbird%20App%20Store%20Reviews", "Thunderbird App Store Reviews"),
+                             ("?brand=Thundermail&twice=1", "")]:
             page = (HERE / "test_cases" / "fake_zendesk_ticket.html").resolve().as_uri() + query
             self.ff.cmd("browsingContext.navigate", context=self.ff.context, url=page, wait="complete")
             self.assertEqual(self.ff.js(f"(() => {{ {script}\n return readTicketBrand(); }})()"), brand)

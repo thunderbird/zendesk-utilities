@@ -166,9 +166,11 @@ async function applyInTab(tabId, title, sender) {
   if (!TICKET.test(tab.url || "")) {
     return { ok: false, message: `The add-on has no access to a ticket in that tab any more. ${again}` };
   }
+  // The page world, as for fillMacroDraft(): Zendesk did not react to the
+  // clicks of a content script, but the same clicks from the page world work.
   try {
     [{ result }] = await browser.scripting.executeScript({
-      target: { tabId }, func: applyMacroInZendesk, args: [title],
+      target: { tabId }, world: "MAIN", func: applyMacroInZendesk, args: [title],
     });
   } catch (e) {
     return { ok: false, message: `Firefox could not reach the ticket: ${e.message}. ${again}` };

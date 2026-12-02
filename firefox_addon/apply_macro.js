@@ -5,7 +5,8 @@
 
 // Choose a macro in the "Apply macro" menu of a Zendesk ticket (issue #22).
 // background.js runs this function in the ticket tab with
-// browser.scripting.executeScript. It must not use any outside name.
+// browser.scripting.executeScript in the page world (world: "MAIN"), like the
+// tests. It must not use any outside name.
 //
 // The agent web app shows no macro ID in the menu, so the function matches
 // the title: an entry shows the last part of the title, an empty part, and
@@ -19,7 +20,9 @@ async function applyMacroInZendesk(title) {
   const CHANGED = "The Zendesk ticket page changed, so the add-on cannot use its Apply macro menu. " +
                   "Apply the macro by hand, and tell the maintainer.";
   const norm = (text) => text.split("::").map((part) => part.trim().replace(/\s+/g, " ")).join("::");
-  const visible = (el) => el.getClientRects().length > 0;
+  // Zendesk hides the pages of other open tickets with visibility: hidden,
+  // and getClientRects() still counts such an element (issue #34).
+  const visible = (el) => el.checkVisibility({ visibilityProperty: true });
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const press = (el) => {
     for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) {
@@ -94,7 +97,8 @@ async function applyMacroInZendesk(title) {
 // data-garden-id values. It must not use any outside name.
 function readTicketBrand() {
   const VALUE = '[data-test-id="ticket-system-field-brand-select"] [data-garden-id="dropdowns.combobox.value"]';
-  // Zendesk keeps the pages of other open tickets hidden in the same page.
-  const value = [...document.querySelectorAll(VALUE)].find((el) => el.getClientRects().length > 0);
-  return value ? value.textContent.trim().replace(/\s+/g, " ") : "";
+  // Zendesk keeps the pages of other open tickets in the same page, with
+  // visibility: hidden. Without exactly one shown field, there is no brand.
+  const shown = [...document.querySelectorAll(VALUE)].filter((el) => el.checkVisibility({ visibilityProperty: true }));
+  return shown.length === 1 ? shown[0].textContent.trim().replace(/\s+/g, " ") : "";
 }
