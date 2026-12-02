@@ -65,6 +65,15 @@ class SharedCases(unittest.TestCase):
         for case in CASES["export_label"]:
             self.assertEqual(ms.export_label(case["value"]), case["label"])
 
+    def test_age_warning(self):
+        # Issue #36.
+        from datetime import datetime, timezone
+        for case in CASES["age_warning"]:
+            now = datetime.strptime(case["now"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            with self.subTest(case):
+                self.assertEqual(ms.file_age_days(case["value"], now), case["days"])
+                self.assertEqual(ms.age_warning(case["value"], now), case["warning"])
+
     def test_tag_filters_and_sorting(self):
         self.assertEqual([[k, label, [list(c) for c in cs]] for k, label, cs in self.index.facet_choices()],
                          CASES["facet_choices"])

@@ -330,6 +330,16 @@ class ExportDate(unittest.TestCase):
         self.assertIn("4 of 4 macros · Macros exported 2026-11-27 18:00 UTC", ms.render_search(index, {}))
         self.assertIn("4 of 4 macros</p>", ms.render_search(ms.MacroIndex(MACROS, GROUPS), {}))
 
+    def test_search_page_warns_about_old_files(self):
+        # Issue #36: a warning from seven days on, inside #results for the live search.
+        from datetime import datetime, timedelta, timezone
+        stamp = lambda days: (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        page = ms.render_search(ms.MacroIndex(MACROS, GROUPS, exported_at=stamp(9)), {})
+        self.assertIn('</p><p class="stale">The macro files are 9 days old,', page)
+        self.assertLess(page.index('id="results"'), page.index('class="stale"'))
+        for exported in (stamp(1), None):
+            self.assertNotIn('class="stale"', ms.render_search(ms.MacroIndex(MACROS, GROUPS, exported_at=exported), {}))
+
 
 class Server(unittest.TestCase):
     @classmethod

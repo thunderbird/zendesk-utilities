@@ -18,6 +18,7 @@ pass the new cases. Never regenerate only to make a failing test pass.
 import json
 import pathlib
 import sys
+from datetime import datetime, timezone
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
@@ -142,6 +143,10 @@ similar_texts = ["Thundermail::Aliases - Delete Identity setup for every alias",
                  "Refund request for a donation with the card", "Translate emails with an add-on translator",
                  "Nothing here matches anything", "Cafe closing bye {{dc.signature_block}} identity",
                  "Hello thanks please ticket requester", "roadmap mobile application roadmaps"]
+def parse_now(text):
+    return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
 doc = {
     "comment": "Shared test cases for macro_search.py and macro_search.html (issue #9). The macros are made up. "
                "Regenerate the expected values only after you check that a change is intended.",
@@ -154,6 +159,12 @@ doc = {
     "full_text": [{"text": t, "html": ms.full_text(t)} for t in full_texts],
     "available_for": [{"id": m["id"], "text": index.available_for(m)} for m in macros],
     "export_label": [{"value": v, "label": ms.export_label(v)} for v in ("2026-11-27T18:00:05Z", None, "yesterday")],
+    # Issue #36: `now` is an ISO time, and the apps get it as a datetime or as milliseconds.
+    "age_warning": [{"value": v, "now": n, "days": ms.file_age_days(v, parse_now(n)), "warning": ms.age_warning(v, parse_now(n))}
+                    for v, n in [("2026-11-27T18:00:05Z", "2026-12-04T17:59:00Z"), ("2026-11-27T18:00:05Z", "2026-12-04T18:00:00Z"),
+                                 ("2026-11-27T18:00:05Z", "2027-01-30T09:00:00Z"), ("2026-11-27T18:00:05Z", "2026-11-20T00:00:00Z"),
+                                 ("2026-02-30T10:00:00Z", "2026-12-04T18:00:00Z"), ("2026-11-27T25:00:00Z", "2026-12-04T18:00:00Z"),
+                                 (None, "2026-12-04T18:00:00Z"), ("yesterday", "2026-12-04T18:00:00Z")]],
     "group_choices": [list(c) for c in index.group_choices()],
     "field_choices": [list(c) for c in index.field_choices()],
     "category_choices": [list(c) for c in index.category_choices()],
