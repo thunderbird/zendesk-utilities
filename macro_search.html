@@ -21,7 +21,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-Xwvy/PR63q/kaCn14ZIQMXhYS1q9ChfyBblUEHuAhCo='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-0AaWZ7Fbgz2ieD9sFA81UrkME9O6aYI7K7whR1gQazU='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%226.5%22%20r%3D%224.5%22%20fill%3D%22%23ffc2e8%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M10%2010l4.5%204.5%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
@@ -1037,7 +1037,14 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       const html = actions(m).find((a) => a.field === "comment_value_html");
       host.apply({ title: asText(m.title), text: index.replies.get(m.id), html: html ? asText(html.value) : "" }).then((r) => r || { ok: false, message: "The add-on did not answer." },
                                        (e) => ({ ok: false, message: e.message }))
-        .then((r) => { if (!r.ok) { applyError = r.message; route(true); } });
+        .then((r) => {
+          if (r.ok) return;
+          applyError = r.message;
+          route(true);
+          // The error is above the results, out of view after a click further down.
+          const shown = document.querySelector("p.error");
+          if (shown) shown.scrollIntoView({ block: "nearest" });
+        });
     }
     if (event.target.id === "forget") {
       remember = false;
