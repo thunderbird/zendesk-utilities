@@ -86,3 +86,15 @@ async function applyMacroInZendesk(title) {
   press(matches[0]);
   return { ok: true };
 }
+
+// The brand name of the open ticket, or "" (issue #34). background.js runs
+// this function in the ticket tab, and the search window selects the
+// category of the brand. A read-only check of the agent web app found the
+// brand in the ticket sidebar, in a combobox with these data-test-id and
+// data-garden-id values. It must not use any outside name.
+function readTicketBrand() {
+  const VALUE = '[data-test-id="ticket-system-field-brand-select"] [data-garden-id="dropdowns.combobox.value"]';
+  // Zendesk keeps the pages of other open tickets hidden in the same page.
+  const value = [...document.querySelectorAll(VALUE)].find((el) => el.getClientRects().length > 0);
+  return value ? value.textContent.trim().replace(/\s+/g, " ") : "";
+}

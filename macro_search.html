@@ -21,7 +21,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-J3AbKchVKFzhPkJ00A8pWNecL9UeHA1TkEPRuDhLyKk='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-Xwvy/PR63q/kaCn14ZIQMXhYS1q9ChfyBblUEHuAhCo='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%226.5%22%20r%3D%224.5%22%20fill%3D%22%23ffc2e8%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M10%2010l4.5%204.5%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
@@ -930,6 +930,19 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     count: `${index.macros.size} macros` + (exportLabel(index.exportedAt) ? ` · ${exportLabel(index.exportedAt)}` : ""),
   });
 
+  // The add-on on a ticket: the first search page without a query or filter
+  // selects the category of the ticket's brand (issue #34), if a macro has it.
+  // macro_search.py has no ticket, so it has no such step.
+  let categoryChosen = false;
+  function preselectCategory() {
+    if (categoryChosen || !host || !host.category) return;
+    categoryChosen = true;
+    if (!/^#?\/?$/.test(location.hash)) return;
+    const wanted = host.category.toLowerCase();
+    const found = categoryChoices().find(([c]) => c.toLowerCase() === wanted);
+    if (found) history.replaceState(null, "", `#/?${searchQuery("", { category: [found[0]] })}`);
+  }
+
   function route(keepScroll = false) {
     if (!index || location.hash === "#/load") {
       // After the load, go to the page that the address asked for.
@@ -937,6 +950,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       render(renderLoad());
       return;
     }
+    preselectCategory();
     lastPage = location.hash;
     const hash = location.hash.replace(/^#\/?/, "");
     const [path, query = ""] = hash.split(/\?(.*)/s);

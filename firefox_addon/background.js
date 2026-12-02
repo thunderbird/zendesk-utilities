@@ -9,7 +9,7 @@
 // buttons choose a macro in the ticket (issue #22). On the Admin Center
 // clone form, the "Fill in the copied macro draft" menu item and the same
 // shortcut fill the form with a draft of new_macro_app.py (issue #23).
-// applyMacroInZendesk() comes from apply_macro.js, and parseMacroDraft(),
+// applyMacroInZendesk() and readTicketBrand() come from apply_macro.js, and parseMacroDraft(),
 // fillMacroDraft(), and showAddonMessage() from fill_draft.js. The manifest
 // loads both files first. "Create a macro draft from this text", in any text
 // box, reads the text with readEditableText() of draft_text.js, keeps it in
@@ -108,10 +108,21 @@ const popup = (query) => browser.windows.create({ type: "popup", url: `${PAGE}?$
 // or the toolbar button.
 async function openSearch(tab, info = null) {
   if (tab && CLONE_FORM.test(tab.url || "")) return fillDraft(tab);
-  if (tab && TICKET.test(tab.url || "")) return popup(`pick=${tab.id}`);
+  if (tab && TICKET.test(tab.url || "")) return popup(`pick=${tab.id}${await ticketBrand(tab.id)}`);
   if (tab && (await openInsert(tab, info))) return undefined;
   if (info) return message(tab.id, "Right-click inside a text box, and choose Find a macro again.", false).catch(() => {});
   return browser.tabs.create({ url: PAGE });
+}
+
+// "&brand=<name>" with the brand of the ticket, for the category that the
+// search window selects (issue #34). Without a brand, the window selects none.
+async function ticketBrand(tabId) {
+  try {
+    const [{ result }] = await browser.scripting.executeScript({ target: { tabId }, func: readTicketBrand });
+    return result ? `&${new URLSearchParams({ brand: result })}` : "";
+  } catch (e) {
+    return "";
+  }
 }
 
 // Mark the text box, and open the search window in insert mode.

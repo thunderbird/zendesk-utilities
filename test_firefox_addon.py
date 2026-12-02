@@ -29,6 +29,7 @@ import zipfile
 from pathlib import Path
 
 import build_firefox_addon as build
+import macro_rules as rules
 
 HERE = Path(__file__).parent
 CASES = json.loads((HERE / "test_cases" / "search.json").read_text(encoding="utf-8"))
@@ -392,6 +393,54 @@ class AddonInFirefox(unittest.TestCase):
         self.ff.js("document.querySelector('button.apply').click()")
         self.ff.wait("document.querySelector('p.error')")
         self.assertIn("The ticket tab is closed.", self.ff.js("document.querySelector('p.error').textContent"))
+
+    def test_6_read_the_brand_of_the_ticket(self):
+        # Issue #34: only the brand field of the open ticket counts.
+        script = (HERE / "firefox_addon" / "apply_macro.js").read_text()
+        for query, brand in [("", ""), ("?brand=Thundermail", "Thundermail"),
+                             ("?brand=Thunderbird%20App%20Store%20Reviews", "Thunderbird App Store Reviews")]:
+            page = (HERE / "test_cases" / "fake_zendesk_ticket.html").resolve().as_uri() + query
+            self.ff.cmd("browsingContext.navigate", context=self.ff.context, url=page, wait="complete")
+            self.assertEqual(self.ff.js(f"(() => {{ {script}\n return readTicketBrand(); }})()"), brand)
+
+    def pick_window(self, query, macros=None):
+        """Open the Find a macro window with a query, load the macros, and return the address and the chips."""
+        self.ff.cmd("browsingContext.navigate", context=self.ff.context, url="about:blank", wait="complete")
+        self.ff.cmd("browsingContext.navigate", context=self.ff.context,
+                    url=f"moz-extension://{self.uuid}/search.html?{query}", wait="complete")
+        self.ff.wait("document.querySelector('#files')")
+        self.ff.js("window.macroSearchTest.load(%s, %s)" % (json.dumps({"macros": macros or CASES["macros"]}),
+                                                            json.dumps({"groups": CASES["groups"]})))
+        self.ff.js("location.hash = '#/'")
+        self.ff.wait("document.querySelector('#search')")
+        return self.ff.js("decodeURIComponent(location.hash)")
+
+    def test_6_find_a_macro_selects_the_category_of_the_brand(self):
+        brands = {b.name: b.category for b in rules.BRANDS.values()}
+        self.assertEqual(brands["Thundermail"], "Thundermail")
+        self.assertEqual(brands["Thunderbird App Store Reviews"], "Thunderbird")
+        self.assertEqual(self.pick_window("pick=987654&brand=Thundermail"), "#/?category=Thundermail")
+        self.assertEqual(self.pick_window("pick=987654&brand=Thunderbird+App+Store+Reviews"), "#/?category=Thunderbird")
+        # The agent can remove the category, and it does not come back.
+        self.ff.js("location.hash = '#/?q=refund'")
+        self.ff.js("location.hash = '#/'")
+        self.ff.wait("document.querySelector('#search')")
+        self.assertEqual(self.ff.js("location.hash"), "#/")
+        # No category: a brand without one, an unknown brand, no macro of the
+        # category, no ticket, and a text box outside Zendesk.
+        donation = [m for m in CASES["macros"] if not m["title"].startswith("Thunder")]
+        for query, macros in [("pick=987654&brand=Donor+Support", None), ("pick=987654&brand=Other", None),
+                              ("pick=987654&brand=Thundermail", donation), ("brand=Thundermail", None),
+                              ("insert=987654&frame=0&token=abc&brand=Thundermail", None)]:
+            with self.subTest(query=query):
+                self.assertEqual(self.pick_window(query, macros), "#/")
+
+    def test_brands_match_python(self):
+        # Issue #34: the two BRANDS tables are the same.
+        got = self.draft_js("d.BRANDS")
+        want = {k: {"key": b.key, "name": b.name, "brand_id": b.brand_id, "service": b.service,
+                    "template_id": b.template_id, "category": b.category} for k, b in rules.BRANDS.items()}
+        self.assertEqual(got, want)
 
 
     # --- "Fill in the copied macro draft" (issue #23) ---------------------------

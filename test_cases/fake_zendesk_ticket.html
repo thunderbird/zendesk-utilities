@@ -7,7 +7,9 @@
   test_firefox_addon.py (issue #22). It has the same data-test-id values and
   entry parts that a read-only check of the agent web app found. The page
   filters after a short delay, as the real menu does. The address chooses a
-  variant: ?dup=1 (two macros with one title), ?changed=1 (other entry parts).
+  variant: ?dup=1 (two macros with one title), ?changed=1 (other entry parts),
+  ?brand=<name> (the brand field of the ticket sidebar, issue #34; without it,
+  the open ticket has no brand field).
 -->
 <html lang="en">
 <head><meta charset="utf-8"><title>Fake ticket</title></head>
@@ -15,6 +17,11 @@
 <!-- The footer of a hidden ticket tab. The add-on must not use it. -->
 <div style="display: none"><div data-test-id="ticket-footer-macro-menu-autocomplete-input" role="button" id="hidden-opener">Apply macro</div></div>
 <div data-test-id="ticket-footer-macro-menu-autocomplete-input" role="button" id="opener">Apply macro</div>
+<!-- The brand field of a hidden ticket, and the one of the open ticket. -->
+<div style="display: none" data-test-id="ticket-system-field-brand-select" data-garden-id="dropdowns.combobox">
+  <div role="combobox" data-garden-id="dropdowns.combobox.trigger"><div data-garden-id="dropdowns.combobox.value"><div data-garden-id="typography.ellipsis">Donor Support</div></div></div>
+</div>
+<div id="sidebar"></div>
 <div id="popup"></div>
 <script>
 "use strict";
@@ -22,6 +29,12 @@ const params = new URLSearchParams(location.search);
 const MACROS = ["Thundermail::Aliases - Delete alias", "Thundermail::Aliases - Delete alias draft",
                 "Donation::Card::Update", "Aliases - Delete alias", "Old greeting"];
 if (params.get("dup")) MACROS.push("Thundermail::Aliases - Delete alias");
+if (params.get("brand")) {
+  const field = document.querySelector('[data-test-id="ticket-system-field-brand-select"]').cloneNode(true);
+  field.removeAttribute("style");
+  field.querySelector('[data-garden-id="typography.ellipsis"]').textContent = params.get("brand");
+  document.getElementById("sidebar").append(field);
+}
 window.events = [];
 const entry = (title) => {
   const parts = title.split("::");

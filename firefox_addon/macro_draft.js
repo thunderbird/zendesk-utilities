@@ -18,10 +18,12 @@
 (() => {
   // --- macro_rules.py ---------------------------------------------------------
 
+  // `category`: the title category that "Find a macro" selects on a ticket of
+  // the brand (issue #34, host.js). null = the macros have many categories.
   const BRANDS = Object.freeze({
-    thundermail: { key: "thundermail", name: "Thundermail", brand_id: 38173138875795, service: "thundermail", template_id: 42980135784467 },
-    donors: { key: "donors", name: "Donor Support", brand_id: 43075490201747, service: "donors", template_id: null },
-    tfa: { key: "tfa", name: "Thunderbird App Store Reviews", brand_id: 48140619564819, service: "tfa", template_id: 50467223418771 },
+    thundermail: { key: "thundermail", name: "Thundermail", brand_id: 38173138875795, service: "thundermail", template_id: 42980135784467, category: "Thundermail" },
+    donors: { key: "donors", name: "Donor Support", brand_id: 43075490201747, service: "donors", template_id: null, category: null },
+    tfa: { key: "tfa", name: "Thunderbird App Store Reviews", brand_id: 48140619564819, service: "tfa", template_id: 50467223418771, category: "Thunderbird" },
   });
   const NAME_RE = /^[^:]+(?:::[^:]+)+ - [^:]+$/;
   const TAG_FIELDS = ["current_tags", "set_tags"];
