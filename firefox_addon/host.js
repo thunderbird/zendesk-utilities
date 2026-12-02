@@ -17,6 +17,12 @@ const params = new URLSearchParams(location.search);
 const pickTab = Number(params.get("pick")) || 0;
 const insertTab = Number(params.get("insert")) || 0;
 
+// On a ticket, background.js adds &brand=<brand name of the ticket>, and the
+// search page selects the category of that brand once (issue #34). The
+// BRANDS table of macro_draft.js maps the brand to the category.
+const ticketBrand = pickTab > 0 && window.macroDraft
+  ? Object.values(window.macroDraft.BRANDS).find((b) => b.name === params.get("brand")) : null;
+
 // The draft page of macro_draft.js (issue #25), at #/draft of the search page.
 const draftPage = window.macroDraft ? window.macroDraft.page : null;
 
@@ -31,6 +37,7 @@ window.macroSearchHost = Object.freeze({
   build,
   canApply: pickTab > 0 || insertTab > 0,
   insertMode: insertTab > 0,
+  category: (ticketBrand && ticketBrand.category) || "",
   apply({ title, text, html }) {
     if (insertTab) {
       // The reply HTML of the macro, with only simple formatting (macro_draft.js).

@@ -62,7 +62,7 @@ The Firefox add-on is the same search app as `macro_search.html`. A pink magnifi
 uv run build_firefox_addon.py
 ```
 
-The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.6.0.xpi`. The bottom of the add-on's search page shows the version and the git commit of the build, for example "Add-on 1.6.0, build da74c2d". "+changes" after the commit means that the build had add-on files with changes that were not committed.
+The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.7.0.xpi`. The bottom of the add-on's search page shows the version and the git commit of the build, for example "Add-on 1.7.0, build da74c2d". "+changes" after the commit means that the build had add-on files with changes that were not committed.
 
 To rebuild the folder each time git changes `main`, turn on the hooks of the repository once:
 
@@ -80,7 +80,7 @@ The add-on has no permission to read websites, and it sends nothing over the net
 ### Apply a macro to a ticket
 
 1. On a ticket in the Zendesk agent web app, right-click in the "Public reply" or "Internal note" box, and choose "Find a macro". Alternatively, press Alt+Shift+M (Command+Shift+M on macOS).
-2. The add-on shows the macro search in a small window. Find the macro, and click "Apply".
+2. The add-on shows the macro search in a small window. For a Thundermail ticket, the search starts with the Thundermail category selected. For a Thunderbird App Store Reviews ticket, it starts with the Thunderbird category. To search all macros, remove the category. Find the macro, and click "Apply".
 3. The add-on chooses the macro in the "Apply macro" menu of the ticket, and the window closes. Zendesk applies the reply, the tags, and the fields of the macro. Zendesk saves nothing until you submit the ticket.
 
 The add-on never submits a ticket. It gets access to the ticket tab only when you use the menu item or the shortcut, and it loses the access when the tab shows another page. To change the shortcut, open `about:addons`, click the gear button, and choose "Manage Extension Shortcuts".

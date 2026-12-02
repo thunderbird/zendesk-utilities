@@ -23,14 +23,17 @@ class Brand:
     brand_id: int
     service: str          # the <service> part of macro_<service>_<name> tags
     template_id: int | None  # the macro to clone; None = no team template yet
+    # The title category that the Firefox add-on selects in "Find a macro" on
+    # a ticket of the brand (issue #34). None = the macros have many categories.
+    category: str | None = None
 
 
 # IDs from the tbpro Zendesk instance. The services are the tag prefixes that
 # most existing macros of each brand use.
 BRANDS = {
-    "thundermail": Brand("thundermail", "Thundermail", 38173138875795, "thundermail", 42980135784467),
+    "thundermail": Brand("thundermail", "Thundermail", 38173138875795, "thundermail", 42980135784467, "Thundermail"),
     "donors": Brand("donors", "Donor Support", 43075490201747, "donors", None),
-    "tfa": Brand("tfa", "Thunderbird App Store Reviews", 48140619564819, "tfa", 50467223418771),
+    "tfa": Brand("tfa", "Thunderbird App Store Reviews", 48140619564819, "tfa", 50467223418771, "Thunderbird"),
 }
 
 # Category::Subcategory - Macro name. More :: levels are allowed, because
