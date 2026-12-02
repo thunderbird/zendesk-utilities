@@ -148,6 +148,10 @@ class SharedCasesInBrowser(BrowserTestCase):
         self.assertEqual(self.page.evaluate(f"vs => vs.map(v => {t}.exportLabel(v))",
                                             [c["value"] for c in CASES["export_label"]]),
                          [c["label"] for c in CASES["export_label"]])
+        # Issue #36: the same days and warnings as Python.
+        got = self.page.evaluate(f"cs => cs.map(c => [{t}.fileAgeDays(c.value, Date.parse(c.now)), "
+                                 f"{t}.ageWarning(c.value, Date.parse(c.now))])", CASES["age_warning"])
+        self.assertEqual(got, [[c["days"], c["warning"]] for c in CASES["age_warning"]])
 
     def test_tag_filters_and_sorting(self):
         t = "window.macroSearchTest"
@@ -201,6 +205,24 @@ class LoadAndSearch(BrowserTestCase):
         self.assertEqual(self.page.inner_html(title), "Donation::<mark>Refund</mark> request")
         self.assertIn("Donor Support", self.page.inner_text("table.results tbody"))
         self.assertEqual(self.page.locator("button.apply").count(), 0)  # only in the add-on (issue #22)
+        # Issue #36: no warning for new files, a warning for old files, and the
+        # date in the help after a missing title in Zendesk.
+        t = "window.macroSearchTest"
+        self.assertEqual(self.page.locator("p.stale").count(), 0 if not
+                         self.page.evaluate(f"() => {t}.ageWarning({json.dumps(CASES['exported_at'])}, Date.now())") else 1)
+        self.assertEqual(self.page.evaluate(f"() => {t}.missingTitleHelp()"),
+                         "Your macro files are from 2026-11-27, so the macro can be new or have a new title since then. "
+                         "Get new files from the maintainer, or apply the macro by hand.")
+        old = self.page.evaluate("() => new Date(Date.now() - 9 * 86400000).toISOString()")
+        self.page.evaluate(f"m => {{ {t}.load(m, null); location.hash = '#/?q=zebra'; }}",
+                           {"macros": CASES["macros"], "exported_at": old})
+        self.page.wait_for_selector("#results p.stale")
+        self.assertTrue(self.page.inner_text("p.stale").startswith("The macro files are 9 days old,"))
+        self.page.evaluate(f"m => {{ {t}.load(m, null); location.hash = '#/?q=refund'; }}", {"macros": CASES["macros"]})
+        self.page.wait_for_function("!document.querySelector('p.stale')")
+        self.assertEqual(self.page.evaluate(f"() => {t}.missingTitleHelp()"),
+                         "The macro can be new or have a new title since your macro files were made. "
+                         "Get new files from the maintainer, or apply the macro by hand.")
         self.assertEqual(self.page.get_attribute("table.results tbody a:text('Open in Zendesk')", "href"),
                          "https://tbpro.zendesk.com/admin/workspaces/agent-workspace/macros/1")
 

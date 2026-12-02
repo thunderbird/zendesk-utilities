@@ -21,7 +21,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-0AaWZ7Fbgz2ieD9sFA81UrkME9O6aYI7K7whR1gQazU='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-oPxJkge9Xmp1V9E9+vALCB4RUvxjJqkIhhIcKe3AfIo='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%226.5%22%20r%3D%224.5%22%20fill%3D%22%23ffc2e8%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M10%2010l4.5%204.5%22%20stroke%3D%22%23ff1493%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
@@ -73,6 +73,7 @@ mark { background: #ffe58a; }
 table { border-collapse: collapse; width: 100%; } td, th { border-top: 1px solid #ddd; padding: .35rem .5rem; text-align: left; vertical-align: top; }
 td.value { white-space: pre-wrap; word-break: break-word; }
 pre.json { overflow-x: auto; background: #f6f6f6; padding: .8rem; font-size: .8rem; }
+.stale { background: #fff8e1; padding: .4rem .6rem; border-radius: .3rem; font-size: .9rem; }
 /* html app only */
 .drop { border: 2px dashed #bbb; border-radius: .5rem; padding: 1.5rem; text-align: center; }
 .drop.over { border-color: #0b57d0; background: #f0f5ff; }
@@ -658,6 +659,23 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     return `Macros exported ${value.slice(0, 10)} ${value.slice(11, 16)} UTC`;
   }
 
+  // Issue #36 (macro_search.py: file_age_days, age_warning). `now` is in milliseconds.
+  const STALE_DAYS = 7;
+  function fileAgeDays(value, now) {
+    if (typeof value !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(value)) return null;
+    const [y, mo, d, h, mi] = [[0, 4], [5, 7], [8, 10], [11, 13], [14, 16]].map(([a, b]) => Number(value.slice(a, b)));
+    const exported = Date.UTC(y, mo - 1, d, h, mi);
+    const check = new Date(exported);
+    if (check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d || h > 23 || mi > 59) return null;
+    return Math.floor((now - exported) / 86400000);
+  }
+  function ageWarning(value, now) {
+    const days = fileAgeDays(value, now);
+    if (days === null || days < STALE_DAYS) return "";
+    return `The macro files are ${days} days old, so some macros can have a new title or reply in Zendesk. ` +
+           "Get new files: the maintainer downloads them with scrape_macros.py.";
+  }
+
   const statusBadge = (m) => (m.active ? '<span class="badge active">active</span>'
                                        : '<span class="badge inactive">inactive</span>');
 
@@ -676,6 +694,15 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
         "of the ticket. Zendesk saves nothing until you submit the ticket.</p>") +
       (applyError ? `<p class="error">${esc(applyError)}</p>` : "")
     : "");
+
+  // After "Zendesk shows no macro with the title …" (issue #36): the macro files
+  // are probably older than a new or renamed macro.
+  function missingTitleHelp() {
+    const date = fileAgeDays(index.exportedAt, Date.now()) === null ? "" : index.exportedAt.slice(0, 10);
+    return (date ? `Your macro files are from ${date}, so the macro can be new or have a new title since then. `
+                 : "The macro can be new or have a new title since your macro files were made. ") +
+           "Get new files from the maintainer, or apply the macro by hand.";
+  }
 
   const copyButton = (m) => `<button type="button" class="copy" data-copy="${esc(m.title)}" ` +
     'title="Copy the title" aria-label="Copy the title">' +
@@ -793,6 +820,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
     if (results.length > shown.length) count += ` (first ${shown.length} shown)`;
     const exported = exportLabel(index.exportedAt);
     if (exported) count += ` · ${exported}`;
+    const stale = ageWarning(index.exportedAt, Date.now());
     const legend = '<p class="legend"><span class="dc">{{pink}}</span> dynamic content · ' +
                    '<span class="fill">[[orange]]</span> replace before sending</p>';
     // Issue #18: add groups.json here, and the same search shows again.
@@ -803,7 +831,8 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       (loadError ? `<p class="error">${esc(loadError)}</p>` : "");
     document.title = st.q ? `${st.q} - Zendesk macros` : "Zendesk macros";
     return `<h1>Zendesk macros</h1>${form}<div id="results">${selectedRow(st)}${tagPicker(st)}${viewToggle(st)}` +
-           `${applyNotice()}<p class="count" aria-live="polite">${esc(count)}</p>${legend}${notice}` +
+           `${applyNotice()}<p class="count" aria-live="polite">${esc(count)}</p>` +
+           (stale ? `<p class="stale">${esc(stale)}</p>` : "") + `${legend}${notice}` +
            items + '<p><button type="button" class="link" id="reload">Load other files</button>' +
            (remembered ? ' · <button type="button" class="link" id="forget">Forget the files</button>' : "") +
            (host && host.draftPage ? ' · <a href="#/draft">New macro draft</a>' : "") +
@@ -1039,7 +1068,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
                                        (e) => ({ ok: false, message: e.message }))
         .then((r) => {
           if (r.ok) return;
-          applyError = r.message;
+          applyError = r.missingTitle ? `${r.message} ${missingTitleHelp()}` : r.message;
           route(true);
           // The error is above the results, out of view after a click further down.
           const shown = document.querySelector("p.error");
@@ -1086,7 +1115,7 @@ button.link { background: none; border: none; color: #0b57d0; cursor: pointer; p
       return search(q, filters, sort).map((r) =>
         ({ id: r.id, title_html: marked(r.title), snippet_html: marked(r.snippet), full_html: fullText(r.full) }));
     },
-    marked, htmlToText, linked, fullText, exportLabel,
+    marked, htmlToText, linked, fullText, exportLabel, fileAgeDays, ageWarning, missingTitleHelp,
     availableFor(id) { return availableFor(index.macros.get(id)); },
     groupChoices() { return groupChoices(); },
     fieldChoices() { return fieldChoices(); },

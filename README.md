@@ -52,7 +52,7 @@ The app is at `http://127.0.0.1:8765/`. It searches the titles, descriptions, re
 
 If the colleague loads only `macros.json`, the page shows group IDs instead of group names. To add the names, the colleague chooses `groups.json` in the notice on the search page, or drags it onto the page. The search, the tag filters, and the view stay.
 
-The page sends nothing over the network, and it keeps the macros only in memory. When the tab closes, the data is gone. The page shows when you exported the files, for example "Macros exported 2026-11-27 18:24 UTC". To send newer data, run `uv run scrape_macros.py` again.
+The page sends nothing over the network, and it keeps the macros only in memory. When the tab closes, the data is gone. The page shows when you exported the files, for example "Macros exported 2026-11-27 18:24 UTC". If the files are seven days old or older, the page also shows a warning, because macros can have a new title or reply in Zendesk since then. In the Firefox add-on, an "Apply" error for a title that Zendesk does not show also gives the date of the files. To send newer data, run `uv run scrape_macros.py` again.
 
 ## Use the search as a Firefox add-on
 

@@ -372,7 +372,8 @@ class AddonInFirefox(unittest.TestCase):
         self.assertIn("2 macros with the title", result["message"])
         self.assertEqual(events, [["closed"]])
         result, events = self.apply("Thundermail::Renamed macro")
-        self.assertIn("shows no macro with the title", result["message"])
+        self.assertEqual(result, {"ok": False, "missingTitle": True,
+                                  "message": 'Zendesk shows no macro with the title "Thundermail::Renamed macro".'})
         self.assertEqual(events, [["closed"]])
         result, events = self.apply("Thundermail::Aliases - Delete alias", "?changed=1")
         self.assertIn("ticket page changed", result["message"])

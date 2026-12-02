@@ -79,12 +79,14 @@ async function applyMacroInZendesk(title) {
     return { ok: false, message: CHANGED };
   }
   const matches = items.filter((item) => entryTitle(item) === wanted);
-  if (matches.length !== 1) {
+  if (matches.length > 1) {
     close();
-    return { ok: false, message: matches.length
-      ? `Zendesk has ${matches.length} macros with the title "${title}". Apply the macro by hand.`
-      : `Zendesk shows no macro with the title "${title}". If the macro is new or renamed, ` +
-        "download the macros again, or apply it by hand." };
+    return { ok: false, message: `Zendesk has ${matches.length} macros with the title "${title}". Apply the macro by hand.` };
+  }
+  if (!matches.length) {
+    close();
+    // The search page adds the date of the macro files (issue #36).
+    return { ok: false, missingTitle: true, message: `Zendesk shows no macro with the title "${title}".` };
   }
   press(matches[0]);
   return { ok: true };

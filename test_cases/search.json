@@ -3404,6 +3404,56 @@
    "label": ""
   }
  ],
+ "age_warning": [
+  {
+   "value": "2026-11-27T18:00:05Z",
+   "now": "2026-12-04T17:59:00Z",
+   "days": 6,
+   "warning": ""
+  },
+  {
+   "value": "2026-11-27T18:00:05Z",
+   "now": "2026-12-04T18:00:00Z",
+   "days": 7,
+   "warning": "The macro files are 7 days old, so some macros can have a new title or reply in Zendesk. Get new files: the maintainer downloads them with scrape_macros.py."
+  },
+  {
+   "value": "2026-11-27T18:00:05Z",
+   "now": "2027-01-30T09:00:00Z",
+   "days": 63,
+   "warning": "The macro files are 63 days old, so some macros can have a new title or reply in Zendesk. Get new files: the maintainer downloads them with scrape_macros.py."
+  },
+  {
+   "value": "2026-11-27T18:00:05Z",
+   "now": "2026-11-20T00:00:00Z",
+   "days": -8,
+   "warning": ""
+  },
+  {
+   "value": "2026-02-30T10:00:00Z",
+   "now": "2026-12-04T18:00:00Z",
+   "days": null,
+   "warning": ""
+  },
+  {
+   "value": "2026-11-27T25:00:00Z",
+   "now": "2026-12-04T18:00:00Z",
+   "days": null,
+   "warning": ""
+  },
+  {
+   "value": null,
+   "now": "2026-12-04T18:00:00Z",
+   "days": null,
+   "warning": ""
+  },
+  {
+   "value": "yesterday",
+   "now": "2026-12-04T18:00:00Z",
+   "days": null,
+   "warning": ""
+  }
+ ],
  "group_choices": [
   [
    "none",

@@ -40,6 +40,7 @@ import unicodedata
 import webbrowser
 from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
@@ -657,6 +658,30 @@ def export_label(exported_at) -> str:
     return f"Macros exported {value[:10]} {value[11:16]} UTC"
 
 
+STALE_DAYS = 7
+
+
+def file_age_days(exported_at, now: datetime) -> int | None:
+    """Whole days from the export to `now`, or None without a usable date (issue #36)."""
+    value = exported_at if isinstance(exported_at, str) else ""
+    if not re.match(r"^\d{4}-\d\d-\d\dT\d\d:\d\d", value):
+        return None
+    try:
+        exported = datetime.strptime(value[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    return int((now - exported).total_seconds() // 86400)
+
+
+def age_warning(exported_at, now: datetime) -> str:
+    """The warning for macro files that are STALE_DAYS days old or older, else ""."""
+    days = file_age_days(exported_at, now)
+    if days is None or days < STALE_DAYS:
+        return ""
+    return (f"The macro files are {days} days old, so some macros can have a new title or reply in Zendesk. "
+            "Get new files: the maintainer downloads them with scrape_macros.py.")
+
+
 def shorten(text: str, limit: int = 220) -> str:
     text = " ".join(text.split())
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + " …"
@@ -828,6 +853,7 @@ mark { background: #ffe58a; }
 table { border-collapse: collapse; width: 100%; } td, th { border-top: 1px solid #ddd; padding: .35rem .5rem; text-align: left; vertical-align: top; }
 td.value { white-space: pre-wrap; word-break: break-word; }
 pre.json { overflow-x: auto; background: #f6f6f6; padding: .8rem; font-size: .8rem; }
+.stale { background: #fff8e1; padding: .4rem .6rem; border-radius: .3rem; font-size: .9rem; }
 """
 
 
@@ -994,8 +1020,10 @@ def render_search(index: MacroIndex, params) -> str:
     exported = export_label(index.exported_at)
     if exported:
         count += f" · {exported}"
+    stale = age_warning(index.exported_at, datetime.now(timezone.utc))
+    stale_html = f'<p class="stale">{esc(stale)}</p>' if stale else ""
     body = (f'<h1>Zendesk macros</h1>{form}<div id="results">{selected_row(index, st)}{tag_picker(index, st)}{view_toggle(st)}'
-            f'<p class="count" aria-live="polite">{esc(count)}</p>{legend}{items}</div>')
+            f'<p class="count" aria-live="polite">{esc(count)}</p>{stale_html}{legend}{items}</div>')
     return page(f"{st.q} - Zendesk macros" if st.q else "Zendesk macros", body)
 
 
