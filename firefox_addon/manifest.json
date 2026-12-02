@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zendesk macro search",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "description": "Search a downloaded copy of the Zendesk macros, apply one to a ticket or insert its reply in any text box, and draft a new macro. The add-on sends nothing over the network.",
   "homepage_url": "https://github.com/thunderbird/zendesk-utilities",
   "browser_specific_settings": {
