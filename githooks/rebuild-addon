@@ -3,7 +3,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 #
-# Rebuild ~/zendesk-addon/firefox-addon after git changes main (issue #30).
+# Rebuild ~/zendesk-addon/firefox-addon-new after git changes main (issue #30).
 # post-merge and post-checkout call this script with the old and the new
 # commit. It never stops the git command. Turn the hooks on once:
 #

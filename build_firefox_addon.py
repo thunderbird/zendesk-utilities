@@ -10,7 +10,7 @@
 
 """Build the Firefox add-on of the macro search app (issue #21).
 
-  uv run build_firefox_addon.py            # ~/zendesk-addon/firefox-addon/ and the .xpi file
+  uv run build_firefox_addon.py            # ~/zendesk-addon/firefox-addon-new/ and the .xpi file
   uv run build_firefox_addon.py --out DIR
 
 The default folder is outside ~/Documents. macOS can stop Firefox from
@@ -42,7 +42,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HTML = HERE / "macro_search.html"
-DEFAULT_OUT = Path.home() / "zendesk-addon" / "firefox-addon"
+DEFAULT_OUT = Path.home() / "zendesk-addon" / "firefox-addon-new"
 SOURCE_DIR = HERE / "firefox_addon"
 STATIC_FILES = ("manifest.json", "apply_macro.js", "fill_draft.js", "draft_text.js", "insert_text.js", "macro_draft.js", "background.js", "host.js", "icon.svg")
 # The draft rules and the host first, then the script of macro_search.html.
