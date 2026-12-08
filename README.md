@@ -62,7 +62,7 @@ The Firefox add-on is the same search app as `macro_search.html`. A pink magnifi
 uv run build_firefox_addon.py
 ```
 
-The script writes the folder `~/zendesk-addon/firefox-addon` and the file `~/zendesk-addon/zendesk-macro-search-1.8.0.xpi`. The bottom of the add-on's search page shows the version and the git commit of the build, for example "Add-on 1.8.0, build da74c2d". "+changes" after the commit means that the build had add-on files with changes that were not committed.
+The script writes the folder `~/zendesk-addon/firefox-addon-new` and the file `~/zendesk-addon/zendesk-macro-search-1.8.0.xpi`. The bottom of the add-on's search page shows the version and the git commit of the build, for example "Add-on 1.8.0, build da74c2d". "+changes" after the commit means that the build had add-on files with changes that were not committed.
 
 To rebuild the folder each time git changes `main`, turn on the hooks of the repository once:
 
@@ -72,7 +72,7 @@ git config core.hooksPath githooks
 
 After a `git pull`, `git merge`, or `git checkout` that changes the add-on files on `main`, the hook runs the build. A failed build prints a warning and does not stop git. Firefox loads the new files only after you click "Reload" in `about:debugging#/runtime/this-firefox`. Do not build the add-on into `~/Documents`, because macOS can stop Firefox from reading the files there, and the search page then stays empty. The add-on is not signed yet, so Firefox release and Beta do not install it. Signing is planned for 2027. Until then, use one of these methods:
 
-1. In Firefox, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and choose `manifest.json` in `~/zendesk-addon/firefox-addon`. Firefox removes the add-on at the next restart.
+1. In Firefox, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and choose `manifest.json` in `~/zendesk-addon/firefox-addon-new`. Firefox removes the add-on at the next restart.
 2. In Firefox Developer Edition, Nightly, or ESR, set `xpinstall.signatures.required` to `false` in `about:config`. Then open `about:addons` and install the `.xpi` file with "Install Add-on From File".
 
 The add-on has no permission to read websites, and it sends nothing over the network. On the load screen, the "Remember the files on this computer" checkbox is on by default. The add-on then keeps the loaded files in your Firefox profile, and the next tab shows the macros without a new load. To keep the files only in the open tab, clear the checkbox before you load them. The saved files are not encrypted, and they do not sync to other devices. A backup of your profile folder copies them. To remove them, click "Forget the files" below the results, or remove the add-on.
