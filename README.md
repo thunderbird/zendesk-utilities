@@ -38,7 +38,7 @@ The app is at `http://127.0.0.1:8765/`. It searches the titles, descriptions, re
 
 `macro_search.html` is the same search app as one HTML file. It runs in any modern browser on Windows, macOS, and Linux, with nothing to install.
 
-1. Send your colleague the link to the [macro_search.html 1.6.0 release](https://github.com/thunderbird/zendesk-utilities/releases/tag/macro-search-html-v1.6.0). The colleague downloads `macro_search.html` from the release, and `macros.json` and `groups.json` from the shared Google Drive folder `ZD_MACROS`. Only the team can open that folder. See "Share the two JSON files in a Drive folder" below.
+1. Send your colleague the link to the [macro_search.html 1.6.0 release](https://github.com/thunderbird/zendesk-utilities/releases/tag/macro-search-html-v1.6.0). The colleague downloads `macro_search.html` from the release, and `macros.json` and `groups.json` from the shared Google Drive folder [`ZD_MACROS`](https://drive.google.com/drive/folders/16vRTVbH-IDPZE_tpkh2BtWpvYZ71bnMd?usp=drive_link). Only the team can open that folder. See "Share the two JSON files in a Drive folder" below.
 2. The colleague opens `macro_search.html` in a browser. To do this, the colleague double-clicks the file, or drags it onto a browser window. The colleague can also open it from a terminal:
 
    | System | Firefox | Default browser |
@@ -66,7 +66,7 @@ The page sends nothing over the network, and it keeps the macros only in memory.
 
 ## Use the search as a Firefox add-on
 
-The Firefox add-on is the same search app as `macro_search.html`. Load `macros.json` and `groups.json` from the shared Google Drive folder `ZD_MACROS` into it. A pink magnifier button on the Firefox toolbar opens it in a new tab. Make the add-on:
+The Firefox add-on is the same search app as `macro_search.html`. Load `macros.json` and `groups.json` from the shared Google Drive folder [`ZD_MACROS`](https://drive.google.com/drive/folders/16vRTVbH-IDPZE_tpkh2BtWpvYZ71bnMd?usp=drive_link) into it. A pink magnifier button on the Firefox toolbar opens it in a new tab. Make the add-on:
 
 ```sh
 uv run build_firefox_addon.py
