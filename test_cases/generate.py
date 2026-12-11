@@ -103,13 +103,16 @@ queries = [
     query(category=["Tie", "Donation"], sort="-updated"),
     # Issue #20: the newest update first without a query, the rank order with one.
     query(category=["Tie", "Donation"]), query("unique zebra"), query("refund", sort="-updated"),
+    # Issue #44: the fields where the words are found. "questions" is only in a description,
+    # "donor" only in tags, and "refund" in title, description, and reply.
+    query("questions"), query("donor"), query("refund questions"), query("donation"),
 ]
 cases = []
 for qd in queries:
     res = index.search(qd["q"], qd["filters"], qd["sort"])
     cases.append({**qd, "ids": [r["id"] for r in res],
                   "results": [{"id": r["id"], "title_html": ms.marked(r["title"]), "snippet_html": ms.marked(r["snippet"]),
-                                  "full_html": ms.full_text(r["full"])} for r in res]})
+                                  "full_html": ms.full_text(r["full"]), "found_html": ms.found_box(r["found"])} for r in res]})
 
 filter_inputs = [{}, {"status": "all"}, {"category": ["A", "a", "B", ""], "tag": "x", "unknown": ["y"]},
                  {"status": ["inactive", "active", "inactive"], "group": ["none"], "field": [], "q": "z"}]

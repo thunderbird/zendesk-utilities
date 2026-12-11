@@ -389,6 +389,20 @@ def snippet(text: str, terms, size: int = SNIPPET_TOKENS) -> str:
     return ("…" if start > 0 else "") + body + ("…" if end < len(toks) else "")
 
 
+def found_in(macro: dict, reply: str, terms) -> list[list[str]]:
+    """The fields where the search words are found (issue #44).
+
+    One [field, text] pair for each of title, description, reply, and tags
+    with a hit, in that order. The text is a snippet with hit markers for
+    description and tags, which a result does not show otherwise. It is ""
+    for title and reply, which the result already shows with hit markers.
+    """
+    fields = (("title", clean(macro.get("title") or "")), ("description", clean(macro.get("description") or "")),
+              ("reply", reply), ("tags", clean(" ".join(tags(macro)))))
+    return [[name, snippet(text, terms) if name in ("description", "tags") else ""]
+            for name, text in fields if hit_ranges(tokens_with_spans(text), terms)]
+
+
 # --- tag filters and sorting -----------------------------------------------
 #
 # macro_search.html repeats this section too (issue #15). A search URL holds
@@ -637,17 +651,18 @@ class MacroIndex:
                     (query, *WEIGHTS),
                 ).fetchall()]
             rows = [(i, highlight(clean(self.macros[i].get("title") or ""), terms),
-                     snippet(self.replies[i], terms), highlight(self.replies[i], terms)) for i in ids]
+                     snippet(self.replies[i], terms), highlight(self.replies[i], terms),
+                     found_in(self.macros[i], self.replies[i], terms)) for i in ids]
         else:
-            rows = [(i, self.macros[i].get("title", ""), shorten(self.replies[i]), self.replies[i])
+            rows = [(i, self.macros[i].get("title", ""), shorten(self.replies[i]), self.replies[i], [])
                     for i in self.order]
 
         if sort:
             column = sort.removeprefix("-")
             # A stable sort: equal keys keep the rank or title order.
             rows.sort(key=lambda r: self.sort_key(self.macros[r[0]], column), reverse=sort.startswith("-"))
-        return [{"id": i, "title": title, "snippet": snip, "full": full, "macro": self.macros[i]}
-                for i, title, snip, full in rows if matches(self.macros[i], filters)]
+        return [{"id": i, "title": title, "snippet": snip, "full": full, "found": found, "macro": self.macros[i]}
+                for i, title, snip, full, found in rows if matches(self.macros[i], filters)]
 
 
 def export_label(exported_at) -> str:
@@ -789,6 +804,16 @@ def full_text_box(text: str) -> str:
     return f'<details class="full"><summary>Full text</summary><div class="reply">{full_text(text)}</div></details>'
 
 
+def found_box(found) -> str:
+    """ "Found in: title, description" and the hit text of description and tags (issue #44)."""
+    if not found:
+        return ""
+    names = ", ".join(esc(name) for name, _ in found)
+    lines = "".join(f'<p class="found-text"><span class="found-label">{esc(name.capitalize())}:</span> {marked(text)}</p>'
+                    for name, text in found if text)
+    return f'<div class="found"><p><span class="found-label">Found in:</span> {names}</p>{lines}</div>'
+
+
 # A snippet can cut a placeholder or a fill-in marker at either end:
 # "{{dc.donors…", "…name}}", "[[Insert questions…", or "…COUNTRY]]".
 PARTIAL = re.compile(r"\{\{[^{}]*…$|^…[^{}]*\}\}")
@@ -834,6 +859,9 @@ table.results td.updated { white-space: nowrap; }
 .result h2 { font-size: 1.05rem; margin: 0 0 .2rem; }
 .meta { color: #555; font-size: .9rem; }
 .snippet { margin: .3rem 0 0; }
+.found { margin: .3rem 0 0; font-size: .9rem; color: #555; }
+.found p { margin: .1rem 0; }
+.found-label { font-weight: 600; }
 details.full { margin: .3rem 0 0; }
 details.full > summary { cursor: pointer; color: #555; font-size: .9rem; }
 details.full .reply { margin-top: .3rem; }
@@ -977,7 +1005,8 @@ def results_table(index: MacroIndex, st: SearchState, shown: list[dict], detail_
         f'<tr><td><a href="/macro/{r["id"]}{esc(detail_suffix)}">{marked(r["title"])}</a> {status_badge(r["macro"])}{copy_button(r["macro"])} {zendesk_link(index, r["id"])}</td>'
         + "".join(f"<td>{c}</td>" for c in macro_chips(index, st, r["macro"], ("category", "group")))
         + f'<td class="updated">{esc(as_text(r["macro"].get("updated_at"))[:10])}</td></tr>'
-        + (f'<tr class="full"><td colspan="4">{full_text_box(r["full"])}</td></tr>' if r["full"] else "")
+        + (f'<tr class="full"><td colspan="4">{found_box(r["found"])}{full_text_box(r["full"])}</td></tr>'
+           if r["full"] or r["found"] else "")
         for r in shown)
     return ('<table class="results"><thead><tr>' + th("title", "Title") + th("category", "Category")
             + th("group", "Available for") + th("updated", "Updated") + f"</tr></thead><tbody>{rows}</tbody></table>")
@@ -1010,7 +1039,7 @@ def render_search(index: MacroIndex, params) -> str:
             f'<h2><a href="/macro/{r["id"]}{esc(detail_suffix)}">{marked(r["title"])}</a>{copy_button(r["macro"])}</h2>'
             f'<div class="meta">{" · ".join([status_badge(r["macro"]), *macro_chips(index, st, r["macro"]), zendesk_link(index, r["id"])])}</div>'
             + (f'<p class="snippet">{marked(r["snippet"])}</p>' if r["snippet"] else "")
-            + full_text_box(r["full"]) + "</div>"
+            + found_box(r["found"]) + full_text_box(r["full"]) + "</div>"
             for r in shown)
     count = f"{len(results)} of {len(index.macros)} macros"
     if len(results) > len(shown):

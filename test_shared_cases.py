@@ -31,7 +31,8 @@ class SharedCases(unittest.TestCase):
             with self.subTest(label(case)):
                 res = self.index.search(case["q"], case["filters"], case["sort"])
                 got = [{"id": r["id"], "title_html": ms.marked(r["title"]),
-                        "snippet_html": ms.marked(r["snippet"]), "full_html": ms.full_text(r["full"])} for r in res]
+                        "snippet_html": ms.marked(r["snippet"]), "full_html": ms.full_text(r["full"]),
+                        "found_html": ms.found_box(r["found"])} for r in res]
                 self.assertEqual(got, case["results"])
                 self.assertEqual([r["id"] for r in res], case["ids"])
 
