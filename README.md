@@ -50,6 +50,16 @@ The app is at `http://127.0.0.1:8765/`. It searches the titles, descriptions, re
 3. The colleague drags the two JSON files onto the page, or chooses them with the file picker.
 4. After a reload, the colleague must choose the two files again.
 
+### Share the two JSON files in a Drive folder
+
+To give the team the newest files, put them in a shared Google Drive folder. Share the folder by hand with the team members only. The files never go into this repository or into a GitHub release.
+
+1. Install Google Drive for desktop, sign in, and create the shared folder.
+2. After each download, run `uv run share_macros.py --dest "<path of the folder>"`. To skip the option, set the environment variable `MACRO_SHARE_DIR` to the path.
+3. The colleagues open `macros.json` and `groups.json` from the Drive folder and load them into the search page.
+
+The script copies `macros.json` and `groups.json` after it checks that both files are valid JSON. It does not create the folder. It refuses a folder in this repository, in `~/Documents`, in `~/Desktop`, or in iCloud.
+
 If the colleague loads only `macros.json`, the page shows group IDs instead of group names. To add the names, the colleague chooses `groups.json` in the notice on the search page, or drags it onto the page. The search, the tag filters, and the view stay.
 
 The page sends nothing over the network, and it keeps the macros only in memory. When the tab closes, the data is gone. The page shows when you exported the files, for example "Macros exported 2026-11-27 18:24 UTC". If the files are seven days old or older, the page also shows a warning, because macros can have a new title or reply in Zendesk since then. In the Firefox add-on, an "Apply" error for a title that Zendesk does not show also gives the date of the files. To send newer data, run `uv run scrape_macros.py` again.
