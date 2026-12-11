@@ -329,79 +329,92 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     }
    ]
   },
@@ -418,13 +431,15 @@
      "id": 1,
      "title_html": "Donation::<mark>Refund</mark> request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title, description, reply, tags</p><p class=\"found-text\"><span class=\"found-label\">Description:</span> Use for <mark>refund</mark> questions</p><p class=\"found-text\"><span class=\"found-label\">Tags:</span> macro_donors_<mark>refund</mark> donor</p></div>"
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the <mark>refund</mark> team here.",
-     "full_html": "Hello, the <mark>refund</mark> team here."
+     "full_html": "Hello, the <mark>refund</mark> team here.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -441,13 +456,15 @@
      "id": 1,
      "title_html": "Donation::<mark>Refund</mark> request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title, description, reply, tags</p><p class=\"found-text\"><span class=\"found-label\">Description:</span> Use for <mark>refund</mark> questions</p><p class=\"found-text\"><span class=\"found-label\">Tags:</span> macro_donors_<mark>refund</mark> donor</p></div>"
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the <mark>refund</mark> team here.",
-     "full_html": "Hello, the <mark>refund</mark> team here."
+     "full_html": "Hello, the <mark>refund</mark> team here.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -464,13 +481,15 @@
      "id": 1,
      "title_html": "Donation::<mark>Refund</mark> request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title, description, reply, tags</p><p class=\"found-text\"><span class=\"found-label\">Description:</span> Use for <mark>refund</mark> questions</p><p class=\"found-text\"><span class=\"found-label\">Tags:</span> macro_donors_<mark>refund</mark> donor</p></div>"
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the <mark>refund</mark> team here.",
-     "full_html": "Hello, the <mark>refund</mark> team here."
+     "full_html": "Hello, the <mark>refund</mark> team here.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -486,7 +505,8 @@
      "id": 4,
      "title_html": "<mark>Café</mark> closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title</p></div>"
     }
    ]
   },
@@ -502,7 +522,8 @@
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page.\n\nSearch for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> tags</p><p class=\"found-text\"><span class=\"found-label\">Tags:</span> <mark>tb_translate</mark></p></div>"
     }
    ]
   },
@@ -518,7 +539,8 @@
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the <mark>add-ons page</mark>.\n\nSearch for a translator.",
-     "full_html": "Open the <mark>add-ons page</mark>.\n\nSearch for a translator."
+     "full_html": "Open the <mark>add-ons page</mark>.\n\nSearch for a translator.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -543,19 +565,22 @@
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "<mark>Hello</mark>, the refund team here.",
-     "full_html": "<mark>Hello</mark>, the refund team here."
+     "full_html": "<mark>Hello</mark>, the refund team here.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
-     "full_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as…",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -572,13 +597,15 @@
      "id": 1,
      "title_html": "Donation::<mark>Refund</mark> request",
      "snippet_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
-     "full_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today."
+     "full_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title, description, reply, tags</p><p class=\"found-text\"><span class=\"found-label\">Description:</span> Use for <mark>refund</mark> questions</p><p class=\"found-text\"><span class=\"found-label\">Tags:</span> macro_donors_<mark>refund</mark> donor</p></div>"
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "<mark>Hello</mark>, the <mark>refund</mark> team here.",
-     "full_html": "<mark>Hello</mark>, the <mark>refund</mark> team here."
+     "full_html": "<mark>Hello</mark>, the <mark>refund</mark> team here.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -596,19 +623,22 @@
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique <mark>zebra</mark> word.",
-     "full_html": "Unique <mark>zebra</mark> word."
+     "full_html": "Unique <mark>zebra</mark> word.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique <mark>zebra</mark> word.",
-     "full_html": "Unique <mark>zebra</mark> word."
+     "full_html": "Unique <mark>zebra</mark> word.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "…word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a <mark>zebrafish</mark> now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a <mark>zebrafish</mark> now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a <mark>zebrafish</mark> now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -624,7 +654,8 @@
      "id": 5,
      "title_html": "Thundermail::Aliases - <mark>Identity</mark> setup",
      "snippet_html": "…needs its own <mark>identity</mark> in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere…",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own <mark>identity</mark> in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own <mark>identity</mark> in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title, reply</p></div>"
     }
    ]
   },
@@ -640,7 +671,8 @@
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "…own identity in <mark>Thunderbird Desktop</mark>, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf…",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in <mark>Thunderbird Desktop</mark>, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in <mark>Thunderbird Desktop</mark>, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -656,7 +688,8 @@
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{<mark>dc.signature</mark>_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as…",
-     "full_html": "<span class=\"dc\">{{<mark>dc.signature</mark>_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{<mark>dc.signature</mark>_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -673,13 +706,15 @@
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;<mark>country=<span class=\"fill\">[[COUNTRY</mark>]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;<mark>country=<span class=\"fill\">[[COUNTRY</mark>]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;<mark>country=<span class=\"fill\">[[COUNTRY</mark>]]</span></a>)now.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "…right address in <span class=\"fill\">[[<mark>COUNTRY</mark>]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[<mark>COUNTRY</mark>]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[<mark>COUNTRY</mark>]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -714,79 +749,92 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     }
    ]
   },
@@ -811,7 +859,8 @@
      "id": 1,
      "title_html": "Donation::<mark>Refund</mark> request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title, description, reply, tags</p><p class=\"found-text\"><span class=\"found-label\">Description:</span> Use for <mark>refund</mark> questions</p><p class=\"found-text\"><span class=\"found-label\">Tags:</span> macro_donors_<mark>refund</mark> donor</p></div>"
     }
    ]
   },
@@ -829,7 +878,8 @@
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     }
    ]
   },
@@ -848,13 +898,15 @@
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     }
    ]
   },
@@ -881,61 +933,71 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     }
    ]
   },
@@ -953,7 +1015,8 @@
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     }
    ]
   },
@@ -971,7 +1034,8 @@
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as…",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -987,7 +1051,8 @@
      "id": 9,
      "title_html": "&lt;b&gt;<mark>Escape</mark>&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title</p></div>"
     }
    ]
   },
@@ -1004,13 +1069,15 @@
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open <mark>settings</mark>\n\n- Pick one",
-     "full_html": "- Open <mark>settings</mark>\n\n- Pick one"
+     "full_html": "- Open <mark>settings</mark>\n\n- Pick one",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "…open the account <mark>settings</mark> and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird…",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account <mark>settings</mark> and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account <mark>settings</mark> and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -1026,7 +1093,8 @@
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "…word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a <mark>zebrafish</mark> now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a <mark>zebrafish</mark> now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a <mark>zebrafish</mark> now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -1044,19 +1112,22 @@
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.<mark>requester</mark>.first_name}}</span>,\n\nWe sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.<mark>requester</mark>.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.<mark>requester</mark>.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "…word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.<mark>requester</mark>.first_name}}</span> too",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.<mark>requester</mark>.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.<mark>requester</mark>.first_name}}</span> too",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "…<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.<mark>requester</mark>.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as…",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.<mark>requester</mark>.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.<mark>requester</mark>.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -1075,13 +1146,15 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     }
    ]
   },
@@ -1100,13 +1173,15 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     }
    ]
   },
@@ -1124,7 +1199,8 @@
      "id": 1,
      "title_html": "Donation::<mark>Refund</mark> request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title, description, reply, tags</p><p class=\"found-text\"><span class=\"found-label\">Description:</span> Use for <mark>refund</mark> questions</p><p class=\"found-text\"><span class=\"found-label\">Tags:</span> macro_donors_<mark>refund</mark> donor</p></div>"
     }
    ]
   },
@@ -1143,13 +1219,15 @@
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     }
    ]
   },
@@ -1169,19 +1247,22 @@
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     }
    ]
   },
@@ -1228,7 +1309,8 @@
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     }
    ]
   },
@@ -1244,7 +1326,8 @@
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking!\n\nHere is our roadmap (https://<mark>roadmaps</mark>.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://<mark>roadmaps</mark>.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://<mark>roadmaps</mark>.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -1260,7 +1343,8 @@
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://<mark>forms.example</mark>.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://<mark>forms.example</mark>.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://<mark>forms.example</mark>.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -1276,7 +1360,8 @@
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (<mark>javascript</mark>:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (<mark>javascript</mark>:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (<mark>javascript</mark>:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -1295,25 +1380,29 @@
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?<mark>ticket=<span class=\"dc\">{{ticket</mark>.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?<mark>ticket=<span class=\"dc\">{{ticket</mark>.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?<mark>ticket=<span class=\"dc\">{{ticket</mark>.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{<mark>ticket</mark>.requester.first_name}}</span>,\n\nWe sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{<mark>ticket</mark>.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{<mark>ticket</mark>.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "…word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{<mark>ticket</mark>.requester.first_name}}</span> too",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{<mark>ticket</mark>.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{<mark>ticket</mark>.requester.first_name}}</span> too",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "…<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{<mark>ticket</mark>.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon…",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{<mark>ticket</mark>.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{<mark>ticket</mark>.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -1337,25 +1426,29 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     }
    ]
   },
@@ -1378,13 +1471,15 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     }
    ]
   },
@@ -1408,7 +1503,8 @@
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     }
    ]
   },
@@ -1439,67 +1535,78 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     }
    ]
   },
@@ -1521,13 +1628,15 @@
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     }
    ]
   },
@@ -1549,13 +1658,15 @@
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     }
    ]
   },
@@ -1599,79 +1710,92 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     }
    ]
   },
@@ -1704,79 +1828,92 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     }
    ]
   },
@@ -1808,79 +1945,92 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     }
    ]
   },
@@ -1902,13 +2052,15 @@
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     }
    ]
   },
@@ -1947,13 +2099,15 @@
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
-     "full_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as…",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -1981,79 +2135,92 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     }
    ]
   },
@@ -2081,79 +2248,92 @@
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     }
    ]
   },
@@ -2181,79 +2361,92 @@
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     }
    ]
   },
@@ -2281,79 +2474,92 @@
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     }
    ]
   },
@@ -2381,79 +2587,92 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     }
    ]
   },
@@ -2481,79 +2700,92 @@
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     }
    ]
   },
@@ -2581,79 +2813,92 @@
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     }
    ]
   },
@@ -2681,79 +2926,92 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     }
    ]
   },
@@ -2781,79 +3039,92 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     }
    ]
   },
@@ -2881,79 +3152,92 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the refund team here.",
-     "full_html": "Hello, the refund team here."
+     "full_html": "Hello, the refund team here.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like …",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a zebrafish now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": ""
     },
     {
      "id": 2,
      "title_html": "Thunderbird::Translate emails",
      "snippet_html": "Open the add-ons page. Search for a translator.",
-     "full_html": "Open the add-ons page.\n\nSearch for a translator."
+     "full_html": "Open the add-ons page.\n\nSearch for a translator.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 9,
      "title_html": "&lt;b&gt;Escape&lt;/b&gt; &amp; &quot;quotes&quot; &#x27;single&#x27;",
      "snippet_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
-     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>"
+     "full_html": "&lt;img src=x onerror=alert(1)&gt; <span class=\"fill\">[[DATE]]</span>",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     },
     {
      "id": 13,
      "title_html": "Links::Unsafe and dynamic",
      "snippet_html": "Click here (javascript:alert(1)) or open the form (https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span>)now.",
-     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now."
+     "full_html": "Click here (javascript:alert(1)) or open the form (<a href=\"https://forms.example.org/?ticket={{ticket.id}}&amp;country=[[COUNTRY]]\" target=\"_blank\" rel=\"noopener noreferrer\">https://forms.example.org/?ticket=<span class=\"dc\">{{ticket.id}}</span>&amp;country=<span class=\"fill\">[[COUNTRY]]</span></a>)now.",
+     "found_html": ""
     },
     {
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, Thanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your …",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": ""
     },
     {
      "id": 4,
      "title_html": "Café closing",
      "snippet_html": "Bye for now",
-     "full_html": "Bye for now"
+     "full_html": "Bye for now",
+     "found_html": ""
     },
     {
      "id": 8,
      "title_html": "Lists::Nested - Steps",
      "snippet_html": "- Open settings - Pick one",
-     "full_html": "- Open settings\n\n- Pick one"
+     "full_html": "- Open settings\n\n- Pick one",
+     "found_html": ""
     },
     {
      "id": 12,
      "title_html": "Roadmap::Mobile app",
      "snippet_html": "Thanks for asking! Here is our roadmap (https://roadmaps.example.org/ios/). Read https://www.example.org or write to help@example.org.",
-     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org."
+     "full_html": "Thanks for asking!\n\nHere is our roadmap (<a href=\"https://roadmaps.example.org/ios/\" target=\"_blank\" rel=\"noopener noreferrer\">https://roadmaps.example.org/ios/</a>). Read <a href=\"https://www.example.org\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.example.org</a> or write to help@example.org.",
+     "found_html": ""
     }
    ]
   },
@@ -2971,19 +3255,22 @@
      "id": 5,
      "title_html": "Thundermail::Aliases - Identity setup",
      "snippet_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as…",
-     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see."
+     "full_html": "<span class=\"dc\">{{dc.signature_block}}</span> <mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nThanks for writing to us about your account. We read every message and we answer as soon as we can. Before you change anything, please make a backup of your profile and your messages. Then open the account settings and look at the list of addresses that belong to the account. Each alias needs its own identity in Thunderbird Desktop, not a separate account, so that replies go out from the right address in <span class=\"fill\">[[COUNTRY]]</span> and everywhere else.\n\nIf you still have problems after that, reply to this message and tell us what you see.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "<mark>Hello</mark>, the refund team here.",
-     "full_html": "<mark>Hello</mark>, the refund team here."
+     "full_html": "<mark>Hello</mark>, the refund team here.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
-     "full_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "<mark>Hello</mark> <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -3001,19 +3288,22 @@
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique <mark>zebra</mark> word.",
-     "full_html": "Unique <mark>zebra</mark> word."
+     "full_html": "Unique <mark>zebra</mark> word.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 10,
      "title_html": "Cut::Words - Apostrophe",
      "snippet_html": "…word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a <mark>zebrafish</mark> now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
-     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a <mark>zebrafish</mark> now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too"
+     "full_html": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 we know you&#x27;d like a <mark>zebrafish</mark> now, and <span class=\"dc\">{{ticket.requester.first_name}}</span> too",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique <mark>zebra</mark> word.",
-     "full_html": "Unique <mark>zebra</mark> word."
+     "full_html": "Unique <mark>zebra</mark> word.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -3037,25 +3327,29 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     }
    ]
   },
@@ -3079,25 +3373,29 @@
      "id": 11,
      "title_html": "  donation :: Card :: Update",
      "snippet_html": "Change the card.",
-     "full_html": "Change the card."
+     "full_html": "Change the card.",
+     "found_html": ""
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "Unique zebra word.",
-     "full_html": "Unique zebra word."
+     "full_html": "Unique zebra word.",
+     "found_html": ""
     },
     {
      "id": 1,
      "title_html": "Donation::Refund request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>, We sent your refund today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": ""
     }
    ]
   },
@@ -3114,13 +3412,15 @@
      "id": 6,
      "title_html": "Tie::A - Same",
      "snippet_html": "<mark>Unique zebra</mark> word.",
-     "full_html": "<mark>Unique zebra</mark> word."
+     "full_html": "<mark>Unique zebra</mark> word.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 7,
      "title_html": "Tie::B - Same",
      "snippet_html": "<mark>Unique zebra</mark> word.",
-     "full_html": "<mark>Unique zebra</mark> word."
+     "full_html": "<mark>Unique zebra</mark> word.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     }
    ]
   },
@@ -3137,13 +3437,91 @@
      "id": 3,
      "title_html": "Old greeting",
      "snippet_html": "Hello, the <mark>refund</mark> team here.",
-     "full_html": "Hello, the <mark>refund</mark> team here."
+     "full_html": "Hello, the <mark>refund</mark> team here.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> reply</p></div>"
     },
     {
      "id": 1,
      "title_html": "Donation::<mark>Refund</mark> request",
      "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
-     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today."
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title, description, reply, tags</p><p class=\"found-text\"><span class=\"found-label\">Description:</span> Use for <mark>refund</mark> questions</p><p class=\"found-text\"><span class=\"found-label\">Tags:</span> macro_donors_<mark>refund</mark> donor</p></div>"
+    }
+   ]
+  },
+  {
+   "q": "questions",
+   "filters": {},
+   "sort": "",
+   "ids": [
+    1
+   ],
+   "results": [
+    {
+     "id": 1,
+     "title_html": "Donation::Refund request",
+     "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> description</p><p class=\"found-text\"><span class=\"found-label\">Description:</span> Use for refund <mark>questions</mark></p></div>"
+    }
+   ]
+  },
+  {
+   "q": "donor",
+   "filters": {},
+   "sort": "",
+   "ids": [
+    1
+   ],
+   "results": [
+    {
+     "id": 1,
+     "title_html": "Donation::Refund request",
+     "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> tags</p><p class=\"found-text\"><span class=\"found-label\">Tags:</span> macro_<mark>donors</mark>_refund <mark>donor</mark></p></div>"
+    }
+   ]
+  },
+  {
+   "q": "refund questions",
+   "filters": {},
+   "sort": "",
+   "ids": [
+    1
+   ],
+   "results": [
+    {
+     "id": 1,
+     "title_html": "Donation::<mark>Refund</mark> request",
+     "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your <mark>refund</mark> today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title, description, reply, tags</p><p class=\"found-text\"><span class=\"found-label\">Description:</span> Use for <mark>refund questions</mark></p><p class=\"found-text\"><span class=\"found-label\">Tags:</span> macro_donors_<mark>refund</mark> donor</p></div>"
+    }
+   ]
+  },
+  {
+   "q": "donation",
+   "filters": {},
+   "sort": "",
+   "ids": [
+    11,
+    1
+   ],
+   "results": [
+    {
+     "id": 11,
+     "title_html": "  <mark>donation</mark> :: Card :: Update",
+     "snippet_html": "Change the card.",
+     "full_html": "Change the card.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title</p></div>"
+    },
+    {
+     "id": 1,
+     "title_html": "<mark>Donation</mark>::Refund request",
+     "snippet_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "full_html": "Hello <span class=\"dc\">{{ticket.requester.first_name}}</span>,\n\nWe sent your refund today.",
+     "found_html": "<div class=\"found\"><p><span class=\"found-label\">Found in:</span> title</p></div>"
     }
    ]
   }
