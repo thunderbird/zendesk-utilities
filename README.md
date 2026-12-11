@@ -38,7 +38,7 @@ The app is at `http://127.0.0.1:8765/`. It searches the titles, descriptions, re
 
 `macro_search.html` is the same search app as one HTML file. It runs in any modern browser on Windows, macOS, and Linux, with nothing to install.
 
-1. Send your colleague `macro_search.html` from the [macro_search.html 1.5.0 release](https://github.com/thunderbird/zendesk-utilities/releases/tag/macro-search-html-v1.5.0), together with `~/zendesk-data/macros/macros.json` and `~/zendesk-data/groups/groups.json`. Use Thundermail Send or another secure channel for the two JSON files.
+1. Send your colleague the link to the [macro_search.html 1.6.0 release](https://github.com/thunderbird/zendesk-utilities/releases/tag/macro-search-html-v1.6.0). The colleague downloads `macro_search.html` from the release, and `macros.json` and `groups.json` from the shared Google Drive folder `ZD_MACROS`. Only the team can open that folder. See "Share the two JSON files in a Drive folder" below.
 2. The colleague opens `macro_search.html` in a browser. To do this, the colleague double-clicks the file, or drags it onto a browser window. The colleague can also open it from a terminal:
 
    | System | Firefox | Default browser |
@@ -66,13 +66,13 @@ The page sends nothing over the network, and it keeps the macros only in memory.
 
 ## Use the search as a Firefox add-on
 
-The Firefox add-on is the same search app as `macro_search.html`. A pink magnifier button on the Firefox toolbar opens it in a new tab. Make the add-on:
+The Firefox add-on is the same search app as `macro_search.html`. Load `macros.json` and `groups.json` from the shared Google Drive folder `ZD_MACROS` into it. A pink magnifier button on the Firefox toolbar opens it in a new tab. Make the add-on:
 
 ```sh
 uv run build_firefox_addon.py
 ```
 
-The script writes the folder `~/zendesk-addon/firefox-addon-new` and the file `~/zendesk-addon/zendesk-macro-search-1.8.0.xpi`. The bottom of the add-on's search page shows the version and the git commit of the build, for example "Add-on 1.8.0, build da74c2d". "+changes" after the commit means that the build had add-on files with changes that were not committed.
+The script writes the folder `~/zendesk-addon/firefox-addon-new` and the file `~/zendesk-addon/zendesk-macro-search-1.9.0.xpi`. The bottom of the add-on's search page shows the version and the git commit of the build, for example "Add-on 1.9.0, build da74c2d". "+changes" after the commit means that the build had add-on files with changes that were not committed.
 
 To rebuild the folder each time git changes `main`, turn on the hooks of the repository once:
 
