@@ -364,6 +364,28 @@
     return true;
   }
 
+  // A paste of formatted text (issue #48). The Reply box is a plain text box, so
+  // Firefox would paste only the plain text and drop the bold text, the lists,
+  // and the links. The page keeps the HTML of the paste, cleaned by
+  // sanitizeHtml(), and selects the HTML format. It leaves the paste alone
+  // when the clipboard has no HTML, or when the Reply box has plain text that
+  // the HTML would mix with.
+  const MARKUP = /<(?:p|br|ul|ol|li|strong|b|em|i|a|code|pre|blockquote|h[2-4])[\s>/]/i;
+  function paste(event) {
+    const box = event.target;
+    const data = event.clipboardData;
+    const html = data ? data.getData("text/html") : "";
+    if (!box || box.id !== "reply" || !box.form || !MARKUP.test(html)) return;
+    const format = box.form.elements.format;
+    const others = box.value.slice(0, box.selectionStart) + box.value.slice(box.selectionEnd);
+    if (format.value !== "html" && others.trim()) return;
+    const clean = sanitizeHtml(html).trim();
+    if (!clean) return;
+    event.preventDefault();
+    box.setRangeText(clean, box.selectionStart, box.selectionEnd, "end");
+    format.value = "html";
+  }
+
   function forFill(draft, templateId) {
     return { template_id: templateId, title: draft.title, description: draft.description,
              reply_html: actionValues(draft, "comment_value_html").join(" "), tag: tagsOf(draft).join(" ") };
@@ -490,6 +512,6 @@ ul.drafts button { font-size: .8rem; }
   window.macroDraft = Object.freeze({
     BRANDS, actionValues, tagsOf, brandOf, stripEnUs, slug, makeTag, wordCount, pyRepr, checkMacro,
     sanitizeHtml, textToHtml, greeting, buildDraft, makeDraft, forFill,
-    page: Object.freeze({ init, submit, click, render }),
+    page: Object.freeze({ init, submit, click, paste, render }),
   });
 })();
