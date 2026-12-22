@@ -640,6 +640,38 @@ class AddonInFirefox(unittest.TestCase):
         self.ff.js("browser.storage.session.clear()")
 
 
+    def test_draft_page_keeps_the_formatting_of_a_paste(self):
+        """Issue #48: a paste of formatted text goes into the Reply box as clean HTML."""
+        self.open("#files")
+        self.ff.js("browser.storage.local.clear()")
+        self.ff.js("window.macroSearchTest.load(%s, %s)" % (json.dumps({"macros": DRAFT_CASES["macros"]}),
+                                                            json.dumps({"groups": [{"id": 1, "name": "Tier 1"}]})))
+        self.ff.js("location.hash = '#/'")
+        self.ff.wait("document.querySelector('a[href=\"#/draft\"]')")
+        self.ff.js("location.hash = '#/draft'")
+        self.ff.wait("document.getElementById('draft')")
+        # What Firefox puts on the clipboard for text copied from a rich text box.
+        rich = ("<meta charset='utf-8'><!--StartFragment--><p>Hi there,</p><p>See <a href=\"https://example.org/a\">the guide</a> "
+                "and <strong>this</strong>:</p><ul><li><span style=\"color:red\">one</span></li></ul><!--EndFragment-->")
+        # Firefox drops the data of a script-made paste event, so the test gives the handler
+        # a fake event with the same two members that it reads. The page listener only calls it.
+        paste = """((html, plain) => { const box = document.getElementById('reply'); let prevented = false;
+            window.macroDraft.page.paste({target: box, preventDefault() { prevented = true; },
+                clipboardData: {getData: (type) => (type === 'text/html' ? html : plain)}});
+            return prevented; })(%s, %s)"""
+        self.assertTrue(self.ff.js(paste % (json.dumps(rich), json.dumps("Hi there,\n\nSee the guide"))))
+        self.assertEqual(self.ff.js("document.getElementById('reply').value"),
+                         '<p>Hi there,</p><p>See <a href="https://example.org/a">the guide</a> and <strong>this</strong>:</p>'
+                         "<ul><li>one</li></ul>")
+        self.assertEqual(self.ff.js("document.getElementById('draft').format.value"), "html")
+        # A paste without HTML is left to Firefox.
+        self.assertFalse(self.ff.js(paste % (json.dumps("only text"), json.dumps("only text"))))
+        # Plain text in the box in the text format stays plain: the paste is left to Firefox.
+        self.ff.js("(box => { box.value = 'Plain words'; box.setSelectionRange(11, 11); "
+                   "document.getElementById('draft').format.value = 'text'; })(document.getElementById('reply'))")
+        self.assertFalse(self.ff.js(paste % (json.dumps(rich), json.dumps("x"))))
+        self.assertEqual(self.ff.js("document.getElementById('draft').format.value"), "text")
+
     # --- "Find a macro" outside a Zendesk ticket ---------------------------------
 
     def insert(self, element_id, text, html="", select=None):
